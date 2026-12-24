@@ -91,9 +91,25 @@ Shared between `node server.js` (local) and `api/index.js` (Vercel Serverless):
 - **CSRF, XSS & Injection Defense:** Mutating `POST` routes enforce `Content-Type: application/json` plus `Origin` and `Sec-Fetch-Site` validation; JSON parsing strips `__proto__` / `constructor` / `prototype`; dynamic UI outputs (`showToast`, discourse highlights, sub-meters) use pure DOM text nodes (`.textContent`); and SQLite runs with `PRAGMA trusted_schema = OFF`, `PRAGMA secure_delete = ON`, `0600` file permissions, and parameterized statements exclusively.
 - **Strict Browser Isolation Headers:** Serves `Content-Security-Policy` (`default-src 'none'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'`), `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, and locked-down `Permissions-Policy`.
 
-### Optional Production Environment Variables (Vercel)
-- `ADMIN_TOKEN` — Bearer secret required to query `GET /api/pilots` and `GET /api/evaluations/recent` in production.
-- `LEAD_WEBHOOK_URL` — Optional HTTPS webhook URL (e.g., Google Sheets Apps Script, n8n, Formspree, Slack, or Resend endpoint) to receive real-time JSON notifications whenever a school submits `#pilotForm`.
+### Optional Production Environment Variables (Vercel & Local `.env`)
+Copy `.env.example` to `.env` locally (never committed to Git) and add the same variables in **Vercel → Project → Settings → Environment Variables**:
+- `ADMIN_TOKEN` — Strong Bearer secret (`16+` chars, `32+` recommended) required to query `GET /api/pilots`, `GET /api/evaluations/recent`, and `GET /api/overrides`.
+- `LEAD_WEBHOOK_URL` — HTTPS Google Apps Script Web App URL (from `scripts/google-sheets-webhook.gs`) to append every school demo submission to a private Google Sheet and send an instant email alert.
+- `LEAD_WEBHOOK_SECRET` — Shared secret verified inside `scripts/google-sheets-webhook.gs` so unauthorized callers cannot write fake rows or trigger email alerts.
+
+### Accessing Submitted School Leads (Admin Only)
+1. **Automatic Google Sheets + Email (`scripts/google-sheets-webhook.gs`):** Paste `scripts/google-sheets-webhook.gs` into **Extensions → Apps Script** inside a private Google Sheet, deploy as a Web App, and set `LEAD_WEBHOOK_URL` + `LEAD_WEBHOOK_SECRET` in Vercel.
+2. **Admin CLI Inspector (`scripts/check-leads.js`):**
+   ```bash
+   # Inspect leads stored in your local parrot.db
+   npm run leads
+
+   # Inspect leads on live Vercel (https://parrot-ai-mu.vercel.app)
+   npm run leads:live
+
+   # Inspect live leads and save a local private CSV (leads-export.csv, gitignored)
+   npm run leads:csv
+   ```
 
 ---
 
@@ -142,9 +158,14 @@ Parrot AI/
 │       └── roles-and-pilot.js        # Role tabs, cohort CSV export & Book-a-Demo-Session form
 │
 ├── server/                           # Shared Node.js backend modules
+│   ├── env.js                        # Zero-dependency local .env loader
 │   ├── store.js                      # Built-in node:sqlite (parrot.db locally, /tmp on Vercel) + fallback
 │   ├── rubric-engine.js              # Criterion-referenced discourse marker evaluator
-│   └── router.js                     # /api/* JSON endpoints + local static asset server
+│   └── router.js                     # Zero-trust /api/* JSON endpoints + allowlisted static server
+│
+├── scripts/                          # Admin-only utilities (excluded from Vercel CDN via .vercelignore)
+│   ├── check-leads.js                # Method 2 Admin CLI lead inspector & CSV exporter
+│   └── google-sheets-webhook.gs      # Method 1 Google Sheets + Gmail Apps Script webhook
 │
 ├── server.js                         # Local HTTP server entry point (port 4173)
 └── api/

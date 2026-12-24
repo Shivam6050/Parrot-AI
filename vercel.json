@@ -10,6 +10,10 @@
       "destination": "/api/index.js?__blocked=1"
     },
     {
+      "source": "/scripts/(.*)",
+      "destination": "/api/index.js?__blocked=1"
+    },
+    {
       "source": "/package.json",
       "destination": "/api/index.js?__blocked=1"
     },
@@ -23,6 +27,10 @@
     },
     {
       "source": "/(.*)\\.db(.*)",
+      "destination": "/api/index.js?__blocked=1"
+    },
+    {
+      "source": "/(.*)\\.csv",
       "destination": "/api/index.js?__blocked=1"
     },
     {

@@ -5,6 +5,8 @@ parrot.db
 *.db-shm
 .env
 .env.*
+leads-export.csv
+scripts
 .git
 .gitignore
 README.md

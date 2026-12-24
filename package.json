@@ -6,7 +6,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js --open"
+    "dev": "node server.js --open",
+    "leads": "node scripts/check-leads.js",
+    "leads:live": "node scripts/check-leads.js --live",
+    "leads:csv": "node scripts/check-leads.js --live --csv"
   },
   "engines": {
     "node": ">=20.0.0"

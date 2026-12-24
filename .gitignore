@@ -5,8 +5,12 @@ parrot.db
 *.db-wal
 *.db-shm
 
-# Environment & deployment caches
+# Secret environment files & exported lead reports (NEVER commit)
 .env
 .env.*
+!.env.example
+leads-export.csv
+
+# Deployment caches & modules
 .vercel
 node_modules/

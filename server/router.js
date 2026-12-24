@@ -285,17 +285,20 @@ function isSafeHttpsWebhook(rawUrl) {
 async function forwardLeadWebhook(pilot) {
   const webhookUrl = String(process.env.LEAD_WEBHOOK_URL || "").trim();
   if (!webhookUrl || !isSafeHttpsWebhook(webhookUrl)) return;
+  const webhookSecret = String(process.env.LEAD_WEBHOOK_SECRET || "").trim();
   try {
+    // redirect: "manual" prevents SSRF open-redirect abuse while cleanly handling Google Apps Script 302 responses
     await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      redirect: "error",
+      redirect: "manual",
       body: JSON.stringify({
         source: "parrot-ai-landing-page",
+        secret: webhookSecret,
         submittedAt: pilot.createdAt,
         pilot,
       }),
-      signal: AbortSignal.timeout(3500),
+      signal: AbortSignal.timeout(4500),
     });
   } catch (_err) {
     // Non-blocking: never leak upstream webhook details to client

@@ -4,6 +4,7 @@
    Vercel API:   api/index.js -> exports requestHandler
    ========================================================================== */
 
+require("./server/env");
 const http = require("node:http");
 const { execFile } = require("node:child_process");
 const { requestHandler } = require("./server/router");
