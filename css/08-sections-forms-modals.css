@@ -327,6 +327,81 @@
 }
 
 /* ==========================================================================
+   SECTION 6B: INSTITUTIONAL COMPARISON MATRIX (#comparison)
+   ========================================================================== */
+.comparison-shell {
+  padding: 0;
+}
+
+.comparison-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line-grid);
+  vertical-align: top;
+}
+
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--ink-500);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--line-card);
+}
+
+.comparison-table thead th.comparison-col--brand {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.comparison-table tbody th {
+  font-weight: 650;
+  color: var(--ink-900);
+  width: 21%;
+  background: rgba(248, 241, 232, 0.45);
+}
+
+.comparison-table tbody td {
+  color: var(--ink-500);
+  width: 25%;
+}
+
+.comparison-table td.comparison-col--brand {
+  width: 29%;
+  background: rgba(244, 228, 231, 0.42);
+  color: var(--ink-900);
+  border-left: 1px solid var(--brand-border);
+}
+
+.comparison-table td.comparison-col--brand strong {
+  color: var(--brand);
+  font-weight: 650;
+}
+
+/* ==========================================================================
    SECTION 7: FAQ ACCORDION
    ========================================================================== */
 .faq-grid {
@@ -431,6 +506,17 @@
   margin-bottom: 1.2rem;
   border-bottom: 1px solid var(--line-grid);
   flex-wrap: wrap;
+}
+
+/* Off-screen honeypot field for bot filtering */
+.hp-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .form-grid {

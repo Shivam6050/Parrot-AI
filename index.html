@@ -21,8 +21,8 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="Parrot AI — Every Student’s Communication, Understood &amp; Developed" />
   <meta property="og:description" content="Discover. Develop. Demonstrate. Evidence-based communication assessment, personalized student roadmaps, and longitudinal progress tracking for K–12 schools." />
-  <meta property="og:image" content="https://parrot-ai-mu.vercel.app/og-image.svg" />
-  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image" content="https://parrot-ai-mu.vercel.app/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Parrot AI — Student Communication Assessment and Personalized Roadmaps for K–12 Schools" />
@@ -32,10 +32,11 @@
   <meta name="twitter:url" content="https://parrot-ai-mu.vercel.app/" />
   <meta name="twitter:title" content="Parrot AI — K–12 Student Communication Assessment &amp; Development" />
   <meta name="twitter:description" content="Evidence-linked speaking, writing, listening, and reasoning assessment with teacher-reviewed personalized student roadmaps for K–12 schools." />
-  <meta name="twitter:image" content="https://parrot-ai-mu.vercel.app/og-image.svg" />
+  <meta name="twitter:image" content="https://parrot-ai-mu.vercel.app/og-image.png" />
   <meta name="twitter:image:alt" content="Parrot AI — Discover. Develop. Demonstrate." />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
 
   <!-- Schema.org Structured Data: Organization, WebSite, SoftwareApplication & FAQPage -->
@@ -1136,6 +1137,74 @@
     <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
 
     <!-- ====================================================================
+         SECTION 6B — INSTITUTIONAL COMPARISON MATRIX
+         ==================================================================== -->
+    <section class="section grid-shell" id="comparison" aria-labelledby="comparisonHeading">
+      <div class="container">
+        <div class="section-head-split" data-reveal>
+          <div>
+            <span class="section-tag"><span class="section-tag__dot"></span>Institutional Comparison</span>
+            <h2 class="h-section" id="comparisonHeading" style="margin-bottom: 0;">
+              How Parrot AI differs from <span class="serif-italic-accent">existing</span> school tools.
+            </h2>
+          </div>
+          <p class="subcopy">
+            Most schools piece together ESL speaking apps and occasional classroom rubrics. Parrot AI unifies broader communication reasoning, zero-bias safeguards, and multi-year continuity.
+          </p>
+        </div>
+
+        <div class="elevated-card comparison-shell" data-reveal style="--delay: 60ms;">
+          <div class="comparison-scroll" tabindex="0" role="region" aria-label="Comparison of Parrot AI against ESL apps and ad-hoc classroom rubrics">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">Evaluation Dimension</th>
+                  <th scope="col">ESL &amp; Pronunciation Apps</th>
+                  <th scope="col">Ad-Hoc Classroom Rubrics</th>
+                  <th scope="col" class="comparison-col--brand">Parrot AI Platform</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Competency Scope</th>
+                  <td>Pronunciation, isolated grammar &amp; vocabulary drills</td>
+                  <td>Occasional speeches or standalone written essays</td>
+                  <td class="comparison-col--brand"><strong>All 8 competencies</strong> across speaking, writing, listening &amp; reasoning</td>
+                </tr>
+                <tr>
+                  <th scope="row">Accent &amp; Personality Neutrality</th>
+                  <td>Penalizes regional accent &amp; non-standard cadence</td>
+                  <td>Often influenced by classroom loudness or confidence</td>
+                  <td class="comparison-col--brand"><strong>0% weight</strong> on accent, volume, eye contact, or introversion</td>
+                </tr>
+                <tr>
+                  <th scope="row">Student Development Pathway</th>
+                  <td>Generic level-based drill playlists for everyone</td>
+                  <td>One-off written comments without follow-up tasks</td>
+                  <td class="comparison-col--brand"><strong>Personalized roadmap</strong> tailored to each learner’s specific bottleneck</td>
+                </tr>
+                <tr>
+                  <th scope="row">Educator Authority &amp; Time</th>
+                  <td>Automated black-box scores with no teacher sign-off</td>
+                  <td>Hours of manual audio replay and rubric admin</td>
+                  <td class="comparison-col--brand"><strong>Quoted discourse spans</strong> reviewed &amp; approved by teachers in ~45s</td>
+                </tr>
+                <tr>
+                  <th scope="row">Multi-Year Continuity</th>
+                  <td>Isolated test scores that reset each academic year</td>
+                  <td>Lost across year-group and teacher transitions</td>
+                  <td class="comparison-col--brand"><strong>Longitudinal Y1–Y13 record</strong> evolved through continuous reassessment</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
+
+    <!-- ====================================================================
          SECTION 7 — INSTITUTIONAL FAQ
          ==================================================================== -->
     <section class="section grid-shell" id="faq" aria-labelledby="faqHeading">
@@ -1249,6 +1318,10 @@
           </div>
 
           <form id="pilotForm" novalidate>
+            <div class="hp-trap" aria-hidden="true">
+              <label for="schoolWebsiteTrap">Leave this field empty</label>
+              <input type="text" id="schoolWebsiteTrap" name="website" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="form-grid">
               <div class="field">
                 <label for="schoolName">School or Trust Name *</label>
@@ -1343,6 +1416,7 @@
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
               <button type="button" class="btn btn--dark btn--sm" id="copyReceiptBtn">Copy Brief</button>
               <button type="button" class="btn btn--light btn--sm" id="downloadReceiptBtn">Download (.TXT)</button>
+              <a href="mailto:" class="btn btn--light btn--sm" id="emailReceiptLink">Open in Email ↗</a>
             </div>
           </div>
         </div>

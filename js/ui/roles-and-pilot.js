@@ -39,6 +39,14 @@ if (csvBtn) {
 const pilotForm = document.getElementById("pilotForm");
 const receiptBox = document.getElementById("pilotReceiptBox");
 const receiptPre = document.getElementById("receiptBriefText");
+const emailReceiptLink = document.getElementById("emailReceiptLink");
+
+function syncEmailReceiptHref(briefText, schoolName, refCode) {
+  if (!emailReceiptLink) return;
+  const subject = encodeURIComponent(`Parrot AI Demo Session Request — ${schoolName} (${refCode})`);
+  const body = encodeURIComponent(briefText);
+  emailReceiptLink.href = `mailto:?subject=${subject}&body=${body}`;
+}
 
 function setErr(fieldId, msg) {
   const input = document.getElementById(fieldId);
@@ -128,6 +136,8 @@ if (pilotForm) {
 
     const submitBtn = document.getElementById("submitPilotBtn");
     const statusSpan = document.getElementById("pilotSubmitStatus");
+    const trapEl = document.getElementById("schoolWebsiteTrap");
+    const websiteTrap = trapEl ? trapEl.value : "";
     submitBtn.disabled = true;
 
     try {
@@ -143,14 +153,17 @@ if (pilotForm) {
           curriculum,
           cohortSize,
           pilotGoals,
+          website: websiteTrap,
         }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Submission error");
 
+      const briefText = formatPilotBrief(data.pilot);
       document.getElementById("receiptRefBadge").textContent = `Confirmed · ${data.pilot.refCode}`;
       document.getElementById("receiptTime").textContent = new Date(data.pilot.createdAt).toUTCString();
-      receiptPre.textContent = formatPilotBrief(data.pilot);
+      receiptPre.textContent = briefText;
+      syncEmailReceiptHref(briefText, schoolName, data.pilot.refCode);
       receiptBox.hidden = false;
       receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       statusSpan.textContent = "Demo request confirmed ✓";
@@ -169,9 +182,11 @@ if (pilotForm) {
         cohortSize,
         objectives: pilotGoals,
       };
+      const briefText = formatPilotBrief(fallbackPilot);
       document.getElementById("receiptRefBadge").textContent = "Walkthrough Brief Ready";
       document.getElementById("receiptTime").textContent = new Date(fallbackPilot.createdAt).toUTCString();
-      receiptPre.textContent = formatPilotBrief(fallbackPilot);
+      receiptPre.textContent = briefText;
+      syncEmailReceiptHref(briefText, schoolName, fallbackPilot.refCode);
       receiptBox.hidden = false;
       receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       statusSpan.textContent = "Agenda brief prepared ✓";

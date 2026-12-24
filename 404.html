@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Parrot AI</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F4EBE0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;550;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/01-tokens-and-grid.css" />
+  <link rel="stylesheet" href="/css/02-header-and-typography.css" />
+  <style>
+    .notfound-wrap {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .notfound-main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 3rem var(--gutter);
+    }
+    .notfound-card {
+      max-width: 560px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--line-card);
+      border-radius: var(--r-xl);
+      padding: clamp(2rem, 5vw, 3rem);
+      box-shadow: var(--shadow-window);
+      text-align: center;
+    }
+    .notfound-actions {
+      margin-top: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .notfound-foot {
+      padding: 1.35rem var(--gutter);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-400);
+      border-top: 1px solid var(--line-grid);
+    }
+  </style>
+</head>
+<body>
+  <div class="notfound-wrap">
+    <header class="site-header">
+      <div class="container site-header__inner" style="display: flex; justify-content: space-between;">
+        <a href="/" class="brand" aria-label="Parrot AI Home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
+              <circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand__wordmark"><span class="brand__title">Parrot AI</span></span>
+        </a>
+        <a href="/#pilot" class="btn btn--dark btn--sm header-cta-btn">
+          <span>Book a Demo Session</span>
+          <span class="btn__icon-shift" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="notfound-main">
+      <section class="notfound-card" aria-labelledby="nfHeading">
+        <span class="section-tag"><span class="section-tag__dot"></span>404 · Page Not Found</span>
+        <h1 class="h-section" id="nfHeading" style="margin-bottom: 0.65rem;">
+          This page isn’t in the <span class="serif-italic-accent">curriculum.</span>
+        </h1>
+        <p class="subcopy" style="margin-inline: auto; font-size: 0.94rem;">
+          The link you followed may have moved or been mistyped. Return to the interactive K–12 communication walkthrough or schedule a school demo session below.
+        </p>
+        <div class="notfound-actions">
+          <a href="/" class="btn btn--dark">
+            <span>Explore Parrot AI</span>
+            <span class="btn__icon-shift" aria-hidden="true">→</span>
+          </a>
+          <a href="/#pilot" class="btn btn--light">
+            <span>Book a Demo Session</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="notfound-foot">
+      Parrot AI · Discover. Develop. Demonstrate. · K–12 Student Communication Platform
+    </footer>
+  </div>
+</body>
+</html>

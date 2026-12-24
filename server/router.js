@@ -6,7 +6,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { store, ROOT } = require("./store");
+const { store, ROOT, IS_VERCEL } = require("./store");
 const { evaluateStudentResponse } = require("./rubric-engine");
 
 const MIME_TYPES = {
@@ -22,6 +22,50 @@ const MIME_TYPES = {
   ".png": "image/png",
   ".ico": "image/x-icon",
 };
+
+/* Lightweight Per-IP Sliding-Window Rate Limiter */
+const rateBuckets = new Map();
+
+function getClientIp(req) {
+  const xff = req.headers && req.headers["x-forwarded-for"];
+  if (typeof xff === "string" && xff.trim()) {
+    return xff.split(",")[0].trim();
+  }
+  return (req.socket && req.socket.remoteAddress) || "127.0.0.1";
+}
+
+function checkRateLimit(req, bucketName, maxHits, windowMs) {
+  const now = Date.now();
+  const key = `${bucketName}:${getClientIp(req)}`;
+  const hits = (rateBuckets.get(key) || []).filter((ts) => now - ts < windowMs);
+  if (hits.length >= maxHits) {
+    rateBuckets.set(key, hits);
+    return false;
+  }
+  hits.push(now);
+  rateBuckets.set(key, hits);
+  if (rateBuckets.size > 2000) {
+    for (const [k, timestamps] of rateBuckets.entries()) {
+      if (!timestamps.length || now - timestamps[timestamps.length - 1] >= windowMs) {
+        rateBuckets.delete(k);
+      }
+    }
+  }
+  return true;
+}
+
+/* Protect institutional demo leads & evaluation logs from public scraping in production */
+function isAdminAuthorized(req) {
+  const token = process.env.ADMIN_TOKEN;
+  if (!token) {
+    return !IS_VERCEL;
+  }
+  const auth = String((req.headers && req.headers.authorization) || "");
+  const provided = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  const a = Buffer.from(provided);
+  const b = Buffer.from(token);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -67,8 +111,27 @@ function readJsonBody(req, maxBytes = 32768) {
   });
 }
 
+async function forwardLeadWebhook(pilot) {
+  const webhookUrl = process.env.LEAD_WEBHOOK_URL;
+  if (!webhookUrl) return;
+  try {
+    await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "parrot-ai-landing-page",
+        submittedAt: pilot.createdAt,
+        pilot,
+      }),
+      signal: AbortSignal.timeout(3500),
+    });
+  } catch (_err) {
+    // Non-blocking: local/serverless response still succeeds cleanly
+  }
+}
+
 async function requestHandler(req, res) {
-  const parsedUrl = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
+  const parsedUrl = new URL(req.url || "/", `http://${(req.headers && req.headers.host) || "127.0.0.1"}`);
   let pathname = decodeURIComponent(parsedUrl.pathname);
   if (pathname.length > 1) pathname = pathname.replace(/\/+$/, "");
   const routedSubpath = parsedUrl.searchParams.get("__route");
@@ -85,6 +148,9 @@ async function requestHandler(req, res) {
   }
 
   if (pathname === "/api/evaluate" && req.method === "POST") {
+    if (!checkRateLimit(req, "evaluate", 45, 60_000)) {
+      return sendJson(res, 429, { ok: false, error: "Too many evaluation requests. Please wait a moment." });
+    }
     try {
       const body = await readJsonBody(req);
       const result = evaluateStudentResponse({
@@ -99,6 +165,9 @@ async function requestHandler(req, res) {
   }
 
   if (pathname === "/api/evaluations/recent" && req.method === "GET") {
+    if (!isAdminAuthorized(req)) {
+      return sendJson(res, 401, { ok: false, error: "Admin authorization required." });
+    }
     return sendJson(res, 200, { ok: true, evaluations: store.recentEvaluations() });
   }
 
@@ -107,6 +176,9 @@ async function requestHandler(req, res) {
   }
 
   if (pathname === "/api/overrides" && req.method === "POST") {
+    if (!checkRateLimit(req, "overrides", 45, 60_000)) {
+      return sendJson(res, 429, { ok: false, error: "Too many approval updates. Please wait a moment." });
+    }
     try {
       const body = await readJsonBody(req);
       const studentKey = String(body.studentKey || "").trim();
@@ -131,13 +203,39 @@ async function requestHandler(req, res) {
   }
 
   if (pathname === "/api/pilots" && req.method === "GET") {
+    if (!isAdminAuthorized(req)) {
+      return sendJson(res, 401, { ok: false, error: "Admin authorization required." });
+    }
     const rows = store.listPilots();
     return sendJson(res, 200, { ok: true, count: rows.length, pilots: rows });
   }
 
   if (pathname === "/api/pilots" && req.method === "POST") {
+    if (!checkRateLimit(req, "pilots", 12, 600_000)) {
+      return sendJson(res, 429, { ok: false, error: "Too many demo requests from this network. Please try again shortly." });
+    }
     try {
       const body = await readJsonBody(req);
+
+      // Silently absorb automated bot submissions that populate the hidden honeypot field
+      if (String(body.website || "").trim().length > 0) {
+        return sendJson(res, 201, {
+          ok: true,
+          pilot: {
+            refCode: `PAI-${new Date().getFullYear()}-0000`,
+            schoolName: String(body.schoolName || "School"),
+            location: String(body.schoolLocation || ""),
+            contactName: String(body.contactName || ""),
+            contactEmail: String(body.contactEmail || ""),
+            divisions: ["Middle (Years 7–9 / 6–8)"],
+            curriculum: "British National / GCSE / A-Level",
+            cohortSize: "60–150 students",
+            objectives: "",
+            createdAt: new Date().toISOString(),
+          },
+        });
+      }
+
       const schoolName = String(body.schoolName || "").trim();
       const location = String(body.schoolLocation || "").trim();
       const contactName = String(body.contactName || "").trim();
@@ -173,20 +271,24 @@ async function requestHandler(req, res) {
         createdAt,
       });
 
+      const pilotRecord = {
+        refCode,
+        schoolName,
+        location,
+        contactName,
+        contactEmail,
+        divisions,
+        curriculum,
+        cohortSize,
+        objectives,
+        createdAt,
+      };
+
+      await forwardLeadWebhook(pilotRecord);
+
       return sendJson(res, 201, {
         ok: true,
-        pilot: {
-          refCode,
-          schoolName,
-          location,
-          contactName,
-          contactEmail,
-          divisions,
-          curriculum,
-          cohortSize,
-          objectives,
-          createdAt,
-        },
+        pilot: pilotRecord,
       });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
@@ -208,6 +310,22 @@ async function requestHandler(req, res) {
 
   fs.readFile(target, (err, data) => {
     if (err) {
+      const reqExt = path.extname(target).toLowerCase();
+      if (!reqExt || reqExt === ".html") {
+        fs.readFile(path.join(ROOT, "404.html"), (e404, html404) => {
+          if (!e404 && html404) {
+            res.writeHead(404, {
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "no-cache",
+            });
+            res.end(html404);
+            return;
+          }
+          res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+          res.end("Not found");
+        });
+        return;
+      }
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Not found");
       return;

@@ -31,8 +31,9 @@ This repository contains the **public institutional landing page and interactive
 | **What We Develop — 8 Core Competencies** | `#competencies` | Left-side interactive list of all 8 communication competencies (2-column grid on tablets, `<select>` picker on phones) synced with a right-side 8-card 3D stacked designer card deck, bespoke animated SVG scenes per competency, K–12 division prompt calibration (`All K–12`, `Primary`, `Middle`, `Senior`), and `Inspect ↑` jump into the hero studio. |
 | **Assessment Integrity & Child Privacy** | `#safeguards` | Warm Espresso-Obsidian specification ledger contrasting **Evaluated Discourse Evidence** against **Hard-Excluded Non-Indicators (`0% Weight`)**, paired with UK GDPR / Children’s Code & India DPDP minor-privacy architecture commitments. |
 | **School Role Workflows** | `#roles` | Purpose-built workflow previews for **Teachers**, **Principals & Heads**, and **Students**, including 1-click downloadable illustrative K–12 cohort CSV export (`parrot-ai-k12-cohort-summary.csv`). |
+| **Institutional Comparison Matrix** | `#comparison` | 3-column comparison contrasting **ESL & Pronunciation Apps**, **Ad-Hoc Classroom Rubrics**, and **Parrot AI** across competency scope, accent/personality neutrality, student roadmaps, educator review speed, and Y1–Y13 continuity. |
 | **Institutional FAQ** | `#faq` | Native accessible `<details>` accordion answering academic leadership, curriculum alignment, teacher oversight, privacy, and demo session questions. |
-| **Book a Demo Session** | `#pilot` | Validated school inquiry form (`POST /api/pilots` with offline fallback) generating an instant reference code (`PAI-YYYY-XXXX`), copyable session agenda brief, and downloadable `.txt` walkthrough summary. |
+| **Book a Demo Session** | `#pilot` | Validated school inquiry form (`POST /api/pilots` with honeypot spam filtering, optional `LEAD_WEBHOOK_URL` forwarding, and offline fallback) generating an instant reference code (`PAI-YYYY-XXXX`), copyable session agenda brief, downloadable `.txt` summary, and 1-click email client launcher. |
 
 ---
 
@@ -53,7 +54,7 @@ The website is configured for search-engine crawlability, rich SERP snippets, an
 
 1. **On-Page Metadata & Canonicalization ([index.html](index.html)):**
    - Dedicated `<title>`, `<meta name="description">`, `<link rel="canonical" href="https://parrot-ai-mu.vercel.app/">`, and `robots` directives (`index, follow, max-image-preview:large`).
-   - Complete **Open Graph** (`og:locale` `en_GB`, `en_IN`, `en_US`) and **Twitter Summary Large Image** tags backed by a custom `1200×630` editorial social preview card ([og-image.svg](og-image.svg)).
+   - Complete **Open Graph** (`og:locale` `en_GB`, `en_IN`, `en_US`) and **Twitter Summary Large Image** tags backed by a raster `1200×630` editorial social preview card ([og-image.png](og-image.png)) and `180×180` iOS touch icon ([apple-touch-icon.png](apple-touch-icon.png)) compatible with WhatsApp, LinkedIn, Slack, iMessage, and X.
 2. **Schema.org `@graph` JSON-LD Structured Data ([index.html](index.html)):**
    - `Organization`: Brand identity, URL, crest logo, and slogan (*"Discover. Develop. Demonstrate."*).
    - `WebSite`: Publisher linkage and language metadata.
@@ -78,11 +79,15 @@ Shared between `node server.js` (local) and `api/index.js` (Vercel Serverless):
 | --- | --- | --- |
 | `GET` | `/api/health` | Returns engine mode (`SQLite` or `Serverless`) and record counters (`pilotCount`, `evalCount`, `overrideCount`). |
 | `POST` | `/api/evaluate` | Evaluates `{ division, promptTitle, text }` against causal, structural, and counterpoint discourse markers; enforces the 12-word minimum guardrail and returns tier placement, confidence, highlighted HTML spans, 4 sub-meters, and personalized roadmap next steps. |
-| `GET` | `/api/evaluations/recent` | Lists the 6 most recent live sandbox evaluations. |
+| `GET` | `/api/evaluations/recent` | Lists the 6 most recent live sandbox evaluations *(protected by `ADMIN_TOKEN` on Vercel)*. |
 | `GET` | `/api/overrides` | Returns persisted educator rubric approvals and overrides. |
-| `POST` | `/api/overrides` | Upserts an educator rubric approval `{ studentKey, competency, level, verified, teacherNote }`. |
-| `POST` | `/api/pilots` | Validates institutional demo session requests (`schoolName`, `schoolLocation`, `contactName`, `contactEmail`, `divisions`, `curriculum`, `cohortSize`, `pilotGoals`) and issues a `PAI-YYYY-XXXX` confirmation reference. |
-| `GET` | `/api/pilots` | Lists up to 15 recent demo session inquiries. |
+| `POST` | `/api/overrides` | Upserts an educator rubric approval `{ studentKey, competency, level, verified, teacherNote }` *(rate-limited per IP)*. |
+| `POST` | `/api/pilots` | Validates institutional demo session requests, filters automated bots via honeypot + per-IP rate limiting, optionally forwards leads to `LEAD_WEBHOOK_URL`, and issues a `PAI-YYYY-XXXX` confirmation reference. |
+| `GET` | `/api/pilots` | Lists up to 15 recent demo session inquiries *(protected by `Authorization: Bearer <ADMIN_TOKEN>` on Vercel)*. |
+
+### Optional Production Environment Variables (Vercel)
+- `ADMIN_TOKEN` — Bearer secret required to query `GET /api/pilots` and `GET /api/evaluations/recent` in production.
+- `LEAD_WEBHOOK_URL` — Optional HTTPS webhook URL (e.g., Google Sheets Apps Script, n8n, Formspree, Slack, or Resend endpoint) to receive real-time JSON notifications whenever a school submits `#pilotForm`.
 
 ---
 
@@ -91,8 +96,10 @@ Shared between `node server.js` (local) and `api/index.js` (Vercel Serverless):
 ```text
 Parrot AI/
 ├── index.html                        # Semantic HTML5 markup, SEO meta tags & Schema.org JSON-LD
+├── 404.html                          # Bespoke branded 404 page (served automatically on missing routes)
 ├── favicon.svg                       # Burgundy Parrot AI vector crest icon
-├── og-image.svg                      # 1200x630 OpenGraph / LinkedIn / WhatsApp social share card
+├── og-image.png                      # 1200x630 raster OpenGraph / WhatsApp / LinkedIn social share card
+├── apple-touch-icon.png              # 180x180 iOS / iPad Safari touch icon
 ├── robots.txt                        # Search crawler rules + sitemap declaration
 ├── sitemap.xml                       # XML 1.0 search engine sitemap
 ├── site.webmanifest                  # Browser / PWA web manifest
@@ -143,7 +150,7 @@ Parrot AI/
 | Task | File to Edit |
 | --- | --- |
 | Update brand colors, beige backgrounds, burgundy shades, or fonts | `css/01-tokens-and-grid.css` |
-| Edit SEO meta tags, social preview text, or JSON-LD FAQ schema | `index.html` + `og-image.svg` |
+| Edit SEO meta tags, social preview text, or JSON-LD FAQ schema | `index.html` + `og-image.png` |
 | Change header links, mobile menu drawer, or `Ctrl K` commands | `index.html` + `css/02-header-and-typography.css` + `js/ui/navigation.js` |
 | Edit the 8 core competencies or K–12 task prompts | `js/data/competencies.js` |
 | Edit Primary / Middle / Senior student sample transcripts | `js/data/studio-samples.js` |

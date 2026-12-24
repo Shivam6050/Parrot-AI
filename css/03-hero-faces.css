@@ -60,6 +60,11 @@
   --turn-delay: -4.3s;
 }
 
+.hero__stage-duet.is-offscreen .comm-figure__canvas::before,
+.hero__stage-duet.is-offscreen .comm-figure * {
+  animation-play-state: paused !important;
+}
+
 .comm-figure__canvas {
   width: 100%;
   max-width: 222px;

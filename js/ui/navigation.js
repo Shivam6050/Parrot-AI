@@ -134,6 +134,8 @@ function updateScrollSpy() {
 
 window.addEventListener("scroll", updateScrollSpy, { passive: true });
 
+const openCmdBtn = document.getElementById("openCmdBtn");
+const closeCmdBtn = document.getElementById("closeCmdBtn");
 const cmdModal = document.getElementById("cmdModal");
 const cmdInput = document.getElementById("cmdInput");
 const cmdResults = document.getElementById("cmdResults");
@@ -141,6 +143,22 @@ const cmdShortcutBadge = document.getElementById("cmdShortcutBadge");
 
 if (cmdShortcutBadge && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "")) {
   cmdShortcutBadge.textContent = "⌘ K";
+}
+
+function openCmdModal() {
+  if (!cmdModal || !cmdInput) return;
+  cmdModal.hidden = false;
+  cmdInput.value = "";
+  renderCmdList("");
+  cmdInput.focus();
+}
+
+function closeCmdModal({ restoreFocus = true } = {}) {
+  if (!cmdModal || cmdModal.hidden) return;
+  cmdModal.hidden = true;
+  if (restoreFocus && openCmdBtn) {
+    openCmdBtn.focus();
+  }
 }
 
 const COMMANDS = [
@@ -154,11 +172,6 @@ const COMMANDS = [
         focusSandboxInput();
       }, 300);
     },
-  },
-  {
-    label: "Explore Interactive Bento Capabilities Showcase",
-    tag: "Bento",
-    action: () => document.getElementById("capabilities").scrollIntoView({ behavior: "smooth" }),
   },
   {
     label: "Preview Walkthrough → Primary School (Year 5 Sample)",
@@ -185,9 +198,39 @@ const COMMANDS = [
     },
   },
   {
+    label: "Explore Interactive Bento Capabilities Showcase",
+    tag: "Capabilities",
+    action: () => document.getElementById("capabilities").scrollIntoView({ behavior: "smooth" }),
+  },
+  {
+    label: "Inspect 5-Process Continuous Learning Loop",
+    tag: "How It Works",
+    action: () => document.getElementById("how-it-works").scrollIntoView({ behavior: "smooth" }),
+  },
+  {
     label: "View 8-Competency K–12 Curriculum Cards",
-    tag: "Framework",
+    tag: "Competencies",
     action: () => document.getElementById("competencies").scrollIntoView({ behavior: "smooth" }),
+  },
+  {
+    label: "Review Zero-Bias Scoring Boundaries & Minor Privacy",
+    tag: "Safeguards",
+    action: () => document.getElementById("safeguards").scrollIntoView({ behavior: "smooth" }),
+  },
+  {
+    label: "Switch Teacher, Principal & Student School Workflows",
+    tag: "For Schools",
+    action: () => document.getElementById("roles").scrollIntoView({ behavior: "smooth" }),
+  },
+  {
+    label: "Compare Parrot AI vs. ESL Apps & Ad-Hoc Rubrics",
+    tag: "Compare",
+    action: () => document.getElementById("comparison").scrollIntoView({ behavior: "smooth" }),
+  },
+  {
+    label: "Read Institutional Leadership FAQ",
+    tag: "FAQ",
+    action: () => document.getElementById("faq").scrollIntoView({ behavior: "smooth" }),
   },
   {
     label: "Book a Demo Session",
@@ -240,7 +283,7 @@ function renderCmdList(q = "") {
       syncActiveCmdHighlight();
     });
     btn.addEventListener("click", () => {
-      cmdModal.hidden = true;
+      closeCmdModal({ restoreFocus: false });
       item.action();
     });
     li.appendChild(btn);
@@ -248,15 +291,10 @@ function renderCmdList(q = "") {
   });
 }
 
-document.getElementById("openCmdBtn").addEventListener("click", () => {
-  cmdModal.hidden = false;
-  cmdInput.value = "";
-  renderCmdList("");
-  cmdInput.focus();
-});
-document.getElementById("closeCmdBtn").addEventListener("click", () => (cmdModal.hidden = true));
+if (openCmdBtn) openCmdBtn.addEventListener("click", openCmdModal);
+if (closeCmdBtn) closeCmdBtn.addEventListener("click", () => closeCmdModal({ restoreFocus: true }));
 cmdModal.addEventListener("click", (e) => {
-  if (e.target === cmdModal) cmdModal.hidden = true;
+  if (e.target === cmdModal) closeCmdModal({ restoreFocus: true });
 });
 cmdInput.addEventListener("input", () => renderCmdList(cmdInput.value));
 cmdInput.addEventListener("keydown", (e) => {
@@ -273,7 +311,7 @@ cmdInput.addEventListener("keydown", (e) => {
     e.preventDefault();
     const chosen = filteredCmds[activeCmdIdx];
     if (chosen) {
-      cmdModal.hidden = true;
+      closeCmdModal({ restoreFocus: false });
       chosen.action();
     }
   }
@@ -282,15 +320,28 @@ cmdInput.addEventListener("keydown", (e) => {
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
-    cmdModal.hidden = !cmdModal.hidden;
-    if (!cmdModal.hidden) {
-      cmdInput.value = "";
-      renderCmdList("");
-      cmdInput.focus();
+    if (cmdModal.hidden) openCmdModal();
+    else closeCmdModal({ restoreFocus: true });
+  } else if (e.key === "Tab" && !cmdModal.hidden) {
+    const focusables = Array.from(
+      cmdModal.querySelectorAll('input, button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    );
+    if (focusables.length > 0) {
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   } else if (e.key === "Escape") {
-    cmdModal.hidden = true;
-    if (primaryNav && primaryNav.classList.contains("is-open")) {
+    if (!cmdModal.hidden) {
+      e.preventDefault();
+      closeCmdModal({ restoreFocus: true });
+    } else if (primaryNav && primaryNav.classList.contains("is-open")) {
       setDrawerOpen(false);
       if (mobileMenuBtn) mobileMenuBtn.focus();
     }

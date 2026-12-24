@@ -132,6 +132,20 @@ export function initGlobalScrollAndSpotlight({ onResize } = {}) {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
+  // Pause hero's infinite SVG turn-taking keyframes when scrolled completely off-screen
+  const heroStageDuet = document.querySelector(".hero__stage-duet");
+  if (heroStageDuet && "IntersectionObserver" in window) {
+    const heroPauseIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          heroStageDuet.classList.toggle("is-offscreen", !entry.isIntersecting);
+        });
+      },
+      { threshold: 0 }
+    );
+    heroPauseIo.observe(heroStageDuet);
+  }
+
   const progressBar = document.getElementById("scrollProgressBar");
   const siteHeader = document.getElementById("siteHeader");
   const appBezel = document.getElementById("workspace");
