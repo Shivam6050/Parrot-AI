@@ -1,0 +1,347 @@
+/* ==========================================================================
+   PARROT AI — Precision Architectural & Motion Design System (v3 Elevated)
+   Inspired by Linear, Attio, Clerk, Coraltalk & Stripe Design Engineering
+   ========================================================================== */
+
+:root {
+  /* Warm Editorial Cashmere-Beige & Soft Skin-Sand Surfaces */
+  --bg-page: #F4EBE0;
+  --bg-subtle: #EDE0D0;
+  --bg-well: #E4D4C0;
+  --bg-panel: #F8F1E8;
+  --bg-card: #FAF5EE;
+
+  /* Dark Contrast Chapter (Warm Espresso-Obsidian — Harmonized with Cashmere Beige) */
+  --bg-dark: #181615;
+  --bg-dark-elevated: #221F1D;
+  --bg-dark-well: #2A2623;
+
+  /* Warm Sandstone Structural Hairlines */
+  --line-grid: #E2D3C1;
+  --line-card: #D8C7B2;
+  --line-strong: #C3AF97;
+  --line-dark: rgba(255, 248, 240, 0.09);
+  --line-dark-strong: rgba(255, 248, 240, 0.16);
+
+  /* Warm Espresso-Obsidian High-Contrast Typography */
+  --ink-900: #161412;
+  --ink-700: #342F2A;
+  --ink-500: #5E564D;
+  --ink-400: #807569;
+
+  --ink-on-dark: #F7F2EB;
+  --ink-on-dark-muted: #B6AEA4;
+
+  /* Disciplined Brand Hue (Heritage Royal Burgundy & Oxblood Maroon — Zero Blue, Zero Green) */
+  --brand: #7D1D32;
+  --brand-hover: #5E1424;
+  --brand-soft: #F4E4E7;
+  --brand-border: #DFBAC1;
+  --brand-bright: #DF8699;
+
+  /* Semantic Rubric Level Tokens (Warm Ochre / Taupe-Stone / Heritage Burgundy / Imperial Mulberry) */
+  --tier-em-fg: #8C4A0E;
+  --tier-em-bg: #FAEBCD;
+  --tier-em-bd: #EBC478;
+
+  --tier-dev-fg: #463E36;
+  --tier-dev-bg: #ECE3D7;
+  --tier-dev-bd: #CFC1AF;
+
+  --tier-prof-fg: #7D1D32;
+  --tier-prof-bg: #F4E3E6;
+  --tier-prof-bd: #DEB6BE;
+
+  --tier-adv-fg: #4E1230;
+  --tier-adv-bg: #EFE0E9;
+  --tier-adv-bd: #D4B2C6;
+
+  --danger-fg: #9A3412;
+  --danger-bg: #FBE9E1;
+  --danger-bd: #F0BFA8;
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif-accent: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Layout Metrics */
+  --max-w: 1220px;
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+
+  /* Warm Umber-Tinted Double-Ring Tactile Elevation */
+  --shadow-btn-dark: inset 0 1px 0 rgba(255, 250, 244, 0.22), 0 1px 2px rgba(24, 18, 12, 0.2), 0 6px 16px -4px rgba(24, 18, 12, 0.18);
+  --shadow-btn-light: 0 1px 2px rgba(28, 20, 12, 0.06), inset 0 1px 0 rgba(255, 252, 247, 0.78), inset 0 -1px 0 rgba(28, 20, 12, 0.04);
+  --shadow-card: 0 0 0 1px rgba(28, 20, 12, 0.04), 0 2px 5px rgba(28, 20, 12, 0.04), 0 14px 32px -10px rgba(34, 24, 14, 0.08);
+  --shadow-card-hover: 0 0 0 1px rgba(125, 29, 50, 0.28), 0 6px 14px rgba(34, 24, 14, 0.06), 0 22px 44px -14px rgba(34, 24, 14, 0.13);
+  --shadow-window: 0 2px 8px rgba(34, 24, 14, 0.05), 0 36px 90px -22px rgba(34, 24, 14, 0.17);
+
+  /* Motion Curves */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--ink-900);
+  color: #FFFFFF;
+  padding: 0.6rem 1rem;
+  border-radius: var(--r-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.skip-link:focus { top: 0.75rem; }
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   CHOREOGRAPHED MOTION PRIMITIVES (Scroll Reveals, Panel Blur-Fade, Spotlights)
+   ========================================================================== */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease-out-expo) var(--delay, 0ms),
+    transform 0.65s var(--ease-out-expo) var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Micro-Blur Content Transition (Emil Kowalski / Linear style) */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.is-transitioning {
+  animation: panelEnter 0.28s var(--ease-out-expo) both;
+}
+
+/* Cursor-Reactive Radial Surface Spotlight on Elevated Cards */
+.elevated-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform 0.32s var(--ease-spring),
+    box-shadow 0.32s var(--ease-spring),
+    border-color 0.24s var(--ease-snappy);
+}
+
+.elevated-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(125, 29, 50, 0.065),
+    transparent 45%
+  );
+  z-index: 0;
+}
+
+@media (hover: hover) {
+  .elevated-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(125, 29, 50, 0.3);
+  }
+
+  .elevated-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.elevated-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Spring-Gliding Segmented Control Pill */
+.sliding-seg {
+  position: relative;
+  display: inline-flex;
+  background: var(--bg-well);
+  padding: 3px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-card);
+  gap: 2px;
+  isolation: isolate;
+}
+
+.sliding-pill-bg {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 0;
+  background: var(--bg-card);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(28, 20, 12, 0.09), 0 0 0 1px rgba(28, 20, 12, 0.05);
+  transition:
+    transform 0.32s var(--ease-spring),
+    width 0.32s var(--ease-spring);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sliding-seg button {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   ARCHITECTURAL GRID RAILS & '+' INTERSECTIONS
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid-shell {
+  position: relative;
+}
+
+@media (min-width: 1280px) {
+  .grid-shell::before,
+  .grid-shell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-grid);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .grid-shell::before { left: calc((100% - var(--max-w)) / 2); }
+  .grid-shell::after { right: calc((100% - var(--max-w)) / 2); }
+}
+
+.grid-divider {
+  border-top: 1px solid var(--line-grid);
+  position: relative;
+}
+
+@media (min-width: 1280px) {
+  .grid-divider__marks {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    position: relative;
+    height: 0;
+  }
+  .grid-divider__marks::before,
+  .grid-divider__marks::after {
+    content: "+";
+    position: absolute;
+    top: -8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: #B5A38E;
+    background: var(--bg-page);
+    padding: 1px 3px;
+    z-index: 2;
+  }
+  .grid-divider__marks::before { left: -6px; }
+  .grid-divider__marks::after { right: -6px; }
+}

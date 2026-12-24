@@ -1,0 +1,472 @@
+/* ==========================================================================
+   SECTION 4: 8-COMPETENCY STACKED DESIGNER CARD DECK
+   Left: All 8 Competency Headings · Right: 3D Stacked Designer Cards
+   ========================================================================== */
+.filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+  flex-wrap: wrap;
+}
+
+.seg-pill {
+  border: none;
+  padding: 0.42rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: color 0.18s;
+}
+
+.seg-pill[aria-selected="true"] {
+  color: var(--ink-900);
+}
+
+.deck-library {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 5.5vw, 4.5rem);
+  align-items: center;
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+/* Left Side: 8 Competency Selector Headings */
+.deck-headings {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.deck-heading-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.62rem 0.9rem 0.62rem 0.68rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--r-md);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease-snappy),
+    border-color 0.2s var(--ease-snappy),
+    transform 0.22s var(--ease-spring),
+    box-shadow 0.22s var(--ease-snappy);
+}
+
+.deck-heading-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--line-strong);
+  transform: translateX(3px);
+}
+
+.deck-heading-btn[aria-selected="true"] {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -8px rgba(12, 14, 18, 0.28);
+  transform: translateX(5px);
+}
+
+.deck-heading-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.deck-heading-btn[aria-selected="true"] .deck-heading-icon {
+  background: rgba(223, 134, 153, 0.2);
+  border-color: rgba(236, 168, 183, 0.38);
+  color: #F7D4DC;
+}
+
+.deck-heading-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.deck-heading-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-400);
+  letter-spacing: 0.05em;
+}
+
+.deck-heading-btn[aria-selected="true"] .deck-heading-num {
+  color: #F2B8C6;
+}
+
+.deck-heading-title {
+  font-size: 0.94rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.deck-heading-arrow {
+  color: var(--ink-400);
+  transition: transform 0.2s var(--ease-spring), color 0.2s;
+}
+
+.deck-heading-btn[aria-selected="true"] .deck-heading-arrow {
+  color: #FFFFFF;
+  transform: translateX(2px);
+}
+
+.deck-mobile-picker {
+  display: none;
+  margin-bottom: 1rem;
+}
+
+.deck-mobile-picker label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  margin-bottom: 0.35rem;
+}
+
+/* Right Side: All Designer Cards Stacked via CSS Grid (Zero Clipping + Backing Card Clearance) */
+.deck-headings-col {
+  min-width: 0;
+}
+
+.deck-stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding-inline: 0.5rem;
+}
+
+.designer-deck-stack {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 548px;
+  padding-inline: 0.55rem;
+  padding-bottom: 1.25rem;
+  perspective: 1400px;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.designer-comp-card {
+  grid-area: 1 / 1;
+  min-height: 486px;
+  border-radius: 24px;
+  padding: clamp(1.2rem, 2.5vw, 1.85rem);
+  background: linear-gradient(165deg, var(--card-wash, #F5E6E9) 0%, var(--bg-card) 48%, var(--bg-panel) 100%);
+  border: 1px solid var(--card-edge, #DFBAC1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 247, 0.85),
+    0 4px 0 var(--card-lip, #D9C0C5),
+    0 22px 48px -16px rgba(28, 20, 12, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transform-origin: center 75%;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s ease;
+  will-change: transform, opacity;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Subtle bespoke warm-burgundy & parchment washes per card tone (Zero Blue, Zero Green) */
+.designer-comp-card[data-tone="0"] {
+  --card-wash: #F5E6E9;
+  --card-edge: #DFBAC1;
+  --card-lip: #D9C0C5;
+  --card-accent: #7D1D32;
+}
+.designer-comp-card[data-tone="1"] {
+  --card-wash: #F6E9E4;
+  --card-edge: #E2C1B5;
+  --card-lip: #DBC5BC;
+  --card-accent: #8A2623;
+}
+.designer-comp-card[data-tone="2"] {
+  --card-wash: #F7EBDA;
+  --card-edge: #E5C89E;
+  --card-lip: #DFCEB4;
+  --card-accent: #8C4A0E;
+}
+.designer-comp-card[data-tone="3"] {
+  --card-wash: #F2E5EE;
+  --card-edge: #D7B8CE;
+  --card-lip: #D3BECB;
+  --card-accent: #5C163B;
+}
+
+/* Active Top Card (pos = 0) */
+.designer-comp-card[data-stack-pos="0"] {
+  z-index: 10;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+/* Backing Card 1 (pos = 1) */
+.designer-comp-card[data-stack-pos="1"] {
+  z-index: 9;
+  opacity: 0.92;
+  transform: translate3d(14px, 10px, -30px) rotate(3.4deg) scale(0.975);
+}
+
+/* Backing Card 2 (pos = 2) */
+.designer-comp-card[data-stack-pos="2"] {
+  z-index: 8;
+  opacity: 0.82;
+  transform: translate3d(-14px, 16px, -60px) rotate(-3.8deg) scale(0.95);
+}
+
+/* Backing Card 3 (pos = 3) */
+.designer-comp-card[data-stack-pos="3"] {
+  z-index: 7;
+  opacity: 0.55;
+  transform: translate3d(8px, 22px, -90px) rotate(1.8deg) scale(0.925);
+}
+
+/* Deeper Cards in Deck (pos = hidden) */
+.designer-comp-card[data-stack-pos="rest"] {
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(0, 26px, -120px) scale(0.9);
+}
+
+/* Smooth Deal/Shuffle Entry Keyframe when a card becomes top */
+@keyframes cardDealToFront {
+  0% {
+    transform: translate3d(calc(var(--deal-dir, 1) * 34px), -14px, 36px) rotateY(calc(var(--deal-dir, 1) * 14deg)) rotateZ(calc(var(--deal-dir, 1) * 3.5deg)) scale(0.97);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+}
+
+.designer-comp-card.is-dealing {
+  animation: cardDealToFront 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interior Craft of Each Designer Competency Card */
+.dcard-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dcard-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--card-accent, var(--brand));
+}
+
+.dcard-crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid rgba(28, 20, 12, 0.08);
+  box-shadow: 0 4px 0 rgba(28, 20, 12, 0.05), 0 10px 20px -6px rgba(28, 20, 12, 0.1);
+  color: var(--card-accent, var(--brand));
+  display: grid;
+  place-items: center;
+  transform: rotate(5deg);
+  flex-shrink: 0;
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.designer-comp-card[data-stack-pos="0"]:hover .dcard-crest {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.dcard-title {
+  font-size: clamp(1.38rem, 2vw, 1.72rem);
+  font-weight: 650;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+  color: var(--ink-900);
+  margin: 0.25rem 0 0.35rem;
+}
+
+.dcard-def {
+  font-size: 0.88rem;
+  color: var(--ink-500);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.dcard-activity {
+  padding-top: 0.72rem;
+  border-top: 1px dashed rgba(28, 20, 12, 0.14);
+}
+
+.dcard-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--card-accent, var(--brand));
+  margin-bottom: 0.28rem;
+}
+
+.dcard-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+.dcard-quote {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.38vw, 1.24rem);
+  line-height: 1.32;
+  color: var(--ink-900);
+  margin: 0;
+}
+
+.dcard-footer {
+  padding: 0.85rem 1rem;
+  background: rgba(250, 245, 238, 0.78);
+  border: 1px solid rgba(28, 20, 12, 0.08);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.dcard-lookfor {
+  font-size: 0.82rem;
+  color: var(--ink-700);
+  line-height: 1.48;
+}
+
+.dcard-lookfor strong {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-400);
+  margin-bottom: 0.15rem;
+}
+
+/* Tactile Burgundy Capsule Button Inside Competency Cards ("Inspect ↑") */
+.matrix-inspect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.84rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--brand-border);
+  color: var(--brand);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(28, 20, 12, 0.06), inset 0 1px 0 rgba(255, 252, 247, 0.85);
+  transition:
+    background 0.18s var(--ease-snappy),
+    border-color 0.18s var(--ease-snappy),
+    color 0.18s var(--ease-snappy),
+    transform 0.18s var(--ease-spring),
+    box-shadow 0.18s var(--ease-snappy);
+}
+
+.matrix-inspect-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FAF5EE;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -2px rgba(125, 29, 50, 0.28);
+}
+
+.matrix-inspect-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Deck Browse Controls Under Stack */
+.deck-browse-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 1.35rem;
+}
+
+.deck-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  box-shadow: 0 2px 0 var(--line-card), 0 4px 10px rgba(28, 20, 12, 0.05);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink-900);
+  transition: transform 0.18s var(--ease-spring), border-color 0.18s, background 0.18s;
+}
+
+.deck-nav-btn:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.deck-index-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  min-width: 78px;
+  text-align: center;
+}
+
+.deck-principle-banner {
+  margin-top: 2.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-card);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ink-700);
+  max-width: 1140px;
+  margin-inline: auto;
+}

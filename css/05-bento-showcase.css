@@ -1,0 +1,191 @@
+/* ==========================================================================
+   NEW SECTION: 4-CARD INTERACTIVE ARCHITECTURAL BENTO SHOWCASE
+   ========================================================================== */
+.section {
+  padding-block: clamp(4.25rem, 7.2vw, 6.5rem);
+}
+
+.section--tint {
+  background: var(--bg-subtle);
+}
+
+.section-dark {
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.section-dark .subcopy { color: var(--ink-on-dark-muted); }
+
+.section-head-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 2.75rem;
+}
+
+.bento-showcase {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.bento-tile {
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.bento-7 { grid-column: span 7; }
+.bento-5 { grid-column: span 5; }
+
+.bento-tile__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand);
+}
+
+.bento-tile__title {
+  font-size: 1.22rem;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  margin: 0.25rem 0 0.4rem;
+  color: var(--ink-900);
+}
+
+.bento-tile__desc {
+  font-size: 0.87rem;
+  color: var(--ink-500);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.bento-well {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-grid);
+  border-radius: var(--r-md);
+  padding: 1rem 1.1rem;
+  position: relative;
+}
+
+/* Bento 1: Interactive Multi-Year Sparkline */
+.sparkline-svg {
+  width: 100%;
+  height: 92px;
+  overflow: visible;
+}
+
+.spark-node {
+  cursor: pointer;
+  transition: r 0.2s var(--ease-spring), fill 0.2s;
+}
+
+.spark-node:hover,
+.spark-node.is-active {
+  fill: var(--brand);
+}
+
+.sparkline-detail {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.79rem;
+}
+
+/* Bento 2: Signal vs Bias Animated Filter */
+.filter-lanes {
+  display: grid;
+  gap: 0.48rem;
+}
+
+.filter-lane {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 0.7rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: 7px;
+  font-size: 0.78rem;
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.elevated-card:hover .filter-lane--pass {
+  transform: translateX(4px);
+  border-color: var(--brand-border);
+}
+
+.filter-lane--block {
+  opacity: 0.76;
+  background: var(--bg-panel);
+}
+
+/* Bento 3: Interactive 3D Teacher Approval Card Stack */
+.approval-stack-stage {
+  position: relative;
+  min-height: 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stacked-draft-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--r-sm);
+  padding: 0.85rem 0.95rem;
+  box-shadow: 0 6px 16px -6px rgba(28, 20, 12, 0.09), 0 -4px 0 -2px #EFE4D6, 0 -8px 0 -4px #E2D2BF;
+  transition: transform 0.28s var(--ease-spring), opacity 0.24s ease;
+}
+
+.stacked-draft-card.is-cycling {
+  transform: translateY(6px) scale(0.97);
+  opacity: 0.35;
+}
+
+/* Bento 4: Divergent Branching Paths */
+.branch-selector {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.branch-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: 7px;
+  padding: 0.35rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: all 0.18s var(--ease-snappy);
+}
+
+.branch-btn[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.branch-output {
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--r-sm);
+  padding: 0.78rem 0.9rem;
+  font-size: 0.81rem;
+  display: grid;
+  gap: 0.35rem;
+}

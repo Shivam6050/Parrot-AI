@@ -1,0 +1,17 @@
+{
+  "name": "Parrot AI — K–12 Student Communication Platform",
+  "short_name": "Parrot AI",
+  "description": "AI-powered, teacher-reviewed student communication assessment and personalized development roadmaps for K–12 schools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EBE0",
+  "theme_color": "#7D1D32",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

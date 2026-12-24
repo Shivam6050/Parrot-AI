@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://parrot-ai-mu.vercel.app/sitemap.xml

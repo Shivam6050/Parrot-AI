@@ -1,0 +1,172 @@
+/* ==========================================================================
+   PARROT AI — Shared Motion, Segmented Pills, Swipes, Downloads & Toasts
+   ========================================================================== */
+
+export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+export function animatePanel(el) {
+  if (!el || reducedMotion.matches) return;
+  el.classList.remove("is-transitioning");
+  void el.offsetWidth;
+  el.classList.add("is-transitioning");
+}
+
+export function syncSlidingSegment(container) {
+  if (!container) return;
+  const pill = container.querySelector(".sliding-pill-bg");
+  const activeBtn = container.querySelector('[aria-selected="true"]');
+  if (!pill || !activeBtn) return;
+  pill.style.width = `${activeBtn.offsetWidth}px`;
+  pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+}
+
+export function syncAllSlidingSegments() {
+  document.querySelectorAll("[data-sliding-seg]").forEach(syncSlidingSegment);
+}
+
+const toastViewport = document.getElementById("toastViewport");
+export function showToast(title, subtext) {
+  if (!toastViewport) return;
+  const item = document.createElement("div");
+  item.className = "toast-item";
+  item.innerHTML = `
+    <span class="toast-dot" aria-hidden="true"></span>
+    <div>
+      <strong style="display:block; font-size:0.82rem;">${title}</strong>
+      ${subtext ? `<span style="color:#A3ABB8; font-size:0.75rem;">${subtext}</span>` : ""}
+    </div>
+  `;
+  toastViewport.appendChild(item);
+
+  setTimeout(() => {
+    item.classList.add("is-leaving");
+    setTimeout(() => {
+      if (item.parentNode) item.parentNode.removeChild(item);
+    }, 240);
+  }, 2900);
+}
+
+export function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: `${mime};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+}
+
+export function bindDeckSwipeAndKeys(containerEl, onStep) {
+  if (!containerEl) return;
+  let startX = null;
+  let startY = null;
+
+  containerEl.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.target && e.target.closest && e.target.closest("button, a, select, input")) return;
+      startX = e.clientX;
+      startY = e.clientY;
+    },
+    { passive: true }
+  );
+
+  containerEl.addEventListener(
+    "pointerup",
+    (e) => {
+      if (startX === null || startY === null) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      startX = null;
+      startY = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        onStep(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+
+  containerEl.addEventListener("pointercancel", () => {
+    startX = null;
+    startY = null;
+  });
+}
+
+export function initGlobalScrollAndSpotlight({ onResize } = {}) {
+  let rafSpot = false;
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      if (reducedMotion.matches || rafSpot) return;
+      rafSpot = true;
+      window.requestAnimationFrame(() => {
+        const card = e.target && e.target.closest ? e.target.closest(".elevated-card") : null;
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+          card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+        }
+        rafSpot = false;
+      });
+    },
+    { passive: true }
+  );
+
+  const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  const progressBar = document.getElementById("scrollProgressBar");
+  const siteHeader = document.getElementById("siteHeader");
+  const appBezel = document.getElementById("workspace");
+
+  function handleScrollEffects() {
+    const y = window.scrollY || 0;
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", y > 14);
+    }
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.max(0, Math.min(1, y / docHeight));
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    if (appBezel && !reducedMotion.matches && window.innerWidth > 840) {
+      const heroProgress = Math.max(0, Math.min(1, y / 340));
+      const tilt = ((1 - heroProgress) * 2.2).toFixed(2);
+      const lift = ((1 - heroProgress) * 6).toFixed(1);
+      appBezel.style.setProperty("--hero-tilt", `${tilt}deg`);
+      appBezel.style.setProperty("--hero-lift", `${lift}px`);
+    }
+  }
+
+  window.addEventListener("scroll", handleScrollEffects, { passive: true });
+  handleScrollEffects();
+
+  let resizeRaf = false;
+  window.addEventListener("resize", () => {
+    if (resizeRaf) return;
+    resizeRaf = true;
+    window.requestAnimationFrame(() => {
+      syncAllSlidingSegments();
+      if (onResize) onResize();
+      handleScrollEffects();
+      resizeRaf = false;
+    });
+  });
+}

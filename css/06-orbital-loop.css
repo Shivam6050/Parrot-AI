@@ -1,0 +1,760 @@
+/* ==========================================================================
+   TAILORED DARK EDITORIAL PLATES + 5-PROCESS ANIMATED ORBITAL LOOP
+   Warm Espresso-Obsidian & Royal Indigo Accents on Cashmere Beige Canvas
+   ========================================================================== */
+.dark-chapter-wrap {
+  padding-inline: clamp(0.6rem, 2vw, 1.85rem);
+  padding-block: clamp(1.35rem, 3.2vw, 2.5rem);
+}
+
+.dark-chapter-wrap > .section-orbital,
+.dark-chapter-wrap > .section-dark {
+  max-width: 1360px;
+  margin-inline: auto;
+  border-radius: clamp(20px, 2.5vw, 32px);
+  border: 1px solid rgba(255, 246, 234, 0.09);
+  box-shadow: 0 28px 68px -22px rgba(24, 17, 10, 0.34);
+}
+
+.section-orbital {
+  background:
+    radial-gradient(ellipse 68% 60% at 76% 50%, rgba(139, 35, 58, 0.25) 0%, rgba(28, 24, 23, 0) 64%),
+    linear-gradient(160deg, #211D1C 0%, #181514 58%, #121010 100%);
+  color: var(--ink-on-dark);
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.orbital-head {
+  margin-bottom: clamp(2.1rem, 4vw, 3rem);
+}
+
+.orbital-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(2.25rem, 5vw, 4.25rem);
+  align-items: center;
+}
+
+.section-orbital .section-tag {
+  background: rgba(223, 134, 153, 0.14);
+  border-color: rgba(236, 168, 183, 0.32);
+  color: #F2B8C6;
+}
+
+.section-orbital .h-section {
+  color: #F7F2EB;
+}
+
+.section-orbital .text-muted {
+  color: #A69E94;
+}
+
+.section-orbital .subcopy {
+  color: #C9C0B5;
+}
+
+/* Left Column: 5 Stacked Designer Process Cards + Controls */
+.orbital-deck-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding-inline: 0.45rem;
+}
+
+.orbital-deck-stack {
+  max-width: 550px;
+}
+
+.process-deck-card {
+  min-height: 472px;
+  padding: clamp(1.25rem, 2.6vw, 1.85rem);
+  color: var(--ink-900);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 247, 0.9),
+    0 4px 0 var(--card-lip, #D9C0C5),
+    0 26px 56px -14px rgba(0, 0, 0, 0.58);
+}
+
+.process-deck-card .dcard-title {
+  font-size: clamp(1.32rem, 1.9vw, 1.62rem);
+  margin: 0.28rem 0 0.35rem;
+}
+
+.process-deck-card .dcard-def {
+  font-size: 0.88rem;
+  line-height: 1.52;
+}
+
+/* Bespoke Realistic Continuous-Line Process Diagram Stage Inside Each Card */
+.pcard-diagram-stage {
+  background: linear-gradient(180deg, rgba(244, 235, 224, 0.72) 0%, rgba(250, 245, 238, 0.92) 100%);
+  border: 1px solid rgba(28, 20, 12, 0.1);
+  border-radius: 14px;
+  padding: 0.55rem 0.75rem 0.45rem;
+  box-shadow: inset 0 1px 2px rgba(28, 20, 12, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.pcard-diagram-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.pcard-diagram-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--card-accent, var(--brand));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pcard-diagram-tag::before {
+  content: "";
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-diagram-tag::before {
+  animation: pcardLiveDot 1.8s ease-in-out infinite;
+}
+
+.pcard-diagram-meta {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  color: var(--ink-400);
+}
+
+.pcard-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.pcard-svg path,
+.pcard-svg line,
+.pcard-svg circle,
+.pcard-svg rect {
+  vector-effect: non-scaling-stroke;
+}
+
+.pcard-example-footer {
+  padding: 0.78rem 0.95rem;
+  background: rgba(250, 245, 238, 0.84);
+  border: 1px solid rgba(28, 20, 12, 0.085);
+  border-left: 3px solid var(--card-accent, var(--brand));
+  border-radius: var(--r-md);
+}
+
+.pcard-example-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--card-accent, var(--brand));
+  margin-bottom: 0.2rem;
+}
+
+.pcard-example-quote {
+  margin: 0;
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.38vw, 1.24rem);
+  line-height: 1.32;
+  color: var(--ink-900);
+}
+
+/* Smooth SVG Process Diagram Animations (Active strictly on top card pos="0") */
+@keyframes pcardLiveDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+/* Shared Mini Human Face Jaw & Waves inside Process & Competency Diagrams */
+.pcard-jaw {
+  transform-origin: 70px 148px;
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-jaw--speak {
+  animation: pcardSpeakJaw 3.4s ease-in-out infinite;
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-jaw--turn-a {
+  animation: commJawCycle 7.2s ease-in-out 0s infinite;
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-jaw--turn-b {
+  animation: commJawCycle 7.2s ease-in-out -3.6s infinite;
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-head-nod--b {
+  transform-origin: 88px 212px;
+  animation: commHeadCycle 7.2s ease-in-out -3.6s infinite;
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-head-nod--listen {
+  transform-origin: 88px 212px;
+  animation: pcardGentleNod 3.6s ease-in-out infinite;
+}
+
+@keyframes pcardGentleNod {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  40% { transform: rotate(2.1deg) translateY(2px); }
+  62% { transform: rotate(0.4deg) translateY(0.5px); }
+  78% { transform: rotate(1.6deg) translateY(1.5px); }
+}
+
+@keyframes pcardSpeakJaw {
+  0%, 100% { transform: rotate(0deg); }
+  12% { transform: rotate(2.8deg); }
+  22% { transform: rotate(0.5deg); }
+  36% { transform: rotate(3.2deg); }
+  48% { transform: rotate(0.3deg); }
+  62% { transform: rotate(2.6deg); }
+  76% { transform: rotate(0deg); }
+}
+
+.pcard-wave {
+  opacity: 0.15;
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-wave--1 { animation: pcardWavePulse 2.4s ease-out 0s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-wave--2 { animation: pcardWavePulse 2.4s ease-out 0.18s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-wave--3 { animation: pcardWavePulse 2.4s ease-out 0.36s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-wave--4 { animation: pcardWavePulse 2.4s ease-out 0.54s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-wave--5 { animation: pcardWavePulse 2.4s ease-out 0.72s infinite; }
+
+@keyframes pcardWavePulse {
+  0% { opacity: 0.08; transform: translateX(-2px); }
+  40% { opacity: 0.92; transform: translateX(1.5px); }
+  85%, 100% { opacity: 0.08; transform: translateX(4px); }
+}
+
+/* Turn-taking waves for Two-Speaker Duet Diagrams */
+.pcard-turn-wave { opacity: 0; }
+.designer-comp-card[data-stack-pos="0"] .pcard-turn-a--1 { animation: commWave1 7.2s ease-out 0s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-turn-a--2 { animation: commWave2 7.2s ease-out 0s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-turn-a--3 { animation: commWave3 7.2s ease-out 0s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-turn-a--4 { animation: commWave4 7.2s ease-out 0s infinite; }
+
+.designer-comp-card[data-stack-pos="0"] .pcard-turn-b--1 { animation: commWave1 7.2s ease-out -3.6s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-turn-b--2 { animation: commWave2 7.2s ease-out -3.6s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-turn-b--3 { animation: commWave3 7.2s ease-out -3.6s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-turn-b--4 { animation: commWave4 7.2s ease-out -3.6s infinite; }
+
+.pcard-ear-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-ear-ring--a { animation: commListenRing1 7.2s ease-out 0s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-ear-ring--b { animation: commListenRing1 7.2s ease-out -3.6s infinite; }
+.designer-comp-card[data-stack-pos="0"] .pcard-ear-ring--pulse { animation: pcardEarSteady 2.8s ease-out var(--er-d, 0s) infinite; }
+
+@keyframes pcardEarSteady {
+  0% { opacity: 0; transform: scale(0.72); }
+  45% { opacity: 0.72; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.26); }
+}
+
+/* Acoustic Bars & Writing Ink Capture */
+.pcard-eq-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-eq-bar {
+  animation: pcardEqBounce 1.5s ease-in-out var(--eq-d, 0s) infinite;
+}
+
+@keyframes pcardEqBounce {
+  0%, 100% { transform: scaleY(0.42); opacity: 0.55; }
+  50% { transform: scaleY(1.12); opacity: 1; }
+}
+
+.pcard-ink-line {
+  stroke-dasharray: 96;
+  stroke-dashoffset: 96;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-ink-line {
+  animation: pcardWriteLine 3.6s ease-in-out var(--ink-d, 0s) infinite;
+}
+
+@keyframes pcardWriteLine {
+  0%, 8% { stroke-dashoffset: 96; opacity: 0.3; }
+  48%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 96; opacity: 0.25; }
+}
+
+/* Gliding Fountain-Pen Nib for Written Communication */
+.designer-comp-card[data-stack-pos="0"] .pcard-pen-nib {
+  animation: pcardPenDraft 3.6s ease-in-out infinite;
+}
+
+@keyframes pcardPenDraft {
+  0% { transform: translate(0, 0); }
+  26% { transform: translate(62px, 0); }
+  34% { transform: translate(4px, 15px); }
+  60% { transform: translate(74px, 15px); }
+  68% { transform: translate(4px, 30px); }
+  88% { transform: translate(52px, 30px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Gliding Rubric Evidence Scanner & Ray */
+.designer-comp-card[data-stack-pos="0"] .pcard-scan-lens {
+  animation: pcardLensGlide 4.2s ease-in-out infinite;
+}
+
+@keyframes pcardLensGlide {
+  0%, 100% { transform: translate(0, 0); }
+  38% { transform: translate(32px, 12px); }
+  72% { transform: translate(12px, 24px); }
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-evidence-hl {
+  animation: pcardHighlightGlow 4.2s ease-in-out var(--hl-d, 0s) infinite;
+}
+
+@keyframes pcardHighlightGlow {
+  0%, 100% { opacity: 0.28; }
+  45%, 75% { opacity: 0.95; }
+}
+
+.pcard-flow-ray {
+  stroke-dasharray: 5 5;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-flow-ray {
+  animation: pcardDashFlow 1.6s linear infinite;
+}
+
+@keyframes pcardDashFlow {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Adaptive Path Draw & Milestone Nodes */
+.pcard-roadmap-trace {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-roadmap-trace {
+  animation: pcardRoadmapDraw 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pcardRoadmapDraw {
+  0%, 6% { stroke-dashoffset: 220; opacity: 0.4; }
+  58%, 84% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 220; opacity: 0.3; }
+}
+
+.designer-comp-card[data-stack-pos="0"] .pcard-milestone {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pcardNodePop 3.8s ease-in-out var(--ms-d, 0s) infinite;
+}
+
+@keyframes pcardNodePop {
+  0%, 18% { transform: scale(0.85); opacity: 0.45; }
+  42%, 82% { transform: scale(1.16); opacity: 1; }
+  96%, 100% { transform: scale(0.85); opacity: 0.45; }
+}
+
+/* Sequential Scaffold / Stage Pills Lighting Up */
+.designer-comp-card[data-stack-pos="0"] .pcard-scaffold-pill {
+  animation: pcardPillGlow 3.6s ease-in-out var(--sp-d, 0s) infinite;
+}
+
+@keyframes pcardPillGlow {
+  0%, 100% { opacity: 0.48; transform: translateY(0); }
+  35%, 65% { opacity: 1; transform: translateY(-1.5px); }
+}
+
+/* Presentation Bar Chart Rise & Audience Switch */
+.pcard-chart-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-chart-bar {
+  animation: pcardBarRise 3.4s cubic-bezier(0.22, 1, 0.36, 1) var(--cb-d, 0s) infinite;
+}
+
+@keyframes pcardBarRise {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.6; }
+  45%, 80% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Register Adaptability Dual-Channel Alternation */
+.designer-comp-card[data-stack-pos="0"] .pcard-reg-chan--a {
+  animation: pcardRegA 4.8s ease-in-out infinite;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-reg-chan--b {
+  animation: pcardRegB 4.8s ease-in-out infinite;
+}
+
+@keyframes pcardRegA {
+  0%, 45% { opacity: 1; }
+  52%, 95% { opacity: 0.34; }
+  100% { opacity: 1; }
+}
+
+@keyframes pcardRegB {
+  0%, 45% { opacity: 0.34; }
+  52%, 95% { opacity: 1; }
+  100% { opacity: 0.34; }
+}
+
+/* Rising Growth Curve & Continuous Loop Orbit */
+.pcard-growth-curve {
+  stroke-dasharray: 210;
+  stroke-dashoffset: 210;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-growth-curve {
+  animation: pcardGrowthDraw 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pcardGrowthDraw {
+  0%, 8% { stroke-dashoffset: 210; }
+  58%, 86% { stroke-dashoffset: 0; }
+  98%, 100% { stroke-dashoffset: 210; }
+}
+
+.pcard-loop-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.designer-comp-card[data-stack-pos="0"] .pcard-loop-rotor {
+  animation: pcardLoopSpin 6.5s linear infinite;
+}
+
+@keyframes pcardLoopSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Orbital Controls Bar Under Stacked Deck */
+.orbital-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+  width: 100%;
+  max-width: 550px;
+  flex-wrap: wrap;
+}
+
+.orbital-round-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-snappy), border-color 0.2s, transform 0.2s var(--ease-spring);
+}
+
+.orbital-round-btn:hover {
+  background: rgba(139, 35, 58, 0.28);
+  border-color: #ECA8B7;
+  transform: scale(1.06);
+}
+
+.orbital-round-btn:active {
+  transform: scale(0.96);
+}
+
+.orbital-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #C9C0B5;
+  margin-inline: 0.25rem 0.45rem;
+}
+
+.orbital-autoplay-btn {
+  margin-left: auto;
+  background: rgba(255, 248, 240, 0.06);
+  border: 1px solid rgba(255, 248, 240, 0.16);
+  color: #EFE9E0;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.orbital-autoplay-btn:hover,
+.orbital-autoplay-btn[aria-pressed="true"] {
+  background: rgba(139, 35, 58, 0.28);
+  border-color: rgba(236, 168, 183, 0.48);
+  color: #FFFFFF;
+}
+
+/* Right Side: 5-Node Continuous Circular Loop Wheel */
+.orbital-wheel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.orbital-wheel::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 48% 42%, rgba(139, 35, 58, 0.24), rgba(28, 24, 23, 0.86) 66%, rgba(18, 15, 15, 0.96));
+  border: 1px solid rgba(255, 248, 240, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 240, 0.1), 0 28px 60px rgba(0, 0, 0, 0.55);
+  z-index: -1;
+}
+
+.orbital-wheel::after {
+  content: "";
+  position: absolute;
+  inset: 22.5%;
+  border-radius: 50%;
+  border: 1px dashed rgba(236, 168, 183, 0.22);
+  box-shadow: inset 0 10px 28px rgba(0, 0, 0, 0.45);
+  z-index: -1;
+}
+
+.orbital-track-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.orbital-base-ring {
+  fill: none;
+  stroke: rgba(208, 188, 178, 0.24);
+  stroke-width: 1.75;
+  stroke-dasharray: 4 6;
+}
+
+.orbital-progress-arc {
+  fill: none;
+  stroke: #DF8699;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(223, 134, 153, 0.58));
+  transition: stroke-dashoffset 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbital-pulse-trace {
+  fill: none;
+  stroke: #EBC478;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  opacity: 0;
+}
+
+.orbital-pulse-trace.is-tracing {
+  animation: orbitalSweep 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes orbitalSweep {
+  0% { stroke-dashoffset: 18; opacity: 0.95; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* Shortest-Path Rotating Pointer Dial */
+.orbital-dial {
+  position: absolute;
+  inset: 21%;
+  transform: rotate(var(--dial-turn, 0deg));
+  transition: transform 0.68s cubic-bezier(0.19, 0.76, 0.21, 1);
+  pointer-events: none;
+}
+
+.orbital-dial__tip {
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 13px;
+  height: 13px;
+  transform: translateX(-50%);
+  background: #DF8699;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  filter: drop-shadow(0 0 8px rgba(223, 134, 153, 0.68));
+}
+
+/* Central Hub */
+.orbital-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 41%;
+  height: 41%;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #2A2323 0%, #171414 100%);
+  border: 1px solid rgba(236, 168, 183, 0.28);
+  box-shadow: inset 0 1px 1px rgba(255, 248, 240, 0.14), 0 16px 36px rgba(0, 0, 0, 0.58);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+  gap: 0.3rem;
+}
+
+.orbital-hub__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(139, 35, 58, 0.24);
+  border: 1px solid rgba(236, 168, 183, 0.34);
+  color: #F7D4DC;
+  display: grid;
+  place-items: center;
+}
+
+.orbital-hub__label {
+  font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+  font-weight: 650;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.orbital-hub__active-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #F2B8C6;
+}
+
+/* 5 Positioned Orbital Nodes */
+.orbital-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.36rem;
+  cursor: pointer;
+  color: #DDD5CC;
+  z-index: 3;
+}
+
+.orbital-node__disc {
+  width: clamp(48px, 5vw, 66px);
+  height: clamp(48px, 5vw, 66px);
+  border-radius: 50%;
+  background: linear-gradient(160deg, #2B2424 0%, #1A1616 100%);
+  border: 1.5px solid rgba(236, 168, 183, 0.34);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 248, 240, 0.12);
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition:
+    transform 0.32s var(--ease-spring),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.orbital-node__dot {
+  position: absolute;
+  top: -3px;
+  right: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #4E2730;
+  border: 2px solid #161313;
+  transition: background 0.25s, transform 0.25s var(--ease-spring), box-shadow 0.25s;
+}
+
+@media (hover: hover) {
+  .orbital-node:hover .orbital-node__disc {
+    transform: scale(1.07);
+    border-color: #F2B8C6;
+    color: #FFFFFF;
+  }
+}
+
+.orbital-node[aria-selected="true"] .orbital-node__disc {
+  background: linear-gradient(145deg, #FAF5EE 0%, #F4E3E6 100%);
+  color: #5E1424;
+  border-color: #FAF5EE;
+  transform: translateY(-4px) scale(1.1);
+  box-shadow:
+    0 0 0 7px rgba(155, 44, 68, 0.28),
+    0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+.orbital-node[aria-selected="true"] .orbital-node__dot {
+  background: #E8C48B;
+  border-color: #5E1424;
+  transform: scale(1.22);
+  box-shadow: 0 0 9px rgba(232, 196, 139, 0.72);
+}
+
+.orbital-node__title {
+  font-size: 0.8rem;
+  font-weight: 650;
+  background: rgba(18, 15, 15, 0.92);
+  border: 1px solid rgba(255, 248, 240, 0.12);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.orbital-node[aria-selected="true"] .orbital-node__title {
+  color: #F7D4DC;
+  border-color: rgba(236, 168, 183, 0.48);
+  background: rgba(46, 22, 28, 0.96);
+}
+
+.clean-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.1rem 0;
+  display: grid;
+  gap: 0.62rem;
+}
+
+.clean-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.89rem;
+  color: var(--ink-700);
+}
+
+.check-icon { color: var(--brand); font-weight: 700; }
+
+.stage-visual-mock {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-card);
+  border-radius: var(--r-md);
+  padding: 1.2rem;
+}

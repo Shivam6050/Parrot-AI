@@ -1,0 +1,473 @@
+/* ==========================================================================
+   PRECISION 3-COLUMN STICKY HEADER + GLIDING CAPSULE NAVIGATION DOCK
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: rgba(244, 235, 224, 0.82);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(216, 199, 178, 0.72);
+  transition:
+    background-color 0.26s var(--ease-snappy),
+    border-color 0.26s var(--ease-snappy),
+    box-shadow 0.26s var(--ease-snappy);
+}
+
+.site-header.is-scrolled {
+  background: rgba(248, 241, 232, 0.94);
+  border-bottom-color: var(--line-card);
+  box-shadow: 0 10px 30px -16px rgba(28, 20, 12, 0.12);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--brand) 0%, #B83B56 100%);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.08s linear;
+  pointer-events: none;
+}
+
+/* Collision-proof 3-slot architectural header grid (Brand | Capsule Nav | Actions)
+   Using minmax(max-content, 1fr) guarantees side slots never collapse below their
+   intrinsic width, eliminating any overlap between .nav-dock and .cmd-trigger (Ctrl K). */
+.site-header__inner {
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: clamp(0.65rem, 1.4vw, 1.25rem);
+  height: 4.35rem;
+}
+
+.header-brand-slot {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 650;
+  font-size: 1.04rem;
+  letter-spacing: -0.025em;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+.brand__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #872036 0%, #531120 100%);
+  color: #FAF5EE;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 240, 0.28),
+    0 2px 5px rgba(83, 17, 32, 0.22),
+    0 8px 18px -6px rgba(83, 17, 32, 0.28);
+  transition: transform 0.24s var(--ease-spring), background 0.2s ease;
+}
+
+.brand:hover .brand__mark {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.brand__wordmark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand__title {
+  font-weight: 650;
+}
+
+/* Center Frosted Capsule Navigation Dock */
+.nav-dock {
+  justify-self: center;
+  min-width: 0;
+}
+
+.nav-dock__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 4px;
+  background: rgba(230, 215, 196, 0.72);
+  border: 1px solid rgba(28, 20, 12, 0.08);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 245, 0.65),
+    0 1px 2px rgba(28, 20, 12, 0.04);
+  isolation: isolate;
+}
+
+/* Gliding Hover Ghost Pill */
+.nav-pill-hover {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: rgba(28, 20, 12, 0.055);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 0.24s var(--ease-spring),
+    width 0.24s var(--ease-spring),
+    opacity 0.18s ease;
+}
+
+/* Gliding Active Scroll-Spy Pill */
+.nav-pill-active {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--bg-card);
+  box-shadow:
+    0 1px 3px rgba(28, 20, 12, 0.1),
+    0 0 0 1px rgba(28, 20, 12, 0.05);
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    transform 0.34s var(--ease-spring),
+    width 0.34s var(--ease-spring);
+}
+
+.site-nav__link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.84rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--ink-500);
+  white-space: nowrap;
+  transition: color 0.18s var(--ease-snappy);
+}
+
+.site-nav__link:hover {
+  color: var(--ink-900);
+}
+
+.site-nav__link[aria-current="location"] {
+  color: var(--ink-900);
+  font-weight: 620;
+}
+
+.site-nav__link--drawer-only {
+  display: none;
+}
+
+.nav-drawer-footer {
+  display: none;
+}
+
+.nav-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  background: rgba(12, 14, 18, 0.32);
+  backdrop-filter: blur(3px);
+  animation: fadeBackdrop 0.2s ease both;
+}
+
+/* Right Actions Slot — unified 36px optical height across Ctrl K + CTA + Menu */
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.48rem;
+  flex-shrink: 0;
+}
+
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  height: 2.25rem;
+  background: rgba(248, 241, 232, 0.88);
+  border: 1px solid var(--line-card);
+  border-radius: 999px;
+  padding: 0 0.54rem 0 0.64rem;
+  font-size: 0.75rem;
+  color: var(--ink-500);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 247, 0.82);
+  transition: border-color 0.16s, background 0.16s, color 0.16s, box-shadow 0.16s;
+}
+
+.cmd-trigger:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink-900);
+  box-shadow: 0 2px 6px rgba(28, 20, 12, 0.07);
+}
+
+.cmd-trigger kbd {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: 5px;
+  padding: 0.18rem 0.36rem;
+  color: var(--ink-700);
+}
+
+.header-cta-btn {
+  height: 2.25rem;
+  border-radius: 999px;
+  padding: 0 0.94rem;
+  font-size: 0.81rem;
+  white-space: nowrap;
+}
+
+.header-cta-short {
+  display: none;
+}
+
+/* Classic 3-Line Animated Hamburger -> Precision X Close Button */
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 0.48rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: 999px;
+  padding: 0.42rem 0.82rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  box-shadow: var(--shadow-btn-light);
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s;
+}
+
+.mobile-menu-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--line-strong);
+}
+
+.hamburger-bars {
+  width: 16px;
+  height: 12px;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hamburger-bars span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.75px;
+  background: currentColor;
+  border-radius: 99px;
+  transform-origin: center;
+  transition:
+    transform 0.24s var(--ease-spring),
+    top 0.24s var(--ease-spring),
+    opacity 0.18s ease;
+}
+
+.hamburger-bars span:nth-child(1) { top: 1px; }
+.hamburger-bars span:nth-child(2) { top: 5.15px; }
+.hamburger-bars span:nth-child(3) { top: 9.3px; }
+
+.mobile-menu-btn[aria-expanded="true"] .hamburger-bars span:nth-child(1) {
+  top: 5.15px;
+  transform: rotate(45deg);
+}
+
+.mobile-menu-btn[aria-expanded="true"] .hamburger-bars span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+.mobile-menu-btn[aria-expanded="true"] .hamburger-bars span:nth-child(3) {
+  top: 5.15px;
+  transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   TACTILE MICRO-BEVEL BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.2rem;
+  border-radius: var(--r-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background 0.18s var(--ease-snappy),
+    border-color 0.18s var(--ease-snappy),
+    transform 0.18s var(--ease-spring),
+    box-shadow 0.2s var(--ease-snappy);
+  line-height: 1.2;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn--sm {
+  padding: 0.44rem 0.86rem;
+  font-size: 0.81rem;
+}
+
+.btn--dark {
+  background: var(--ink-900);
+  color: #FAF5EE;
+  border-color: #0D0B0A;
+  box-shadow: var(--shadow-btn-dark);
+}
+
+.btn--dark:hover {
+  background: #2C2420;
+}
+
+.btn--brand {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: #5E1424;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 10px rgba(125, 29, 50, 0.25);
+}
+
+.btn--brand:hover {
+  background: var(--brand-hover);
+}
+
+.btn--light {
+  background: var(--bg-card);
+  color: var(--ink-900);
+  border-color: var(--line-card);
+  box-shadow: var(--shadow-btn-light);
+}
+
+.btn--light:hover {
+  background: var(--bg-panel);
+  border-color: var(--line-strong);
+}
+
+.btn__icon-shift {
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.btn:hover .btn__icon-shift {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brand);
+  margin-bottom: 0.75rem;
+  padding: 0.22rem 0.65rem;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  border-radius: 999px;
+}
+
+.section-dark .section-tag {
+  background: rgba(223, 134, 153, 0.14);
+  border-color: rgba(223, 134, 153, 0.32);
+  color: #F2B8C6;
+}
+
+.section-tag__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.h-hero {
+  font-size: clamp(2.45rem, 4.8vw, 4.05rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.038em;
+  margin: 0 auto 1.15rem;
+  max-width: 19.5ch;
+  color: var(--ink-900);
+}
+
+.serif-italic-accent {
+  font-family: var(--font-serif-accent);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+  color: var(--brand);
+}
+
+.serif-italic-on-dark {
+  font-family: var(--font-serif-accent);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+  color: #F2B8C6;
+}
+
+.h-section {
+  font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+  font-weight: 650;
+  line-height: 1.11;
+  letter-spacing: -0.033em;
+  margin: 0 0 0.85rem;
+  color: var(--ink-900);
+}
+
+.text-muted {
+  color: var(--ink-400);
+  font-weight: 550;
+}
+
+.section-dark .h-section { color: #FFFFFF; }
+.section-dark .text-muted { color: #7D8594; }
+
+.subcopy {
+  font-size: clamp(1rem, 1.18vw, 1.1rem);
+  color: var(--ink-500);
+  line-height: 1.62;
+  max-width: 58ch;
+  margin: 0;
+}

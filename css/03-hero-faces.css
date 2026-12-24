@@ -1,0 +1,445 @@
+/* ==========================================================================
+   HERO + CONTINUOUS-LINE COMMUNICATING FACES DUET + PROCESS STUDIO
+   ========================================================================== */
+.hero {
+  padding-top: clamp(2.1rem, 4.6vw, 4.1rem);
+  padding-bottom: clamp(3rem, 6vw, 5.25rem);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -5%, rgba(125, 29, 50, 0.065), transparent 68%),
+    linear-gradient(180deg, #F7EFE5 0%, #F4EBE0 58%, #EFE3D4 100%);
+  overflow: hidden;
+}
+
+.hero__container {
+  max-width: 1340px;
+}
+
+/* Three-zone first-screen stage across EVERY device: Left Face -> Hero Intro <- Right Face */
+.hero__stage-duet {
+  display: grid;
+  grid-template-columns: clamp(148px, 16.5vw, 224px) minmax(0, 720px) clamp(148px, 16.5vw, 224px);
+  grid-template-areas: "left copy right";
+  align-items: start;
+  justify-content: space-between;
+  gap: clamp(0.45rem, 1.6vw, 1.65rem);
+  margin: 0 auto 2.85rem;
+}
+
+.hero__intro {
+  grid-area: copy;
+  text-align: center;
+  max-width: 720px;
+  min-width: 0;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Sculptural Continuous-Line Human Profiles (Optically centered beside Hero Headline) */
+.comm-figure {
+  --turn-dur: 8.6s;
+  --turn-delay: 0s;
+  margin: 0;
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.comm-figure--left {
+  grid-area: left;
+  --turn-delay: 0s;
+}
+
+.comm-figure--right {
+  grid-area: right;
+  --turn-delay: -4.3s;
+}
+
+.comm-figure__canvas {
+  width: 100%;
+  max-width: 222px;
+  position: relative;
+}
+
+.comm-figure__canvas::before {
+  content: "";
+  position: absolute;
+  inset: 14% 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 29, 50, 0.085) 0%, rgba(125, 29, 50, 0) 72%);
+  animation: commAuraPulse var(--turn-dur) ease-in-out var(--turn-delay) infinite;
+}
+
+.comm-face-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 20px rgba(11, 14, 23, 0.035));
+}
+
+/* Continuous-Line Pen Strokes (Single Unbroken Border — Pure Lines & Curves) */
+.comm-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.comm-line--profile {
+  stroke-width: 1.85px;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: commDrawIn 1.35s var(--ease-out-expo) 0.06s forwards;
+}
+
+.comm-line--neck {
+  stroke-width: 1.55px;
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  animation: commDrawIn 1.05s var(--ease-out-expo) 0.22s forwards;
+}
+
+.comm-line--ear {
+  stroke: var(--ink-700);
+  stroke-width: 1.3px;
+  opacity: 0.76;
+}
+
+.comm-line--detail {
+  stroke: var(--ink-700);
+  stroke-width: 1.25px;
+  opacity: 0.78;
+}
+
+.comm-line--detail-soft {
+  stroke: var(--ink-500);
+  stroke-width: 1.05px;
+  opacity: 0.46;
+}
+
+/* Head Poise (Cervical pivot at 88px 212px) */
+.comm-head-group {
+  transform-origin: 88px 212px;
+  animation: commHeadCycle var(--turn-dur) ease-in-out var(--turn-delay) infinite;
+}
+
+/* Articulated Lower Lip & Jawline (TMJ hinge pivot at 70px 148px) */
+.comm-jaw-group {
+  transform-origin: 70px 148px;
+  animation: commJawCycle var(--turn-dur) ease-in-out var(--turn-delay) infinite;
+}
+
+.comm-mouth-aperture {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.2px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  animation: commMouthCycle var(--turn-dur) ease-in-out var(--turn-delay) infinite;
+}
+
+/* 6 Cascading Outgoing Acoustic Voice Waves (Active during 0%–47% Speaking turn) */
+.comm-wave {
+  fill: none;
+  stroke: var(--brand);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.comm-wave--1 {
+  stroke-width: 1.55px;
+  animation: commWave1 var(--turn-dur) ease-out var(--turn-delay) infinite;
+}
+
+.comm-wave--2 {
+  stroke-width: 1.45px;
+  animation: commWave2 var(--turn-dur) ease-out var(--turn-delay) infinite;
+}
+
+.comm-wave--3 {
+  stroke-width: 1.35px;
+  animation: commWave3 var(--turn-dur) ease-out var(--turn-delay) infinite;
+}
+
+.comm-wave--4 {
+  stroke: #9B2C44;
+  stroke-width: 1.25px;
+  animation: commWave4 var(--turn-dur) ease-out var(--turn-delay) infinite;
+}
+
+.comm-wave--5 {
+  stroke: #B84D63;
+  stroke-width: 1.15px;
+  animation: commWave5 var(--turn-dur) ease-out var(--turn-delay) infinite;
+}
+
+.comm-wave--6 {
+  stroke: #D47A8D;
+  stroke-width: 1.05px;
+  animation: commWave6 var(--turn-dur) ease-out var(--turn-delay) infinite;
+}
+
+/* Subtle Concentric Ear Reception Pulse (Active during 52%–96% Listening turn) */
+.comm-listen-ring {
+  fill: none;
+  stroke: var(--brand-bright);
+  stroke-width: 1.15px;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.comm-listen-ring--1 {
+  animation: commListenRing1 var(--turn-dur) ease-out var(--turn-delay) infinite;
+}
+
+.comm-listen-ring--2 {
+  animation: commListenRing2 var(--turn-dur) ease-out var(--turn-delay) infinite;
+}
+
+/* Synchronized Architectural Role Micro-Pill (Speaking <-> Listening) */
+.comm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(250, 245, 238, 0.88);
+  border: 1px solid var(--line-card);
+  box-shadow: 0 2px 6px rgba(28, 20, 12, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.comm-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: commDotCycle var(--turn-dur) ease-in-out var(--turn-delay) infinite;
+}
+
+.comm-status-stack {
+  display: grid;
+  align-items: center;
+}
+
+.comm-role-text {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s ease;
+}
+
+.comm-role-text--speak {
+  color: var(--brand);
+  animation: commLabelSpeak var(--turn-dur) ease-in-out var(--turn-delay) infinite;
+}
+
+.comm-role-text--listen {
+  color: var(--ink-500);
+  animation: commLabelListen var(--turn-dur) ease-in-out var(--turn-delay) infinite;
+}
+
+/* Keyframes for Natural Turn-Taking Dialogue (0%-46% Speaking | 50%-96% Listening) */
+@keyframes commDrawIn {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes commAuraPulse {
+  0%, 44% { opacity: 1; transform: scale(1.04); }
+  52%, 96% { opacity: 0.38; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes commHeadCycle {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  10%, 36% { transform: translate(2.5px, -2px) rotate(-1.1deg); }
+  48% { transform: translate(0, 0) rotate(0deg); }
+  62% { transform: translate(-1px, 0.5px) rotate(0.7deg); }
+  /* Attentive listening nod */
+  70% { transform: translate(-1px, 2.5px) rotate(2.1deg); }
+  78% { transform: translate(-0.5px, 0.5px) rotate(0.5deg); }
+  85% { transform: translate(-1px, 1.8px) rotate(1.5deg); }
+  95%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes commJawCycle {
+  0%, 2% { transform: rotate(0deg); }
+  6% { transform: rotate(2.7deg); }
+  10% { transform: rotate(0.6deg); }
+  15% { transform: rotate(3.2deg); }
+  20% { transform: rotate(0.2deg); }
+  26% { transform: rotate(2.9deg); }
+  31% { transform: rotate(0.9deg); }
+  36% { transform: rotate(2.4deg); }
+  42%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes commMouthCycle {
+  0%, 3% { opacity: 0; }
+  6%, 16% { opacity: 0.72; }
+  20% { opacity: 0.15; }
+  25%, 37% { opacity: 0.72; }
+  42%, 100% { opacity: 0; }
+}
+
+@keyframes commWave1 {
+  0%, 3% { opacity: 0; transform: translateX(-2px); }
+  7%, 19% { opacity: 0.92; transform: translateX(1px); }
+  23% { opacity: 0.28; transform: translateX(2px); }
+  27%, 38% { opacity: 0.92; transform: translateX(1px); }
+  44%, 100% { opacity: 0; transform: translateX(4px); }
+}
+
+@keyframes commWave2 {
+  0%, 5% { opacity: 0; transform: translateX(-2px); }
+  10%, 21% { opacity: 0.78; transform: translateX(1.5px); }
+  25% { opacity: 0.22; transform: translateX(3px); }
+  29%, 40% { opacity: 0.78; transform: translateX(1.5px); }
+  45%, 100% { opacity: 0; transform: translateX(5px); }
+}
+
+@keyframes commWave3 {
+  0%, 7% { opacity: 0; transform: translateX(-3px); }
+  13%, 23% { opacity: 0.65; transform: translateX(2px); }
+  27% { opacity: 0.18; transform: translateX(3.5px); }
+  31%, 42% { opacity: 0.65; transform: translateX(2px); }
+  46%, 100% { opacity: 0; transform: translateX(6px); }
+}
+
+@keyframes commWave4 {
+  0%, 9% { opacity: 0; transform: translateX(-3px); }
+  16%, 25% { opacity: 0.52; transform: translateX(2.5px); }
+  29% { opacity: 0.14; transform: translateX(4px); }
+  33%, 43% { opacity: 0.52; transform: translateX(2.5px); }
+  47%, 100% { opacity: 0; transform: translateX(7px); }
+}
+
+@keyframes commWave5 {
+  0%, 11% { opacity: 0; transform: translateX(-3.5px); }
+  19%, 27% { opacity: 0.38; transform: translateX(3px); }
+  31% { opacity: 0.1; transform: translateX(4.5px); }
+  35%, 45% { opacity: 0.38; transform: translateX(3px); }
+  48%, 100% { opacity: 0; transform: translateX(8px); }
+}
+
+@keyframes commWave6 {
+  0%, 13% { opacity: 0; transform: translateX(-4px); }
+  22%, 29% { opacity: 0.25; transform: translateX(3.5px); }
+  33% { opacity: 0.08; transform: translateX(5px); }
+  37%, 46% { opacity: 0.25; transform: translateX(3.5px); }
+  49%, 100% { opacity: 0; transform: translateX(9px); }
+}
+
+@keyframes commListenRing1 {
+  0%, 52% { opacity: 0; transform: scale(0.75); }
+  62%, 82% { opacity: 0.55; transform: scale(1.06); }
+  94%, 100% { opacity: 0; transform: scale(1.2); }
+}
+
+@keyframes commListenRing2 {
+  0%, 56% { opacity: 0; transform: scale(0.75); }
+  67%, 85% { opacity: 0.32; transform: scale(1.08); }
+  95%, 100% { opacity: 0; transform: scale(1.22); }
+}
+
+@keyframes commDotCycle {
+  0%, 46% { background: var(--brand); box-shadow: 0 0 0 3px rgba(125, 29, 50, 0.18); }
+  50%, 96% { background: #C86D80; box-shadow: 0 0 0 0 rgba(125, 29, 50, 0); }
+  100% { background: var(--brand); box-shadow: 0 0 0 3px rgba(125, 29, 50, 0.18); }
+}
+
+@keyframes commLabelSpeak {
+  0%, 46% { opacity: 1; transform: translateY(0); }
+  50%, 96% { opacity: 0; transform: translateY(-3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes commLabelListen {
+  0%, 46% { opacity: 0; transform: translateY(3px); }
+  50%, 96% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comm-line--profile,
+  .comm-line--neck,
+  .pcard-ink-line,
+  .pcard-roadmap-trace,
+  .pcard-growth-curve {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .pcard-wave--1,
+  .pcard-wave--2,
+  .pcard-wave--3,
+  .pcard-turn-a--1,
+  .pcard-turn-a--2 {
+    opacity: 0.65 !important;
+  }
+  .comm-figure--left .comm-wave--1,
+  .comm-figure--left .comm-wave--2,
+  .comm-figure--left .comm-wave--3,
+  .comm-figure--left .comm-wave--4 {
+    opacity: 0.55 !important;
+  }
+  .comm-figure--left .comm-role-text--listen,
+  .comm-figure--right .comm-role-text--speak {
+    opacity: 0 !important;
+  }
+  .comm-figure--right .comm-role-text--listen {
+    opacity: 1 !important;
+  }
+}
+
+.hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.82rem 0.3rem 0.42rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 500;
+  color: var(--ink-700);
+  margin-bottom: 1.3rem;
+  box-shadow: 0 2px 6px rgba(28, 20, 12, 0.05);
+  white-space: nowrap;
+}
+
+.hero__pill-sub-compact {
+  display: none;
+}
+
+.hero__pill-badge {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 0.72rem;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+}
+
+.hero__intro .subcopy {
+  margin: 0 auto 1.7rem;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}

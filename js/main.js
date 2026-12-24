@@ -1,0 +1,51 @@
+/* ==========================================================================
+   PARROT AI — Modular Frontend Entry Point (Native ES Modules, Zero Build)
+   ========================================================================== */
+
+import { syncAllSlidingSegments, initGlobalScrollAndSpotlight } from "./ui/motion.js";
+import { initBentoWidgets } from "./ui/bento-widgets.js";
+import { initStudioEvaluator } from "./ui/studio-evaluator.js";
+import { initOrbitalLoop } from "./ui/orbital-loop.js";
+import { initCompetencyDeck } from "./ui/competency-deck.js";
+import { initRolesAndPilot } from "./ui/roles-and-pilot.js";
+import { initNavigation } from "./ui/navigation.js";
+
+document.documentElement.classList.add("js-ready");
+
+const studio = initStudioEvaluator();
+initBentoWidgets();
+initOrbitalLoop();
+initCompetencyDeck({
+  state: studio.state,
+  selectStudioTab: studio.selectStudioTab,
+});
+initRolesAndPilot();
+
+const nav = initNavigation({
+  selectStudioTab: studio.selectStudioTab,
+  focusSandboxInput: studio.focusSandboxInput,
+});
+
+initGlobalScrollAndSpotlight({
+  onResize: () => {
+    nav.updateScrollSpy();
+    nav.syncNavActivePill();
+  },
+});
+
+studio.renderStudio(false);
+nav.updateScrollSpy();
+
+window.requestAnimationFrame(() => {
+  syncAllSlidingSegments();
+  nav.syncNavActivePill();
+});
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    syncAllSlidingSegments();
+    nav.syncNavActivePill();
+  });
+}
+
+studio.hydrateFromBackend();

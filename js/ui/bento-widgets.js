@@ -1,0 +1,71 @@
+/* ==========================================================================
+   PARROT AI — Interactive Bento Capabilities Widgets (#capabilities)
+   ========================================================================== */
+
+import { SPARK_MILESTONES, DRAFT_QUEUE, BRANCH_PLANS } from "../data/bento-data.js";
+import { animatePanel, showToast } from "./motion.js";
+
+export function initBentoWidgets() {
+const sparkNodes = Array.from(document.querySelectorAll(".spark-node"));
+const sparkBox = document.getElementById("sparklineDetailBox");
+
+function selectSparkMilestone(idx) {
+  const item = SPARK_MILESTONES[idx];
+  if (!item || !sparkBox) return;
+  sparkNodes.forEach((n, i) => {
+    const active = i === idx;
+    n.classList.toggle("is-active", active);
+    n.setAttribute("r", active ? "6.8" : "5.5");
+    n.setAttribute("fill", active ? "#7D1D32" : "#FAF5EE");
+    n.setAttribute("stroke", active ? "#FAF5EE" : "#7D1D32");
+  });
+  sparkBox.innerHTML = `<span>${item.label}</span><span class="tier-badge" data-tier="${item.tier}">${item.tier}</span>`;
+  animatePanel(sparkBox);
+}
+
+sparkNodes.forEach((node) => {
+  const idx = Number(node.getAttribute("data-spark"));
+  node.addEventListener("click", () => selectSparkMilestone(idx));
+  node.addEventListener("pointerenter", () => selectSparkMilestone(idx));
+});
+
+let draftIdx = 0;
+const cycleDraftBtn = document.getElementById("cycleDraftStackBtn");
+const bentoDraftCard = document.getElementById("bentoDraftCard");
+
+if (cycleDraftBtn && bentoDraftCard) {
+  cycleDraftBtn.addEventListener("click", () => {
+    bentoDraftCard.classList.add("is-cycling");
+    setTimeout(() => {
+      draftIdx = (draftIdx + 1) % DRAFT_QUEUE.length;
+      const d = DRAFT_QUEUE[draftIdx];
+      document.getElementById("bentoDraftStudent").textContent = d.student;
+      const tb = document.getElementById("bentoDraftTier");
+      tb.textContent = d.tier;
+      tb.setAttribute("data-tier", d.tier);
+      document.getElementById("bentoDraftNote").textContent = d.note;
+      document.getElementById("bentoDraftCounter").textContent = `Queue ${draftIdx + 1} of ${DRAFT_QUEUE.length}`;
+      bentoDraftCard.classList.remove("is-cycling");
+    }, 170);
+    showToast("Draft Approved ✓", "Personalized student roadmap unlocked.");
+  });
+}
+
+const branchBtns = Array.from(document.querySelectorAll("[data-branch]"));
+const branchOutputBox = document.getElementById("branchOutputBox");
+branchBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-branch");
+    const plan = BRANCH_PLANS[key];
+    branchBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    if (plan && branchOutputBox) {
+      branchOutputBox.innerHTML = `
+        <strong style="color: var(--brand); font-size: 0.76rem;">${plan.heading}</strong>
+        <span>${plan.w1}</span>
+        <span>${plan.w2}</span>
+      `;
+      animatePanel(branchOutputBox);
+    }
+  });
+});
+}
