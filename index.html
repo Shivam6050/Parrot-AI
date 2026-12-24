@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parrot AI — Student Communication Assessment &amp; Development for K–12 Schools</title>
+  <meta name="description" content="Parrot AI helps Primary, Middle, and Senior schools assess, develop, and track individual student communication skills through rubric-grounded tasks, personalized student roadmaps, and continuous teacher-reviewed reassessment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;550;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Precision Architectural Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <!-- Left Column: Brand Lockup -->
+      <div class="header-brand-slot">
+        <a href="#top" class="brand" aria-label="Parrot AI Home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
+              <circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand__wordmark">
+            <span class="brand__title">Parrot AI</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Center Column: Precision Capsule Navigation Dock -->
+      <nav class="nav-dock" id="primaryNav" aria-label="Primary navigation">
+        <div class="nav-dock__track" id="navDockTrack">
+          <span class="nav-pill-hover" id="navHoverPill" aria-hidden="true"></span>
+          <span class="nav-pill-active" id="navActivePill" aria-hidden="true"></span>
+
+          <a href="#workspace" class="site-nav__link" data-nav-target="workspace" aria-current="location">
+            <span>Product</span>
+          </a>
+          <a href="#how-it-works" class="site-nav__link" data-nav-target="how-it-works">
+            <span>How It Works</span>
+          </a>
+          <a href="#competencies" class="site-nav__link" data-nav-target="competencies">
+            <span>Competencies</span>
+          </a>
+          <a href="#safeguards" class="site-nav__link" data-nav-target="safeguards">
+            <span>Safeguards</span>
+          </a>
+          <a href="#roles" class="site-nav__link" data-nav-target="roles">
+            <span>For Schools</span>
+          </a>
+          <a href="#faq" class="site-nav__link site-nav__link--drawer-only" data-nav-target="faq">
+            <span>FAQ</span>
+          </a>
+        </div>
+
+        <!-- Mobile Drawer Footer Actions (visible on tablet/mobile sheet) -->
+        <div class="nav-drawer-footer">
+          <button type="button" class="btn btn--light btn--sm" id="drawerSandboxBtn" style="width: 100%;">
+            ✦ Try Interactive Demo
+          </button>
+          <a href="#pilot" class="btn btn--dark btn--sm" id="drawerPilotLink" style="width: 100%;">
+            Book a Demo Session →
+          </a>
+        </div>
+      </nav>
+
+      <!-- Right Column: Search Trigger, Primary CTA & Mobile Toggle -->
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="openCmdBtn" aria-label="Open quick jump command menu">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <a href="#pilot" class="btn btn--dark btn--sm header-cta-btn">
+          <span class="header-cta-full">Book a Demo Session</span>
+          <span class="header-cta-short">Book Demo</span>
+          <span class="btn__icon-shift" aria-hidden="true">→</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <span class="hamburger-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="mobile-menu-btn__label" id="mobileMenuLabel">Menu</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+  <div class="nav-scrim" id="navScrim" hidden aria-hidden="true"></div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO + SCROLL-SETTLING 3-PANE INTERACTIVE SCHOOL WORKSPACE
+         ==================================================================== -->
+    <section class="hero grid-shell" id="top">
+      <div class="container hero__container">
+        <!-- First-Screen Conversational Frame: Two Continuous-Line Human Profiles on Each Side Across All Devices -->
+        <div class="hero__stage-duet">
+          <!-- LEFT PROFILE: Communicator A (Facing Right -> Open Head Line & Facial Border Only, Zero Back Curve) -->
+          <figure class="comm-figure comm-figure--left" aria-hidden="true">
+            <div class="comm-figure__canvas">
+              <svg class="comm-face-svg" viewBox="0 0 218 266" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Soft calligraphic fade at open crown & jaw tips -> crisp solid ink across entire front face -->
+                  <linearGradient id="faceInkLeft" x1="34" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#161412" stop-opacity="0.16" />
+                    <stop offset="28%" stop-color="#161412" stop-opacity="0.88" />
+                    <stop offset="55%" stop-color="#161412" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#161412" stop-opacity="1" />
+                  </linearGradient>
+                  <linearGradient id="neckInkLeft" x1="0" y1="208" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#342F2A" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#342F2A" stop-opacity="0.14" />
+                  </linearGradient>
+                </defs>
+
+                <g class="comm-head-group">
+                  <!-- Open Top Head Line -> Forehead -> Brow -> Sculpted Nose -> Philtrum -> Upper Lip (No Back Curve) -->
+                  <path
+                    class="comm-line comm-line--profile"
+                    stroke="url(#faceInkLeft)"
+                    d="M 36 46 C 58 33, 88 33, 108 48 C 119 57, 123 72, 123 88 C 123 96, 119 101, 120 107 C 126 118, 138 129, 143 138 C 146 144, 137 149, 126 149 C 125 154, 131 158, 133 162 C 134 166, 127 168, 120 169"
+                  />
+
+                  <!-- Minimalist Editorial Brow, Calm Profile Eye & Sculpted Ear Contour -->
+                  <path class="comm-line comm-line--detail" d="M 97 88 C 106 85, 114 86, 119 90" />
+                  <path class="comm-line comm-line--detail" d="M 101 100 C 107 97, 113 98, 117 101" />
+                  <path class="comm-line comm-line--detail-soft" d="M 104 103 C 109 105, 113 104, 116 102" />
+                  <path class="comm-line comm-line--ear" d="M 67 110 C 57 106, 52 119, 56 135 C 59 145, 66 148, 71 142" />
+                  <path class="comm-line comm-line--detail-soft" d="M 62 121 C 59 127, 60 133, 65 136" />
+
+                  <!-- Subtle Spoken Mouth Aperture Curve -->
+                  <path class="comm-mouth-aperture" d="M 120 169 Q 126 172 131 171" />
+
+                  <!-- Articulated Lower Lip -> Chin -> Open Tapered Jawline -->
+                  <g class="comm-jaw-group">
+                    <path
+                      class="comm-line comm-line--profile"
+                      stroke="url(#faceInkLeft)"
+                      d="M 120 169 C 127 170, 132 173, 131 178 C 130 182, 124 184, 125 190 C 127 196, 129 202, 122 208 C 113 214, 88 208, 64 190"
+                    />
+                  </g>
+
+                  <!-- Tapered Open Front Throat Line -->
+                  <path class="comm-line comm-line--neck" stroke="url(#neckInkLeft)" d="M 94 208 C 87 224, 88 240, 98 254" />
+
+                  <!-- Subtle Concentric Ear Reception Pulse (Active during Listening turn) -->
+                  <g class="comm-listen-group">
+                    <circle class="comm-listen-ring comm-listen-ring--1" cx="62" cy="128" r="13" />
+                    <circle class="comm-listen-ring comm-listen-ring--2" cx="62" cy="128" r="20" />
+                  </g>
+                </g>
+
+                <!-- 6 Cascading Outgoing Acoustic Voice Waves (Centered on mouth y=170) -->
+                <g class="comm-waves-group">
+                  <path class="comm-wave comm-wave--1" d="M 147 160 C 153 165, 153 175, 147 180" />
+                  <path class="comm-wave comm-wave--2" d="M 158 154 C 166 162, 166 178, 158 186" />
+                  <path class="comm-wave comm-wave--3" d="M 169 148 C 179 159, 179 181, 169 192" />
+                  <path class="comm-wave comm-wave--4" d="M 180 142 C 192 156, 192 184, 180 198" />
+                  <path class="comm-wave comm-wave--5" d="M 191 136 C 205 153, 205 187, 191 204" />
+                  <path class="comm-wave comm-wave--6" d="M 202 130 C 218 150, 218 190, 202 210" />
+                </g>
+              </svg>
+            </div>
+
+            <figcaption class="comm-status-pill">
+              <span class="comm-status-dot"></span>
+              <span class="comm-status-stack">
+                <span class="comm-role-text comm-role-text--speak">Speaking</span>
+                <span class="comm-role-text comm-role-text--listen">Listening</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <!-- CENTER HERO HEADLINE & ACTIONS -->
+          <div class="hero__intro" data-reveal>
+            <div class="hero__pill">
+              <span class="hero__pill-badge">K–12 Schools</span>
+              <span class="hero__pill-sub-full">Primary, Middle &amp; Senior Divisions · Years 1–13</span>
+              <span class="hero__pill-sub-compact">Years 1–13 · Grades K–12</span>
+            </div>
+
+            <h1 class="h-hero">
+              Every student’s communication, <span class="serif-italic-accent">understood</span> and developed.
+            </h1>
+
+            <p class="subcopy">
+              Parrot AI helps schools assess how individual students speak, write, listen, and reason—generating evidence-linked profiles and personalized improvement roadmaps reviewed by teachers.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#pilot" class="btn btn--dark">
+                <span>Book a Demo Session</span>
+                <span class="btn__icon-shift" aria-hidden="true">→</span>
+              </a>
+              <button type="button" class="btn btn--light" id="openLiveSandboxHeroBtn">
+                <span>Try With Your Own Text</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT PROFILE: Communicator B (Facing Left <- Open Head Line & Facial Border Only, Zero Back Curve) -->
+          <figure class="comm-figure comm-figure--right" aria-hidden="true">
+            <div class="comm-figure__canvas">
+              <svg class="comm-face-svg" viewBox="0 0 218 266" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="faceInkRight" x1="34" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#161412" stop-opacity="0.16" />
+                    <stop offset="28%" stop-color="#161412" stop-opacity="0.88" />
+                    <stop offset="55%" stop-color="#161412" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#161412" stop-opacity="1" />
+                  </linearGradient>
+                  <linearGradient id="neckInkRight" x1="0" y1="208" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#342F2A" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#342F2A" stop-opacity="0.14" />
+                  </linearGradient>
+                </defs>
+
+                <g transform="translate(218, 0) scale(-1, 1)">
+                  <g class="comm-head-group">
+                    <!-- Open Top Head Line -> Forehead -> Brow -> Sculpted Nose -> Philtrum -> Upper Lip (No Back Curve) -->
+                    <path
+                      class="comm-line comm-line--profile"
+                      stroke="url(#faceInkRight)"
+                      d="M 36 46 C 58 33, 88 33, 108 48 C 119 57, 123 72, 123 88 C 123 96, 119 101, 120 107 C 126 118, 138 129, 143 138 C 146 144, 137 149, 126 149 C 125 154, 131 158, 133 162 C 134 166, 127 168, 120 169"
+                    />
+
+                    <!-- Minimalist Editorial Brow, Calm Profile Eye & Sculpted Ear Contour -->
+                    <path class="comm-line comm-line--detail" d="M 97 88 C 106 85, 114 86, 119 90" />
+                    <path class="comm-line comm-line--detail" d="M 101 100 C 107 97, 113 98, 117 101" />
+                    <path class="comm-line comm-line--detail-soft" d="M 104 103 C 109 105, 113 104, 116 102" />
+                    <path class="comm-line comm-line--ear" d="M 67 110 C 57 106, 52 119, 56 135 C 59 145, 66 148, 71 142" />
+                    <path class="comm-line comm-line--detail-soft" d="M 62 121 C 59 127, 60 133, 65 136" />
+
+                    <!-- Subtle Spoken Mouth Aperture Curve -->
+                    <path class="comm-mouth-aperture" d="M 120 169 Q 126 172 131 171" />
+
+                    <!-- Articulated Lower Lip -> Chin -> Open Tapered Jawline -->
+                    <g class="comm-jaw-group">
+                      <path
+                        class="comm-line comm-line--profile"
+                        stroke="url(#faceInkRight)"
+                        d="M 120 169 C 127 170, 132 173, 131 178 C 130 182, 124 184, 125 190 C 127 196, 129 202, 122 208 C 113 214, 88 208, 64 190"
+                      />
+                    </g>
+
+                    <!-- Tapered Open Front Throat Line -->
+                    <path class="comm-line comm-line--neck" stroke="url(#neckInkRight)" d="M 94 208 C 87 224, 88 240, 98 254" />
+
+                    <!-- Subtle Concentric Ear Reception Pulse (Active during Listening turn) -->
+                    <g class="comm-listen-group">
+                      <circle class="comm-listen-ring comm-listen-ring--1" cx="62" cy="128" r="13" />
+                      <circle class="comm-listen-ring comm-listen-ring--2" cx="62" cy="128" r="20" />
+                    </g>
+                  </g>
+
+                  <!-- 6 Cascading Outgoing Acoustic Voice Waves -->
+                  <g class="comm-waves-group">
+                    <path class="comm-wave comm-wave--1" d="M 147 160 C 153 165, 153 175, 147 180" />
+                    <path class="comm-wave comm-wave--2" d="M 158 154 C 166 162, 166 178, 158 186" />
+                    <path class="comm-wave comm-wave--3" d="M 169 148 C 179 159, 179 181, 169 192" />
+                    <path class="comm-wave comm-wave--4" d="M 180 142 C 192 156, 192 184, 180 198" />
+                    <path class="comm-wave comm-wave--5" d="M 191 136 C 205 153, 205 187, 191 204" />
+                    <path class="comm-wave comm-wave--6" d="M 202 130 C 218 150, 218 190, 202 210" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <figcaption class="comm-status-pill">
+              <span class="comm-status-dot"></span>
+              <span class="comm-status-stack">
+                <span class="comm-role-text comm-role-text--speak">Speaking</span>
+                <span class="comm-role-text comm-role-text--listen">Listening</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Streamlined All-Device Interactive Process Studio -->
+        <div class="hero-stage-perspective" data-reveal style="--delay: 90ms;">
+          <div class="studio-shell" id="workspace" aria-label="Interactive Parrot AI Process Demonstration">
+            <!-- Single Clean Top Bar: Example Switcher -->
+            <div class="studio-toolbar">
+              <span class="studio-toolbar__label">Interactive Walkthrough</span>
+
+              <div class="sliding-seg studio-tabs" role="tablist" aria-label="Select student example or custom input" data-sliding-seg>
+                <span class="sliding-pill-bg" aria-hidden="true"></span>
+                <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="primary">
+                  Primary (Y5)
+                </button>
+                <button type="button" class="studio-tab" role="tab" aria-selected="true" data-studio-tab="middle">
+                  Middle (Y8)
+                </button>
+                <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="senior">
+                  Senior (Y12)
+                </button>
+                <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="custom">
+                  ✦ Try Your Own
+                </button>
+              </div>
+            </div>
+
+            <!-- Two-Step Connected Flow: 01 Student Work -> 02 Teacher-Reviewed Plan -->
+            <div class="studio-flow" id="studioFlowGrid">
+              <!-- STEP 01 CARD: Student Prompt & Response -->
+              <section class="studio-card" aria-label="Step 1: Student communication sample">
+                <div class="studio-card__head">
+                  <div class="studio-step-pill">
+                    <span class="studio-step-pill__num">01</span>
+                    <span id="studioInputHeading">Student Response</span>
+                  </div>
+                  <span class="studio-meta-tag" id="studioStudentBadge">Maya Lin · Year 8 · Spoken</span>
+                </div>
+
+                <!-- Sample View (Primary / Middle / Senior) -->
+                <div id="studioSampleBody" class="studio-card__body">
+                  <div class="studio-prompt">
+                    <span class="studio-prompt__label" id="studioTaskLabel">60-Second Concept Prompt</span>
+                    <p class="studio-prompt__text" id="studioPromptText">
+                      “Explain how ocean water evaporates, forms clouds, and returns as rainfall.”
+                    </p>
+                  </div>
+
+                  <blockquote class="studio-quote" id="studioQuoteHtml">
+                    “Solar heat turns surface water into vapour, <mark>actually wait—clouds condense higher up first,</mark> let me go back: warm vapour rises and cools into droplets.”
+                  </blockquote>
+
+                  <div class="studio-audio-strip">
+                    <button type="button" class="studio-play-btn" id="studioTraceBtn" aria-label="Play simulated response trace">
+                      <span id="studioTraceIcon">▶</span>
+                      <span id="studioTraceLabel">Trace Speech</span>
+                    </button>
+                    <div class="studio-mini-wave" id="studioMiniWave" aria-hidden="true"></div>
+                    <span class="studio-duration" id="studioDuration">0:46</span>
+                  </div>
+                </div>
+
+                <!-- Custom Try View (`POST /api/evaluate`) -->
+                <div id="studioCustomBody" class="studio-card__body" hidden>
+                  <div class="studio-presets-row">
+                    <span class="studio-prompt__label" style="margin: 0;">Quick fill:</span>
+                    <button type="button" class="preset-chip" data-preset="short">Too Brief (Guardrail)</button>
+                    <button type="button" class="preset-chip" data-preset="emerging">Emerging</button>
+                    <button type="button" class="preset-chip" data-preset="advanced">Advanced</button>
+                  </div>
+
+                  <label for="sandboxInput" class="studio-prompt__label">Type or paste any student explanation</label>
+                  <textarea id="sandboxInput" class="sandbox-textarea" rows="4" placeholder="e.g., First, school libraries should add tablets because thirty students can open the same chapter at once..."></textarea>
+
+                  <div class="studio-custom-actions">
+                    <button type="button" class="btn btn--brand btn--sm" id="runEvalApiBtn">
+                      <span>Analyze Response</span>
+                      <span class="btn__icon-shift" aria-hidden="true">→</span>
+                    </button>
+                    <span class="studio-duration" id="sandboxWordCounter">0 words</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- CENTER FLOW BRIDGE -->
+              <div class="studio-bridge" aria-hidden="true">
+                <div class="studio-bridge__circle">
+                  <svg class="studio-bridge__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- STEP 02 CARD: Rubric Evidence & Personalized Roadmap -->
+              <section class="studio-card studio-card--outcome" aria-label="Step 2: Rubric placement and personalized student roadmap" aria-live="polite">
+                <div class="studio-card__head">
+                  <div class="studio-step-pill">
+                    <span class="studio-step-pill__num">02</span>
+                    <span>Rubric &amp; Student Roadmap</span>
+                  </div>
+                  <span class="tier-badge" id="studioTierBadge" data-tier="Developing">Developing</span>
+                </div>
+
+                <div class="studio-outcome-header">
+                  <div>
+                    <span class="studio-prompt__label">Assessed Competency</span>
+                    <h2 class="studio-comp-title" id="studioCompTitle">Verbal Expression</h2>
+                  </div>
+                  <div class="studio-meter" id="studioTierDots" aria-label="4-tier rubric meter">
+                    <span class="studio-meter__dot is-on"></span>
+                    <span class="studio-meter__dot is-on"></span>
+                    <span class="studio-meter__dot"></span>
+                    <span class="studio-meter__dot"></span>
+                  </div>
+                </div>
+
+                <div class="studio-insight-list">
+                  <div class="studio-insight-item">
+                    <strong>Observed Evidence</strong>
+                    <p id="studioEvidenceText">
+                      Accurate scientific vocabulary, but self-interrupts mid-clause because the 3-step sequence wasn’t framed before speaking.
+                    </p>
+                  </div>
+
+                  <div class="studio-insight-item studio-insight-item--plan">
+                    <strong>Personalized Improvement Roadmap</strong>
+                    <p id="studioPlanText">
+                      Pre-speech outline scaffold (Cause → Process → Outcome) → Guided sequence practice → Comparable reassessment in the loop.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="studio-signoff-bar">
+                  <span class="studio-signoff-status" id="studioApproveStatus">
+                    AI draft · Accent &amp; volume ignored
+                  </span>
+                  <button type="button" class="btn btn--dark btn--sm" id="studioApproveBtn">
+                    ✓ Teacher Approve
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiet Institutional Curriculum & Standards Strip -->
+        <div class="standards-strip" data-reveal style="--delay: 140ms;" aria-label="Supported K–12 curricula and assessment principles">
+          <span class="standards-strip__kicker">Calibrated for K–12 Frameworks</span>
+          <ul class="standards-strip__list">
+            <li>British National · GCSE &amp; A-Level</li>
+            <li>IB (PYP · MYP · DP)</li>
+            <li>Cambridge International (CAIE)</li>
+            <li>CBSE &amp; ICSE</li>
+            <li>US K–12 &amp; AP</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
+
+    <!-- ====================================================================
+         NEW SECTION — 4-CARD INTERACTIVE ARCHITECTURAL BENTO SHOWCASE
+         ==================================================================== -->
+    <section class="section grid-shell" id="capabilities">
+      <div class="container">
+        <div class="section-head-split" data-reveal>
+          <div>
+            <span class="section-tag"><span class="section-tag__dot"></span>Platform Capabilities</span>
+            <h2 class="h-section">
+              Built for <span class="serif-italic-accent">measurable</span> growth in real classrooms.
+            </h2>
+          </div>
+          <p class="subcopy">
+            Unlike generic ESL quizzes or one-off speaking tests, Parrot AI connects diagnostic evidence, teacher authority, and multi-year student continuity in one system.
+          </p>
+        </div>
+
+        <div class="bento-showcase">
+          <!-- Bento Card 1 (Span 7): Interactive Longitudinal Sparkline -->
+          <article class="elevated-card bento-tile bento-7" data-reveal style="--delay: 40ms;">
+            <div>
+              <span class="bento-tile__eyebrow">Longitudinal Memory</span>
+              <h3 class="bento-tile__title">Communication records that survive year-group transitions</h3>
+              <p class="bento-tile__desc">
+                When a pupil moves from Year 6 to Year 7 or Year 9 to GCSEs, their communication profile doesn’t reset. Click any milestone along the trajectory below to inspect verified progression.
+              </p>
+            </div>
+            <div class="bento-well">
+              <svg class="sparkline-svg" viewBox="0 0 460 92" aria-label="Interactive four-term student growth curve">
+                <defs>
+                  <linearGradient id="sparkArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7D1D32" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#7D1D32" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <line x1="24" y1="74" x2="436" y2="74" stroke="#D8C7B2" stroke-dasharray="3 3" />
+                <line x1="24" y1="46" x2="436" y2="46" stroke="#D8C7B2" stroke-dasharray="3 3" />
+                <line x1="24" y1="18" x2="436" y2="18" stroke="#D8C7B2" stroke-dasharray="3 3" />
+                <path d="M 36 70 C 110 68, 130 50, 170 48 C 225 45, 260 28, 305 26 C 355 24, 390 16, 426 15 L 426 84 L 36 84 Z" fill="url(#sparkArea)" />
+                <path d="M 36 70 C 110 68, 130 50, 170 48 C 225 45, 260 28, 305 26 C 355 24, 390 16, 426 15" fill="none" stroke="#7D1D32" stroke-width="2.4" stroke-linecap="round" />
+                <circle class="spark-node" data-spark="0" cx="36" cy="70" r="5.5" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
+                <circle class="spark-node" data-spark="1" cx="170" cy="48" r="5.5" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
+                <circle class="spark-node is-active" data-spark="2" cx="305" cy="26" r="6.8" fill="#7D1D32" stroke="#FAF5EE" stroke-width="2" />
+                <circle class="spark-node" data-spark="3" cx="426" cy="15" r="5.5" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
+              </svg>
+              <div class="sparkline-detail" id="sparklineDetailBox" aria-live="polite">
+                <span><strong>Year 8 Spring</strong> · Connects 2 independent reasons with evidence</span>
+                <span class="tier-badge" data-tier="Proficient">Proficient</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card 2 (Span 5): Quiet-Thinker Signal vs Bias Filter -->
+          <article class="elevated-card bento-tile bento-5" data-reveal style="--delay: 100ms;">
+            <div>
+              <span class="bento-tile__eyebrow">Quiet-Thinker Equity</span>
+              <h3 class="bento-tile__title">Separates clear thinking from classroom loudness</h3>
+              <p class="bento-tile__desc">
+                Reflective students are evaluated strictly on discourse structure and comprehension—while accent, volume, and extroversion carry zero weight.
+              </p>
+            </div>
+            <div class="bento-well filter-lanes">
+              <div class="filter-lane filter-lane--pass">
+                <span><strong>✓</strong> Causal Connectors &amp; Evidence</span>
+                <span class="tier-badge" data-tier="Proficient">Scored</span>
+              </div>
+              <div class="filter-lane filter-lane--pass">
+                <span><strong>✓</strong> Audience Register &amp; Recall</span>
+                <span class="tier-badge" data-tier="Proficient">Scored</span>
+              </div>
+              <div class="filter-lane filter-lane--block">
+                <span><strong>×</strong> Regional Accent &amp; Voice Volume</span>
+                <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-400);">0% Weight</span>
+              </div>
+              <div class="filter-lane filter-lane--block">
+                <span><strong>×</strong> Eye Contact &amp; Facial Emotion</span>
+                <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-400);">Excluded</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card 3 (Span 5): Interactive Teacher Quick-Approve Card Stack -->
+          <article class="elevated-card bento-tile bento-5" data-reveal style="--delay: 140ms;">
+            <div>
+              <span class="bento-tile__eyebrow">Human-in-the-Loop Speed</span>
+              <h3 class="bento-tile__title">45-second educator review queue</h3>
+              <p class="bento-tile__desc">
+                Teachers review pre-quoted student spans instead of raw 40-file audio folders—retaining full pedagogical authority.
+              </p>
+            </div>
+            <div class="bento-well approval-stack-stage">
+              <div class="stacked-draft-card" id="bentoDraftCard" aria-live="polite">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <strong style="font-size: 0.82rem;" id="bentoDraftStudent">Year 8 · Learner #14</strong>
+                  <span class="tier-badge" id="bentoDraftTier" data-tier="Developing">Developing</span>
+                </div>
+                <p style="margin: 0 0 0.6rem; font-size: 0.78rem; color: var(--ink-500);" id="bentoDraftNote">
+                  “Clear thesis stated at 00:04; needs transition before counter-example.”
+                </p>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-family: var(--font-mono); font-size: 0.69rem; color: var(--ink-400);" id="bentoDraftCounter">Queue 1 of 3</span>
+                  <button type="button" class="btn btn--light btn--sm" id="cycleDraftStackBtn" style="padding: 0.28rem 0.62rem; font-size: 0.74rem;">
+                    Approve &amp; Next ↻
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card 4 (Span 7): Divergent Personalized Roadmap Branching -->
+          <article class="elevated-card bento-tile bento-7" data-reveal style="--delay: 190ms;">
+            <div>
+              <span class="bento-tile__eyebrow">Targeted Prescriptions</span>
+              <h3 class="bento-tile__title">Same rubric tier, completely different personalized roadmaps</h3>
+              <p class="bento-tile__desc">
+                Two students at <em>Developing</em> rarely share the same bottleneck. Toggle bottlenecks below to inspect how Parrot AI generates an individualized roadmap around each student’s needs and reassesses progress in the loop.
+              </p>
+            </div>
+            <div class="bento-well">
+              <div class="branch-selector" role="group" aria-label="Select student communication bottleneck">
+                <button type="button" class="branch-btn" aria-pressed="true" data-branch="sequence">
+                  Bottleneck A · Fragmented Sequence
+                </button>
+                <button type="button" class="branch-btn" aria-pressed="false" data-branch="counter">
+                  Bottleneck B · Missing Counterpoints
+                </button>
+                <button type="button" class="branch-btn" aria-pressed="false" data-branch="register">
+                  Bottleneck C · Informal Register
+                </button>
+              </div>
+              <div class="branch-output" id="branchOutputBox" aria-live="polite">
+                <strong style="color: var(--brand); font-size: 0.76rem;">Personalized Roadmap · Idea Sequencing</strong>
+                <span>Targeted Practice: 15-second pre-speech outline (Opening Claim → Mechanism → Outcome) + causal connector drills replacing “and then”.</span>
+                <span>Loop Reassessment: Comparable 60-second explanation on an unseen topic to verify transfer and calibrate the next roadmap milestone.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3 — 5-PROCESS ANIMATED CONTINUOUS ORBITAL LOOP ("HOW IT WORKS")
+         Left: 5 Stacked Designer Process Cards with Bespoke Line-Art Diagrams
+         Right: 5-Node Continuous Circular Orbital Loop
+         ==================================================================== -->
+    <div class="dark-chapter-wrap">
+      <section class="section-orbital" id="how-it-works">
+        <div class="container">
+          <div class="section-head-split orbital-head" data-reveal>
+            <div>
+              <span class="section-tag"><span class="section-tag__dot"></span>How It Works</span>
+              <h2 class="h-section" style="margin-bottom: 0;">
+                Five connected stages, <span class="serif-italic-on-dark">one continuous</span> learning loop.
+              </h2>
+            </div>
+            <p class="subcopy">
+              Select any stage on the orbital wheel—or deal through the stacked process cards—to inspect how student communication becomes measurable, teacher-guided growth.
+            </p>
+          </div>
+
+          <div class="orbital-split">
+            <!-- Left Column: 5 Physical Stacked Designer Cards + Loop Controls -->
+            <div class="orbital-deck-col" data-reveal style="--delay: 50ms;">
+              <div class="designer-deck-stack orbital-deck-stack" id="orbitalDeckStack" aria-live="polite" aria-atomic="true">
+                <!-- All 5 physical designer process cards + animated line-art diagrams injected by app.js -->
+              </div>
+
+              <div class="orbital-controls">
+                <button type="button" class="orbital-round-btn" id="orbitalPrevBtn" aria-label="Previous process step">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                </button>
+                <button type="button" class="orbital-round-btn" id="orbitalNextBtn" aria-label="Next process step">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+                <span class="orbital-counter" id="orbitalStepCount">Step 01 of 05</span>
+
+                <button type="button" class="orbital-autoplay-btn" id="orbitalAutoBtn" aria-pressed="false">
+                  <span id="orbitalAutoIcon">▶</span>
+                  <span id="orbitalAutoLabel">Auto-Flow</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: 5-Node Continuous Circular Loop Diagram -->
+            <div class="orbital-wheel" id="orbitalWheelStage" role="tablist" aria-label="Five-process continuous development loop" data-reveal style="--delay: 100ms;">
+          <svg class="orbital-track-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <!-- Base Dashed Orbital Ring -->
+            <circle class="orbital-base-ring" cx="200" cy="200" r="153" />
+            <!-- Smooth Flowing Progress Arc -->
+            <circle class="orbital-progress-arc" id="orbitalProgressArc" cx="200" cy="200" r="153" pathLength="100" stroke-dasharray="100" stroke-dashoffset="80" transform="rotate(-90 200 200)" />
+            <!-- Travelling Pulse Trace on Step Transition -->
+            <circle class="orbital-pulse-trace" id="orbitalPulseTrace" cx="200" cy="200" r="153" pathLength="100" />
+            <!-- 5 Clockwise Directional Chevrons Between Nodes -->
+            <g stroke="#DF8699" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+              <path transform="rotate(36 200 200)" d="M195 41l7 6-7 6" />
+              <path transform="rotate(108 200 200)" d="M195 41l7 6-7 6" />
+              <path transform="rotate(180 200 200)" d="M195 41l7 6-7 6" />
+              <path transform="rotate(252 200 200)" d="M195 41l7 6-7 6" />
+              <path transform="rotate(324 200 200)" d="M195 41l7 6-7 6" />
+            </g>
+          </svg>
+
+          <!-- Shortest-Path Rotating Precision Dial Pointer -->
+          <div class="orbital-dial" id="orbitalDial" aria-hidden="true">
+            <span class="orbital-dial__tip"></span>
+          </div>
+
+          <!-- Center Hub -->
+          <div class="orbital-hub" aria-hidden="true">
+            <span class="orbital-hub__mark">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
+                <circle cx="11.2" cy="8.5" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="orbital-hub__label">Continuous<br />Development</span>
+            <span class="orbital-hub__active-tag" id="orbitalHubActiveTag">01 · ASSESS</span>
+          </div>
+
+          <!-- 5 Orbital Nodes Injected & Positioned Radially by app.js -->
+          <div id="orbitalNodesContainer"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 4 — 8 CORE COMPETENCIES STACKED DESIGNER CARD DECK
+         ==================================================================== -->
+    <section class="section grid-shell" id="competencies">
+      <div class="container">
+        <div class="filter-toolbar" data-reveal>
+          <div>
+            <span class="section-tag"><span class="section-tag__dot"></span>What We Develop</span>
+            <h2 class="h-section" style="margin-bottom: 0.25rem;">
+              Eight core competencies shaping an <span class="serif-italic-accent">articulate</span> thinker.
+            </h2>
+          </div>
+
+          <div class="sliding-seg" role="tablist" aria-label="Calibrate card activities by K-12 division" data-sliding-seg>
+            <span class="sliding-pill-bg" aria-hidden="true"></span>
+            <button type="button" class="seg-pill" role="tab" aria-selected="true" data-matrix="all">All K–12</button>
+            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-matrix="primary">Primary (K–5)</button>
+            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-matrix="middle">Middle (6–8)</button>
+            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-matrix="senior">Senior (9–12)</button>
+          </div>
+        </div>
+
+        <div class="deck-library" data-reveal style="--delay: 70ms;">
+          <!-- Left Column: All 8 Competency Headings -->
+          <div class="deck-headings-col">
+            <div class="deck-headings" id="deckHeadingList" role="tablist" aria-label="Select a communication competency card"></div>
+          </div>
+
+          <!-- Right Column: All 8 Designer Cards Stacked at One Place -->
+          <div class="deck-stage-col">
+            <div class="deck-mobile-picker">
+              <label for="deckMobileSelect">Choose a core competency</label>
+              <select id="deckMobileSelect" class="select" style="width: 100%;"></select>
+            </div>
+
+            <div class="designer-deck-stack" id="designerDeckStack" aria-live="polite" aria-atomic="true">
+              <!-- All 8 physical designer cards stacked in 3D space by app.js -->
+            </div>
+
+            <div class="deck-browse-bar">
+              <button type="button" class="deck-nav-btn" id="deckPrevBtn" aria-label="Previous competency card">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              </button>
+              <span class="deck-index-label" id="deckIndexCounter">01 of 08</span>
+              <button type="button" class="deck-nav-btn" id="deckNextBtn" aria-label="Next competency card">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-principle-banner" data-reveal style="--delay: 120ms;">
+          <span style="color: var(--brand); font-weight: 700;">✓</span>
+          <span><strong>Observe the work, respect the student:</strong> A learner’s regional accent, voice loudness, eye contact, facial expressions, or introversion never determine an assessment. Educators interpret observable evidence in context.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5 — ETHICAL AI SAFEGUARDS & MINOR PRIVACY (Warm Espresso-Obsidian Plate)
+         ==================================================================== -->
+    <div class="dark-chapter-wrap">
+      <section class="section section-dark" id="safeguards">
+        <div class="container">
+          <div class="section-head-split" data-reveal>
+            <div>
+              <span class="section-tag"><span class="section-tag__dot"></span>Assessment Integrity &amp; Child Privacy</span>
+              <h2 class="h-section">
+                Evaluates how students organize <span class="serif-italic-on-dark">thought</span>—never their accent or personality.
+              </h2>
+            </div>
+          <p class="subcopy">
+            Quiet, reflective thinkers are routinely underestimated in loud classrooms. Parrot AI enforces strict scoring exclusions and minor-first data protection.
+          </p>
+        </div>
+
+        <div class="safeguard-layout">
+          <div class="dark-ledger" data-reveal style="--delay: 50ms;">
+            <div class="dark-ledger__head">
+              <h3>Scoring Boundary Specification</h3>
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-on-dark-muted);">Rubric Policy v1.4</span>
+            </div>
+            <div class="dark-ledger__cols">
+              <div class="dark-ledger__col">
+                <h4 class="dark-col-title dark-col-title--scored">✓ Evaluated Discourse Evidence</h4>
+                <ul class="dark-list">
+                  <li><span>✓</span><span>Logical sequencing and structural signposting</span></li>
+                  <li><span>✓</span><span>Claim-reason-evidence justification</span></li>
+                  <li><span>✓</span><span>Listening recall, synthesis, and inference</span></li>
+                  <li><span>✓</span><span>Contextual relevance in dialogue turn-taking</span></li>
+                  <li><span>✓</span><span>Audience and purpose register adaptation</span></li>
+                  <li><span>✓</span><span>Automatic “Insufficient Sample” retry protection</span></li>
+                </ul>
+              </div>
+              <div class="dark-ledger__col">
+                <h4 class="dark-col-title dark-col-title--excluded">× 0% Weight · Hard-Excluded</h4>
+                <ul class="dark-list" style="color: var(--ink-on-dark-muted);">
+                  <li><span>×</span><span>Regional, national, or native accent</span></li>
+                  <li><span>×</span><span>Introversion, extroversion, or temperament</span></li>
+                  <li><span>×</span><span>Voice loudness, pitch, or speaking speed alone</span></li>
+                  <li><span>×</span><span>Eye contact, posture, or facial expressions</span></li>
+                  <li><span>×</span><span>Video emotion or sentiment biometrics</span></li>
+                  <li><span>×</span><span>Psychological or clinical labelling</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="dark-cards" data-reveal style="--delay: 110ms;">
+            <div class="dark-card">
+              <h3>UK GDPR, Children’s Code &amp; DPDP Alignment</h3>
+              <p>Engineered around data minimization, school-controlled retention schedules, and verifiable parental consent workflows required for K–12 minors.</p>
+            </div>
+            <div class="dark-card">
+              <h3>Zero Public AI Training on Student Work</h3>
+              <p>Student audio recordings and written submissions are processed solely to deliver school-authorized educational feedback—never sold or used to train external models.</p>
+            </div>
+            <div class="dark-card">
+              <h3>Mandatory Educator Authority</h3>
+              <p>AI evaluations remain transparent drafts until reviewed. Teachers see the exact quoted span behind every recommendation and can override any placement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 6 — PURPOSE-BUILT VIEWS FOR TEACHERS, LEADERS & STUDENTS
+         ==================================================================== -->
+    <section class="section section--tint grid-shell" id="roles">
+      <div class="container">
+        <div class="filter-toolbar" data-reveal>
+          <div>
+            <span class="section-tag"><span class="section-tag__dot"></span>School Workflows</span>
+            <h2 class="h-section" style="margin-bottom: 0;">
+              Purpose-built clarity for teachers, <span class="serif-italic-accent">school leaders,</span> and students.
+            </h2>
+          </div>
+
+          <div class="sliding-seg" role="tablist" aria-label="Select school role preview" data-sliding-seg>
+            <span class="sliding-pill-bg" aria-hidden="true"></span>
+            <button type="button" class="seg-pill" role="tab" aria-selected="true" data-role="teacher" id="rtab-teacher" aria-controls="rpanel-teacher">Teachers</button>
+            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-role="leader" id="rtab-leader" aria-controls="rpanel-leader">Principals &amp; Heads</button>
+            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-role="student" id="rtab-student" aria-controls="rpanel-student">Students</button>
+          </div>
+        </div>
+
+        <div class="elevated-card" data-reveal style="--delay: 70ms;">
+          <!-- Teacher View -->
+          <div class="role-panel" id="rpanel-teacher" role="tabpanel" aria-labelledby="rtab-teacher">
+            <div class="role-grid">
+              <div>
+                <h3 class="h-section" style="font-size: 1.5rem;">Review a 35-student class in under 25 minutes.</h3>
+                <p class="subcopy" style="font-size: 0.94rem;">
+                  Teachers open pre-organized evidence briefs instead of raw audio files—approving personalized student roadmaps individually or grouping students who share the same bottleneck for a 10-minute paired classroom activity.
+                </p>
+                <ul class="clean-list">
+                  <li><span class="check-icon">✓</span><span>Quoted transcript evidence beside every rubric suggestion</span></li>
+                  <li><span class="check-icon">✓</span><span>Automatic clustering of shared class bottlenecks (e.g., 9 students needing causal connectors)</span></li>
+                  <li><span class="check-icon">✓</span><span>1-click rubric override and custom coaching comments</span></li>
+                </ul>
+              </div>
+              <div class="stage-visual-mock">
+                <div class="workflow-mock-head">
+                  <span class="sidebar-label" style="margin: 0;">Class 8B · Actionable Bottleneck Clusters</span>
+                  <span class="workflow-mock-tag">Illustrative Cohort</span>
+                </div>
+                <div class="workflow-cluster-list">
+                  <div class="workflow-cluster-card">
+                    <span class="workflow-cluster-key">A</span>
+                    <div class="workflow-cluster-meta">
+                      <strong>Causal Sequencing in Speech</strong>
+                      <span>Roadmap focus: 60s Signpost &amp; Sequence scaffold</span>
+                    </div>
+                    <span class="tier-badge" data-tier="Developing">9 Learners</span>
+                  </div>
+                  <div class="workflow-cluster-card">
+                    <span class="workflow-cluster-key workflow-cluster-key--indigo">B</span>
+                    <div class="workflow-cluster-meta">
+                      <strong>Counter-Argument Framing</strong>
+                      <span>Roadmap focus: “Although X, evidence shows Y”</span>
+                    </div>
+                    <span class="tier-badge" data-tier="Proficient">14 Learners</span>
+                  </div>
+                  <div class="workflow-cluster-card">
+                    <span class="workflow-cluster-key workflow-cluster-key--warn">!</span>
+                    <div class="workflow-cluster-meta">
+                      <strong>Brief Sample Retry Queue (&lt;20s recorded)</strong>
+                      <span>Score withheld · Calm retry prompt scheduled</span>
+                    </div>
+                    <span class="tier-badge" data-tier="Insufficient Evidence">2 Retries</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principal / Head of School View -->
+          <div class="role-panel" id="rpanel-leader" role="tabpanel" aria-labelledby="rtab-leader" hidden>
+            <div class="role-grid">
+              <div>
+                <h3 class="h-section" style="font-size: 1.5rem;">Longitudinal visibility across Primary, Middle, and Senior school.</h3>
+                <p class="subcopy" style="font-size: 0.94rem;">
+                  Academic leaders monitor completion rates, track cohort progression from <em>Emerging</em> to <em>Advanced</em> term over term, and export board- and inspection-ready summaries.
+                </p>
+                <div style="margin-top: 1.15rem;">
+                  <button type="button" class="btn btn--light btn--sm" id="downloadCohortCsvBtn">
+                    Download Sample Cohort Report (.CSV)
+                  </button>
+                </div>
+              </div>
+              <div class="stage-visual-mock">
+                <div class="kpi-strip">
+                  <div class="kpi-tile">
+                    <span class="kpi-tile__num">Y1–Y13</span>
+                    <span class="kpi-tile__lbl">Continuity</span>
+                  </div>
+                  <div class="kpi-tile">
+                    <span class="kpi-tile__num">94%</span>
+                    <span class="kpi-tile__lbl">Sample Completion</span>
+                  </div>
+                  <div class="kpi-tile">
+                    <span class="kpi-tile__num">100%</span>
+                    <span class="kpi-tile__lbl">Teacher Verified</span>
+                  </div>
+                </div>
+                <div class="workflow-mock-head" style="margin-bottom: 0.55rem;">
+                  <span class="sidebar-label" style="margin: 0;">Illustrative Mastery Distribution</span>
+                  <div class="workflow-legend" aria-label="Rubric tier color legend">
+                    <span><i class="legend-dot sb-em"></i>Emerging</span>
+                    <span><i class="legend-dot sb-dev"></i>Developing</span>
+                    <span><i class="legend-dot sb-prof"></i>Proficient</span>
+                    <span><i class="legend-dot sb-adv"></i>Advanced</span>
+                  </div>
+                </div>
+                <div class="cohort-bars">
+                  <div class="cohort-bar-row">
+                    <span>Primary (Y1–Y6)</span>
+                    <div class="stacked-bar">
+                      <span class="sb-em" style="width: 20%"></span>
+                      <span class="sb-dev" style="width: 42%"></span>
+                      <span class="sb-prof" style="width: 30%"></span>
+                      <span class="sb-adv" style="width: 8%"></span>
+                    </div>
+                    <span class="cohort-bar-stat">38% Prof+</span>
+                  </div>
+                  <div class="cohort-bar-row">
+                    <span>Middle (Y7–Y9)</span>
+                    <div class="stacked-bar">
+                      <span class="sb-em" style="width: 14%"></span>
+                      <span class="sb-dev" style="width: 38%"></span>
+                      <span class="sb-prof" style="width: 36%"></span>
+                      <span class="sb-adv" style="width: 12%"></span>
+                    </div>
+                    <span class="cohort-bar-stat">48% Prof+</span>
+                  </div>
+                  <div class="cohort-bar-row">
+                    <span>Senior (Y10–Y13)</span>
+                    <div class="stacked-bar">
+                      <span class="sb-em" style="width: 9%"></span>
+                      <span class="sb-dev" style="width: 31%"></span>
+                      <span class="sb-prof" style="width: 42%"></span>
+                      <span class="sb-adv" style="width: 18%"></span>
+                    </div>
+                    <span class="cohort-bar-stat">60% Prof+</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student View -->
+          <div class="role-panel" id="rpanel-student" role="tabpanel" aria-labelledby="rtab-student" hidden>
+            <div class="role-grid">
+              <div>
+                <h3 class="h-section" style="font-size: 1.5rem;">Calm, structured practice without noisy gamification.</h3>
+                <p class="subcopy" style="font-size: 0.94rem;">
+                  Students do their best thinking when anxiety is low. Every activity gives learners a clear 30-second planning scaffold before speaking or writing—tracking personal milestones privately rather than ranking classmates on public leaderboards.
+                </p>
+                <ul class="clean-list">
+                  <li><span class="check-icon">✓</span><span>30-second thought-organization checklist before recording</span></li>
+                  <li><span class="check-icon">✓</span><span>Specific, encouraging feedback aligned to each student’s active roadmap focus</span></li>
+                  <li><span class="check-icon">✓</span><span>No timers flashing red, no cartoon distractions, no public rankings</span></li>
+                </ul>
+              </div>
+              <div class="stage-visual-mock">
+                <div class="workflow-mock-head">
+                  <span class="sidebar-label" style="margin: 0;">Student Roadmap Practice · Year 8</span>
+                  <span class="workflow-mock-tag">Calm Mode · Private</span>
+                </div>
+                <div class="workflow-student-card">
+                  <p class="workflow-student-prompt">
+                    “Should cities make public buses free for all school students? Plan quietly for 30 seconds, then explain your view in 60 seconds.”
+                  </p>
+                  <div class="workflow-scaffold-box">
+                    <strong class="workflow-scaffold-title">Your Personalized 3-Step Roadmap Scaffold</strong>
+                    <div class="workflow-scaffold-step"><span>01</span><span>State your clear position in your opening sentence.</span></div>
+                    <div class="workflow-scaffold-step"><span>02</span><span>Give two distinct reasons using <em>“First…”</em> and <em>“Additionally…”</em></span></div>
+                    <div class="workflow-scaffold-step"><span>03</span><span>Close by addressing one reasonable counterpoint.</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
+
+    <!-- ====================================================================
+         SECTION 7 — INSTITUTIONAL FAQ
+         ==================================================================== -->
+    <section class="section grid-shell" id="faq">
+      <div class="container faq-grid">
+        <div data-reveal>
+          <span class="section-tag"><span class="section-tag__dot"></span>FAQ</span>
+          <h2 class="h-section">
+            Questions from academic &amp; <span class="serif-italic-accent">pastoral</span> leaders.
+          </h2>
+          <p class="subcopy" style="font-size: 0.94rem;">
+            Everything academic coordinators, heads of school, and IT/data protection leads ask before booking a demo session.
+          </p>
+        </div>
+
+        <div class="faq-list" data-reveal style="--delay: 70ms;">
+          <details class="faq-item" open>
+            <summary class="faq-q">
+              <span>How does Parrot AI differ from ESL or pronunciation apps?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              Pronunciation tools grade accent similarity and isolated grammar drills. Parrot AI evaluates and develops how students structure explanations, support claims with evidence, comprehend spoken arguments, write clearly, and adapt register across audiences—with zero penalty for regional or native accents.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span>Which K–12 age groups and curricula are supported?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              Prompts and rubrics cover Primary (Years 1–6 / Grades K–5), Middle (Years 7–9 / Grades 6–8), and Senior School (Years 10–13 / Grades 9–12) in English—aligned with British National / GCSE / A-Level, IB (PYP/MYP/DP), Cambridge (CAIE), CBSE/ICSE, and US K–12 frameworks.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span>Does AI replace teacher judgement or issue final student grades?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              No. Every AI output is an explainable draft tied to quoted student work. Teachers confirm, override the mastery tier, or request a re-sample before personalized student roadmaps unlock.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span>How is student privacy protected for minors?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              School deployments run under institutional data agreements, verifiable parental consent workflows, strict data minimization, and school-controlled retention schedules designed around UK GDPR / Children’s Code and India DPDP requirements. Student data is never used to train external AI models.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span>What happens during a live school demo session?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              We walk your academic leadership and English or communication heads through the full Assess → Understand → Personalize → Practice → Reassess loop using prompts matched to your year groups, inspect personalized student roadmaps and teacher controls, and answer privacy and rollout questions for your school.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
+
+    <!-- ====================================================================
+         SECTION 8 — INSTITUTIONAL SCHOOL DEMO SESSION BOOKING
+         ==================================================================== -->
+    <section class="section section--tint grid-shell" id="pilot">
+      <div class="container pilot-layout">
+        <div data-reveal>
+          <span class="section-tag"><span class="section-tag__dot"></span>Live Institutional Walkthrough</span>
+          <h2 class="h-section">
+            Experience Parrot AI with your <span class="serif-italic-accent">academic</span> team.
+          </h2>
+          <p class="subcopy" style="font-size: 0.95rem;">
+            See how Parrot AI assesses individual learners, generates personalized improvement roadmaps around their specific needs, and tracks measurable growth through continuous reassessment.
+          </p>
+
+          <ol class="pilot-steps">
+            <li class="elevated-card pilot-step-card">
+              <span class="pilot-step-card__wk">Part 01 · Curriculum &amp; Cohort Fit</span>
+              <h3>Age-Calibrated Tasks Across Your Year Groups</h3>
+              <p>Walk through Primary, Middle, and Senior speaking, writing, and listening tasks aligned with your school’s curriculum.</p>
+            </li>
+            <li class="elevated-card pilot-step-card">
+              <span class="pilot-step-card__wk">Part 02 · Personalized Roadmaps</span>
+              <h3>Evidence-Linked Profiles &amp; Loop Reassessment</h3>
+              <p>Inspect how student responses map to personalized development roadmaps, targeted practice, and teacher approval workflows.</p>
+            </li>
+            <li class="elevated-card pilot-step-card">
+              <span class="pilot-step-card__wk">Part 03 · Safeguards &amp; Implementation</span>
+              <h3>Minor Privacy, Scoring Boundaries &amp; Leadership Q&amp;A</h3>
+              <p>Review zero-bias scoring safeguards, data protection governance, and practical classroom rollout with your team.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="form-shell" data-reveal style="--delay: 80ms;">
+          <div class="form-shell__top">
+            <div>
+              <h3 style="margin: 0 0 0.22rem; font-size: 1.24rem; font-weight: 650;">Book a Demo Session</h3>
+              <p style="margin: 0; font-size: 0.84rem; color: var(--ink-500);">Receive an instant booking reference and a tailored walkthrough agenda for your leadership team.</p>
+            </div>
+            <span class="workflow-mock-tag">30-Min Live Walkthrough</span>
+          </div>
+
+          <form id="pilotForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="schoolName">School or Trust Name *</label>
+                <input class="input" type="text" id="schoolName" name="schoolName" required placeholder="e.g., St. Paul’s Academy" />
+                <span class="field-err" id="err-schoolName" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="schoolLocation">City &amp; Country *</label>
+                <input class="input" type="text" id="schoolLocation" name="schoolLocation" required placeholder="e.g., London, UK" />
+                <span class="field-err" id="err-schoolLocation" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="contactName">Your Name &amp; Role *</label>
+                <input class="input" type="text" id="contactName" name="contactName" required placeholder="e.g., Dr. Eleanor Vance, Deputy Head" />
+                <span class="field-err" id="err-contactName" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="contactEmail">Institutional Email *</label>
+                <input class="input" type="email" id="contactEmail" name="contactEmail" required placeholder="e.vance@school.sch.uk" />
+                <span class="field-err" id="err-contactEmail" aria-live="polite"></span>
+              </div>
+
+              <div class="field field--full">
+                <span class="field__label" id="divGroupLabel">K–12 Divisions of Interest *</span>
+                <div class="check-group" role="group" aria-labelledby="divGroupLabel">
+                  <label class="check-chip">
+                    <input type="checkbox" name="divisions" value="Primary (Years 1–6 / K–5)" />
+                    <span>Primary (Y1–Y6 / K–5)</span>
+                  </label>
+                  <label class="check-chip">
+                    <input type="checkbox" name="divisions" value="Middle (Years 7–9 / 6–8)" checked />
+                    <span>Middle (Y7–Y9 / 6–8)</span>
+                  </label>
+                  <label class="check-chip">
+                    <input type="checkbox" name="divisions" value="Senior (Years 10–13 / 9–12)" />
+                    <span>Senior (Y10–Y13 / 9–12)</span>
+                  </label>
+                </div>
+                <span class="field-err" id="err-divisions" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="curriculum">Curriculum</label>
+                <select class="select" id="curriculum" name="curriculum">
+                  <option value="British National / GCSE / A-Level">British National / GCSE / A-Level</option>
+                  <option value="International Baccalaureate (IB)">International Baccalaureate (IB)</option>
+                  <option value="Cambridge International (CAIE)">Cambridge International (CAIE)</option>
+                  <option value="CBSE / ICSE">CBSE / ICSE</option>
+                  <option value="US K–12 / AP">US K–12 / AP</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="cohortSize">Estimated Student Cohort</label>
+                <select class="select" id="cohortSize" name="cohortSize">
+                  <option value="30–60 students (1–2 classes)">30–60 students (1–2 classes)</option>
+                  <option value="60–150 students (Single year group)" selected>60–150 students (Single year group)</option>
+                  <option value="150–400 students (Division)">150–400 students (Division)</option>
+                  <option value="400+ students (Whole school / Trust)">400+ students (Whole school / Trust)</option>
+                </select>
+              </div>
+
+              <div class="field field--full">
+                <label for="pilotGoals">Priority Goals (Optional)</label>
+                <textarea class="textarea" id="pilotGoals" name="pilotGoals" rows="2" placeholder="e.g., Developing structured oral reasoning in Key Stage 3 and seminar articulation in Sixth Form..."></textarea>
+              </div>
+
+              <div class="privacy-note">
+                <strong>Adult Institutional Contacts Only:</strong> Do not enter student names, recordings, or minor personal data in this form.
+              </div>
+            </div>
+
+            <div style="margin-top: 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn--dark" id="submitPilotBtn">
+                <span>Book a Demo Session</span>
+                <span class="btn__icon-shift" aria-hidden="true">→</span>
+              </button>
+              <span style="font-size: 0.76rem; color: var(--ink-400);" id="pilotSubmitStatus" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <!-- Server-Persisted Confirmation Receipt -->
+          <div class="receipt-card" id="pilotReceiptBox" hidden aria-live="polite">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+              <span class="tier-badge" data-tier="Proficient" id="receiptRefBadge">Registered · PAI-2026-0000</span>
+              <span style="font-family: var(--font-mono); font-size: 0.71rem; color: var(--ink-500);" id="receiptTime"></span>
+            </div>
+            <pre class="receipt-pre" id="receiptBriefText"></pre>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn--dark btn--sm" id="copyReceiptBtn">Copy Brief</button>
+              <button type="button" class="btn btn--light btn--sm" id="downloadReceiptBtn">Download (.TXT)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Jump Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="modal-card">
+      <div class="cmd-header">
+        <span style="color: var(--ink-400); font-family: var(--font-mono);">⌘</span>
+        <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to division, test custom text, or book a demo session..." autocomplete="off" />
+        <button type="button" class="btn btn--light btn--sm" id="closeCmdBtn">Esc</button>
+      </div>
+      <ul class="cmd-results" id="cmdResults"></ul>
+    </div>
+  </div>
+
+  <!-- Sonner-Style Stacked Floating Toasts -->
+  <div class="toast-viewport" id="toastViewport" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom: 0.65rem;">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
+              </svg>
+            </span>
+            <span>Parrot AI</span>
+          </a>
+          <p style="font-size: 0.84rem; color: var(--ink-500); max-width: 36ch; margin: 0;">
+            Discover. Develop. Demonstrate. Personalized student communication assessment and longitudinal tracking for K–12 schools.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="#workspace">Interactive Walkthrough</a></li>
+            <li><a href="#workspace" id="footerOpenSandboxLink">Try Custom Text</a></li>
+            <li><a href="#capabilities">Platform Capabilities</a></li>
+            <li><a href="#how-it-works">5-Step Cycle</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>K–12 Divisions</h2>
+          <ul>
+            <li><a href="#competencies" data-jump-div="primary">Primary (Years 1–6)</a></li>
+            <li><a href="#competencies" data-jump-div="middle">Middle (Years 7–9)</a></li>
+            <li><a href="#competencies" data-jump-div="senior">Senior (Years 10–13)</a></li>
+            <li><a href="#pilot">Book a Demo Session</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Governance</h2>
+          <ul>
+            <li><a href="#safeguards">Scoring Boundaries</a></li>
+            <li><a href="#safeguards">Zero Accent &amp; Personality Bias</a></li>
+            <li><a href="#safeguards">Minor Privacy Architecture</a></li>
+            <li><a href="#faq">Leadership FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Parrot AI. Sample learner records shown in the workspace are illustrative synthetic examples.</span>
+        <span>K–12 Institutional Platform · English Assessment</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
