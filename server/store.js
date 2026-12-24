@@ -9,6 +9,16 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
+// Suppress Node v22's noisy startup banner for built-in node:sqlite while keeping all real warnings intact
+const originalEmitWarning = process.emitWarning;
+process.emitWarning = function (warning, ...args) {
+  const text = typeof warning === "string" ? warning : warning && warning.message;
+  if (typeof text === "string" && text.includes("SQLite is an experimental feature")) {
+    return;
+  }
+  return originalEmitWarning.call(this, warning, ...args);
+};
+
 const ROOT = path.resolve(__dirname, "..");
 const IS_VERCEL = Boolean(process.env.VERCEL);
 const DB_PATH =
