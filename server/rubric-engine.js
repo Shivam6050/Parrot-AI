@@ -214,11 +214,17 @@ function evaluateStudentResponse({ division = "middle", promptTitle = "Structure
     weeklyPlan.push("Next Loop Milestone: Dual-register adaptation followed by comparable reassessment to verify transfer.");
   }
 
+  // Data Minimization: Redact accidental email addresses or phone sequences & store only a short redacted snippet
+  const redactedSnippet = clean
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted-email]")
+    .replace(/\+?\d[\d\s().-]{7,}\d/g, "[redacted-number]")
+    .slice(0, 120);
+
   try {
     store.insertEvaluation({
-      division,
-      promptTitle,
-      responseText: clean.slice(0, 2000),
+      division: ["primary", "middle", "senior"].includes(division) ? division : "middle",
+      promptTitle: String(promptTitle || "K-12 Explanation Task").slice(0, 80),
+      responseText: redactedSnippet,
       level,
       confidence,
       createdAt: new Date().toISOString(),

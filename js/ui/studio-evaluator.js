@@ -358,6 +358,72 @@ function evaluateLocallyFallback(text) {
   };
 }
 
+const SAFE_OVERRIDE_KEY_RE = /^(?:(?:pri|mid|sen)-[1-3]-[0-7]|custom-live-eval)$/;
+const SAFE_LEVELS = new Set(["Emerging", "Developing", "Proficient", "Advanced"]);
+
+function decodeBasicEntities(s) {
+  return String(s || "")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+/* XSS-Proof Highlight Renderer: Builds pure DOM text nodes & <mark> elements without innerHTML */
+function renderSafeHighlightedQuote(container, markedHtml) {
+  if (!container) return;
+  container.textContent = "";
+  const raw = String(markedHtml || "");
+  if (!raw) {
+    container.textContent = "No discourse markers captured yet.";
+    return;
+  }
+  container.appendChild(document.createTextNode("“"));
+  const parts = raw.split(/(<mark>[\s\S]*?<\/mark>)/gi);
+  parts.forEach((part) => {
+    const m = part.match(/^<mark>([\s\S]*?)<\/mark>$/i);
+    if (m) {
+      const markEl = document.createElement("mark");
+      markEl.textContent = decodeBasicEntities(m[1]);
+      container.appendChild(markEl);
+    } else if (part) {
+      container.appendChild(document.createTextNode(decodeBasicEntities(part)));
+    }
+  });
+  container.appendChild(document.createTextNode("”"));
+}
+
+/* XSS-Proof Sub-Meter Renderer: Pure DOM construction without innerHTML */
+function renderSafeSubMeters(container, subMeters) {
+  if (!container || !Array.isArray(subMeters)) return;
+  container.textContent = "";
+  subMeters.slice(0, 4).forEach((m) => {
+    const pct = Math.max(0, Math.min(100, Math.round(Number(m && m.pct) || 0)));
+    const wrap = document.createElement("div");
+    wrap.className = "studio-submeter";
+
+    const meta = document.createElement("div");
+    meta.className = "studio-submeter__meta";
+    const lbl = document.createElement("span");
+    lbl.textContent = String((m && m.label) || "");
+    const val = document.createElement("span");
+    val.textContent = `${pct}%`;
+    meta.appendChild(lbl);
+    meta.appendChild(val);
+
+    const track = document.createElement("div");
+    track.className = "studio-submeter__track";
+    const fill = document.createElement("span");
+    fill.className = "studio-submeter__fill";
+    fill.style.width = `${pct}%`;
+    track.appendChild(fill);
+
+    wrap.appendChild(meta);
+    wrap.appendChild(track);
+    container.appendChild(wrap);
+  });
+}
+
 function applyCustomEvalToOutcome(ev) {
   if (studioCompTitle) studioCompTitle.textContent = "Critical Thinking & Articulation";
   if (studioTierBadge) {
@@ -369,27 +435,8 @@ function applyCustomEvalToOutcome(ev) {
 
   if (studioCustomDiagnostics) {
     studioCustomDiagnostics.hidden = false;
-    if (studioHighlightedPreview) {
-      studioHighlightedPreview.innerHTML = ev.highlightedHtml
-        ? `“${ev.highlightedHtml}”`
-        : "No discourse markers captured yet.";
-    }
-    if (studioSubMetersGrid && Array.isArray(ev.subMeters)) {
-      studioSubMetersGrid.innerHTML = ev.subMeters
-        .map(
-          (m) => `
-          <div class="studio-submeter">
-            <div class="studio-submeter__meta">
-              <span>${m.label}</span>
-              <span>${m.pct}%</span>
-            </div>
-            <div class="studio-submeter__track">
-              <span class="studio-submeter__fill" style="width: ${Math.max(0, Math.min(100, Number(m.pct) || 0))}%"></span>
-            </div>
-          </div>`
-        )
-        .join("");
-    }
+    renderSafeHighlightedQuote(studioHighlightedPreview, ev.highlightedHtml);
+    renderSafeSubMeters(studioSubMetersGrid, ev.subMeters);
   }
 
   if (studioPlanText) {
@@ -481,38 +528,35 @@ if (footerSandbox) {
   });
 }
 
-async function hydrateFromBackend() {
+function hydrateFromBackend() {
   try {
     const cachedRaw = window.localStorage.getItem("parrot_ai_overrides_v1");
-    if (cachedRaw) {
-      const parsed = JSON.parse(cachedRaw);
+    if (cachedRaw && cachedRaw.length < 8192) {
+      const parsed = JSON.parse(cachedRaw, (k, v) =>
+        k === "__proto__" || k === "constructor" || k === "prototype" ? undefined : v
+      );
       if (parsed && typeof parsed === "object") {
-        Object.assign(state.persistedOverrides, parsed);
-        renderStudio(false);
+        let updated = false;
+        for (const [k, row] of Object.entries(parsed)) {
+          if (
+            SAFE_OVERRIDE_KEY_RE.test(k) &&
+            row &&
+            typeof row === "object" &&
+            SAFE_LEVELS.has(row.level)
+          ) {
+            state.persistedOverrides[k] = {
+              level: row.level,
+              verified: Boolean(row.verified),
+              teacherNote: "",
+            };
+            updated = true;
+          }
+        }
+        if (updated) renderStudio(false);
       }
     }
   } catch (_e) {
-    // Ignore storage read failure
-  }
-
-  try {
-    const overridesRes = await fetch("/api/overrides");
-
-    if (overridesRes.ok) {
-      const o = await overridesRes.json();
-      if (o.ok && Array.isArray(o.overrides)) {
-        o.overrides.forEach((row) => {
-          state.persistedOverrides[row.student_key] = {
-            level: row.level,
-            verified: Boolean(row.verified),
-            teacherNote: row.teacher_note || "",
-          };
-        });
-        renderStudio(false);
-      }
-    }
-  } catch (_err) {
-    // Runs smoothly offline if static previewed without server
+    // Ignore malformed or restricted localStorage data
   }
 }
 

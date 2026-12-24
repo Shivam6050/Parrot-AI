@@ -1,7 +1,11 @@
 /* ==========================================================================
-   PARROT AI — Database Store (SQLite Locally & Vercel /tmp + Memory Fallback)
+   PARROT AI — Hardened Database Store (SQLite + Secure Delete + Memory Fallback)
+   • Restricted 0600 file permissions & PRAGMA secure_delete = ON
+   • PRAGMA trusted_schema = OFF
+   • Parameterized prepared statements exclusively (zero SQL string interpolation)
    ========================================================================== */
 
+const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
@@ -11,12 +15,27 @@ const DB_PATH =
   process.env.DB_PATH ||
   (IS_VERCEL ? path.join(os.tmpdir(), "parrot.db") : path.join(ROOT, "parrot.db"));
 
+function tightenDbPermissions(filePath) {
+  try {
+    if (fs.existsSync(filePath)) {
+      fs.chmodSync(filePath, 0o600);
+    }
+  } catch (_err) {
+    // Windows ACLs handle permissions natively when POSIX chmod is no-op
+  }
+}
+
 function createStore() {
   try {
     const { DatabaseSync } = require("node:sqlite");
     const db = new DatabaseSync(DB_PATH);
+    tightenDbPermissions(DB_PATH);
 
     db.exec(`
+      PRAGMA trusted_schema = OFF;
+      PRAGMA secure_delete = ON;
+      PRAGMA foreign_keys = ON;
+
       CREATE TABLE IF NOT EXISTS pilot_inquiries (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         ref_code TEXT NOT NULL UNIQUE,
@@ -69,12 +88,12 @@ function createStore() {
       recentEvaluations() {
         return db
           .prepare(
-            "SELECT id, division, suggested_level, confidence, substr(response_text, 1, 90) AS preview, created_at FROM sandbox_evaluations ORDER BY id DESC LIMIT 6"
+            "SELECT id, division, suggested_level, confidence, substr(response_text, 1, 80) AS preview, created_at FROM sandbox_evaluations ORDER BY id DESC LIMIT 6"
           )
           .all();
       },
       listOverrides() {
-        return db.prepare("SELECT * FROM teacher_overrides").all();
+        return db.prepare("SELECT student_key, competency, level, verified, updated_at FROM teacher_overrides").all();
       },
       upsertOverride({ studentKey, competency, level, verified, teacherNote, updatedAt }) {
         db.prepare(`
@@ -91,7 +110,7 @@ function createStore() {
       listPilots() {
         return db
           .prepare(
-            "SELECT ref_code, school_name, location, contact_name, divisions, curriculum, cohort_size, created_at FROM pilot_inquiries ORDER BY id DESC LIMIT 15"
+            "SELECT ref_code, school_name, location, contact_name, contact_email, divisions, curriculum, cohort_size, objectives, created_at FROM pilot_inquiries ORDER BY id DESC LIMIT 25"
           )
           .all();
       },
@@ -113,6 +132,7 @@ function createStore() {
         return { pilotCount: pilots.length, evalCount: evals.length, overrideCount: overrides.size };
       },
       insertEvaluation({ division, promptTitle, responseText, level, confidence, createdAt }) {
+        if (evals.length >= 200) evals.shift();
         evals.push({
           id: evalId++,
           division,
@@ -132,14 +152,15 @@ function createStore() {
             division: r.division,
             suggested_level: r.suggested_level,
             confidence: r.confidence,
-            preview: r.response_text.slice(0, 90),
+            preview: r.response_text.slice(0, 80),
             created_at: r.created_at,
           }));
       },
       listOverrides() {
-        return Array.from(overrides.values());
+        return Array.from(overrides.values()).map(({ teacher_note, ...safe }) => safe);
       },
       upsertOverride({ studentKey, competency, level, verified, teacherNote, updatedAt }) {
+        if (overrides.size >= 100 && !overrides.has(studentKey)) return;
         overrides.set(studentKey, {
           student_key: studentKey,
           competency,
@@ -150,17 +171,20 @@ function createStore() {
         });
       },
       listPilots() {
-        return pilots.slice(-15).reverse();
+        return pilots.slice(-25).reverse();
       },
-      insertPilot({ refCode, schoolName, location, contactName, divisionsText, curriculum, cohortSize, createdAt }) {
+      insertPilot({ refCode, schoolName, location, contactName, contactEmail, divisionsText, curriculum, cohortSize, objectives, createdAt }) {
+        if (pilots.length >= 500) pilots.shift();
         pilots.push({
           ref_code: refCode,
           school_name: schoolName,
           location,
           contact_name: contactName,
+          contact_email: contactEmail,
           divisions: divisionsText,
           curriculum,
           cohort_size: cohortSize,
+          objectives,
           created_at: createdAt,
         });
       },

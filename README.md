@@ -77,13 +77,19 @@ Shared between `node server.js` (local) and `api/index.js` (Vercel Serverless):
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/health` | Returns engine mode (`SQLite` or `Serverless`) and record counters (`pilotCount`, `evalCount`, `overrideCount`). |
-| `POST` | `/api/evaluate` | Evaluates `{ division, promptTitle, text }` against causal, structural, and counterpoint discourse markers; enforces the 12-word minimum guardrail and returns tier placement, confidence, highlighted HTML spans, 4 sub-meters, and personalized roadmap next steps. |
-| `GET` | `/api/evaluations/recent` | Lists the 6 most recent live sandbox evaluations *(protected by `ADMIN_TOKEN` on Vercel)*. |
-| `GET` | `/api/overrides` | Returns persisted educator rubric approvals and overrides. |
-| `POST` | `/api/overrides` | Upserts an educator rubric approval `{ studentKey, competency, level, verified, teacherNote }` *(rate-limited per IP)*. |
-| `POST` | `/api/pilots` | Validates institutional demo session requests, filters automated bots via honeypot + per-IP rate limiting, optionally forwards leads to `LEAD_WEBHOOK_URL`, and issues a `PAI-YYYY-XXXX` confirmation reference. |
-| `GET` | `/api/pilots` | Lists up to 15 recent demo session inquiries *(protected by `Authorization: Bearer <ADMIN_TOKEN>` on Vercel)*. |
+| `GET` | `/api/health` | Publicly returns `{ ok: true, status: "healthy" }` only (zero telemetry or record counts exposed without `ADMIN_TOKEN`). |
+| `POST` | `/api/evaluate` | Same-origin JSON endpoint evaluating `{ division, promptTitle, text }` with 12-word guardrail; redacts accidental email/phone PII before storing truncated snippets. |
+| `GET` | `/api/evaluations/recent` | Lists the 6 most recent redacted evaluation snippets *(fail-closed: requires `Authorization: Bearer <ADMIN_TOKEN>` in all environments)*. |
+| `GET` | `/api/overrides` | Returns stored educator approvals *(fail-closed: requires `Authorization: Bearer <ADMIN_TOKEN>` in all environments; visitors never see each other’s state)*. |
+| `POST` | `/api/overrides` | Validates allowlisted `studentKey`, `competency`, and `level` (`Emerging`..`Advanced`) with CSRF & per-IP rate limiting. |
+| `POST` | `/api/pilots` | Same-origin JSON endpoint validating demo requests, neutralizing HTML/control/CSV-formula payloads, absorbing bots via honeypot + salted HMAC IP rate limiting, and optionally forwarding via HTTPS-only SSRF-guarded `LEAD_WEBHOOK_URL`. |
+| `GET` | `/api/pilots` | Lists up to 25 recent demo session inquiries *(fail-closed: requires `Authorization: Bearer <ADMIN_TOKEN>`, minimum 16 chars, constant-time SHA-256 comparison)*. |
+
+### Security Architecture Summary
+- **Explicit Public Asset Allowlist:** Both `server/router.js` and `vercel.json` enforce a strict allowlist of public frontend assets—requests for `/server.js`, `/server/*`, `/package.json`, `/vercel.json`, `/*.db*`, `/.env*`, or `/.git/*` are hard-blocked (`404`).
+- **Fail-Closed Zero-Trust Data Access:** Every data-reading API endpoint (`GET /api/pilots`, `GET /api/evaluations/recent`, `GET /api/overrides`, and `/api/health` telemetry) denies access (`401`) unless a strong `ADMIN_TOKEN` (`>= 16` chars) is configured and supplied via `Authorization: Bearer <ADMIN_TOKEN>`.
+- **CSRF, XSS & Injection Defense:** Mutating `POST` routes enforce `Content-Type: application/json` plus `Origin` and `Sec-Fetch-Site` validation; JSON parsing strips `__proto__` / `constructor` / `prototype`; dynamic UI outputs (`showToast`, discourse highlights, sub-meters) use pure DOM text nodes (`.textContent`); and SQLite runs with `PRAGMA trusted_schema = OFF`, `PRAGMA secure_delete = ON`, `0600` file permissions, and parameterized statements exclusively.
+- **Strict Browser Isolation Headers:** Serves `Content-Security-Policy` (`default-src 'none'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'`), `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, and locked-down `Permissions-Policy`.
 
 ### Optional Production Environment Variables (Vercel)
 - `ADMIN_TOKEN` — Bearer secret required to query `GET /api/pilots` and `GET /api/evaluations/recent` in production.

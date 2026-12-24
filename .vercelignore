@@ -1,0 +1,10 @@
+parrot.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.*
+.git
+.gitignore
+README.md

@@ -29,13 +29,26 @@ export function showToast(title, subtext) {
   if (!toastViewport) return;
   const item = document.createElement("div");
   item.className = "toast-item";
-  item.innerHTML = `
-    <span class="toast-dot" aria-hidden="true"></span>
-    <div>
-      <strong style="display:block; font-size:0.82rem; color:var(--ink-on-dark);">${title}</strong>
-      ${subtext ? `<span style="color:var(--ink-on-dark-muted); font-size:0.75rem;">${subtext}</span>` : ""}
-    </div>
-  `;
+
+  const dot = document.createElement("span");
+  dot.className = "toast-dot";
+  dot.setAttribute("aria-hidden", "true");
+
+  const bodyWrap = document.createElement("div");
+  const strong = document.createElement("strong");
+  strong.style.cssText = "display:block; font-size:0.82rem; color:var(--ink-on-dark);";
+  strong.textContent = String(title || "");
+  bodyWrap.appendChild(strong);
+
+  if (subtext) {
+    const sub = document.createElement("span");
+    sub.style.cssText = "color:var(--ink-on-dark-muted); font-size:0.75rem;";
+    sub.textContent = String(subtext);
+    bodyWrap.appendChild(sub);
+  }
+
+  item.appendChild(dot);
+  item.appendChild(bodyWrap);
   toastViewport.appendChild(item);
 
   setTimeout(() => {
