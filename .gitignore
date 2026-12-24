@@ -1,0 +1,12 @@
+# Local SQLite database & WAL files
+parrot.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment & deployment caches
+.env
+.env.*
+.vercel
+node_modules/

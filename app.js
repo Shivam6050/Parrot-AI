@@ -51,6 +51,7 @@
     resizeRaf = true;
     window.requestAnimationFrame(() => {
       syncAllSlidingSegments();
+      updateScrollSpy();
       syncNavActivePill();
       handleScrollEffects();
       resizeRaf = false;
@@ -989,6 +990,11 @@
         verified: nextVerified,
         teacherNote: "",
       };
+      try {
+        window.localStorage.setItem("parrot_ai_overrides_v1", JSON.stringify(state.persistedOverrides));
+      } catch (_e) {
+        // Ignore private browsing storage restriction
+      }
 
       syncApproveBar(
         overrideKey,
@@ -1103,19 +1109,19 @@
           text,
         }),
       });
+      if (!res.ok) throw new Error("Evaluation endpoint unavailable");
       const data = await res.json();
-      if (data.ok && data.evaluation) {
-        state.customEval = data.evaluation;
-        applyCustomEvalToOutcome(data.evaluation);
-        if (notify) {
-          if (studioFlowGrid) animatePanel(studioFlowGrid);
-          showToast(
-            `Rubric Engine · ${data.evaluation.level}`,
-            data.evaluation.sufficient
-              ? `Analyzed ${data.evaluation.wordCount} words (${data.evaluation.confidence}% confidence).`
-              : "Below 12-word guardrail—score safely withheld."
-          );
-        }
+      if (!data.ok || !data.evaluation) throw new Error("Invalid evaluation payload");
+      state.customEval = data.evaluation;
+      applyCustomEvalToOutcome(data.evaluation);
+      if (notify) {
+        if (studioFlowGrid) animatePanel(studioFlowGrid);
+        showToast(
+          `Rubric Engine · ${data.evaluation.level}`,
+          data.evaluation.sufficient
+            ? `Analyzed ${data.evaluation.wordCount} words (${data.evaluation.confidence}% confidence).`
+            : "Below 12-word guardrail—score safely withheld."
+        );
       }
     } catch (_err) {
       const fallback = evaluateLocallyFallback(text);
@@ -1166,6 +1172,19 @@
   }
 
   async function hydrateFromBackend() {
+    try {
+      const cachedRaw = window.localStorage.getItem("parrot_ai_overrides_v1");
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw);
+        if (parsed && typeof parsed === "object") {
+          Object.assign(state.persistedOverrides, parsed);
+          renderStudio(false);
+        }
+      }
+    } catch (_e) {
+      // Ignore storage read failure
+    }
+
     try {
       const overridesRes = await fetch("/api/overrides");
 
@@ -2318,6 +2337,7 @@
           objectives: pilotGoals,
         };
         document.getElementById("receiptRefBadge").textContent = "Walkthrough Brief Ready";
+        document.getElementById("receiptTime").textContent = new Date(fallbackPilot.createdAt).toUTCString();
         receiptPre.textContent = formatPilotBrief(fallbackPilot);
         receiptBox.hidden = false;
         statusSpan.textContent = "Agenda brief prepared ✓";
@@ -2449,8 +2469,10 @@
 
   function updateScrollSpy() {
     const threshold = 155;
+    const isDesktop = window.innerWidth > 1060;
     let activeItem = spyTargets[0];
     for (const item of spyTargets) {
+      if (isDesktop && item.link.classList.contains("site-nav__link--drawer-only")) continue;
       const rect = item.sec.getBoundingClientRect();
       if (rect.top <= threshold) {
         activeItem = item;
@@ -2473,7 +2495,6 @@
   }
 
   window.addEventListener("scroll", updateScrollSpy, { passive: true });
-  window.addEventListener("resize", syncNavActivePill);
 
   const cmdModal = document.getElementById("cmdModal");
   const cmdInput = document.getElementById("cmdInput");

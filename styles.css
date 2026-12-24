@@ -3047,6 +3047,11 @@ svg {
   margin-bottom: 0.28rem;
 }
 
+.dcard-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
 .dcard-quote {
   font-family: var(--font-serif-accent);
   font-style: italic;

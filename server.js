@@ -12,54 +12,178 @@
 
 const http = require("node:http");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { execFile } = require("node:child_process");
-const { DatabaseSync } = require("node:sqlite");
 
 const PORT = Number(process.env.PORT) || 4173;
+const HOST = process.env.HOST || "127.0.0.1";
 const ROOT = __dirname;
-const DB_PATH = path.join(ROOT, "parrot.db");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DB_PATH = process.env.DB_PATH || (IS_VERCEL ? path.join(os.tmpdir(), "parrot.db") : path.join(ROOT, "parrot.db"));
 
 /* --------------------------------------------------------------------------
-   1. INITIALIZE SQLITE DATABASE
+   1. INITIALIZE SQLITE DATABASE (WITH SERVERLESS FALLBACK)
    -------------------------------------------------------------------------- */
-const db = new DatabaseSync(DB_PATH);
+function createStore() {
+  try {
+    const { DatabaseSync } = require("node:sqlite");
+    const db = new DatabaseSync(DB_PATH);
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS pilot_inquiries (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    ref_code TEXT NOT NULL UNIQUE,
-    school_name TEXT NOT NULL,
-    location TEXT NOT NULL,
-    contact_name TEXT NOT NULL,
-    contact_email TEXT NOT NULL,
-    divisions TEXT NOT NULL,
-    curriculum TEXT NOT NULL,
-    cohort_size TEXT NOT NULL,
-    objectives TEXT,
-    created_at TEXT NOT NULL
-  );
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS pilot_inquiries (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ref_code TEXT NOT NULL UNIQUE,
+        school_name TEXT NOT NULL,
+        location TEXT NOT NULL,
+        contact_name TEXT NOT NULL,
+        contact_email TEXT NOT NULL,
+        divisions TEXT NOT NULL,
+        curriculum TEXT NOT NULL,
+        cohort_size TEXT NOT NULL,
+        objectives TEXT,
+        created_at TEXT NOT NULL
+      );
 
-  CREATE TABLE IF NOT EXISTS teacher_overrides (
-    student_key TEXT PRIMARY KEY,
-    competency TEXT NOT NULL,
-    level TEXT NOT NULL,
-    verified INTEGER NOT NULL DEFAULT 0,
-    teacher_note TEXT,
-    updated_at TEXT NOT NULL
-  );
+      CREATE TABLE IF NOT EXISTS teacher_overrides (
+        student_key TEXT PRIMARY KEY,
+        competency TEXT NOT NULL,
+        level TEXT NOT NULL,
+        verified INTEGER NOT NULL DEFAULT 0,
+        teacher_note TEXT,
+        updated_at TEXT NOT NULL
+      );
 
-  CREATE TABLE IF NOT EXISTS sandbox_evaluations (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    division TEXT NOT NULL,
-    prompt_title TEXT NOT NULL,
-    response_text TEXT NOT NULL,
-    suggested_level TEXT NOT NULL,
-    confidence INTEGER NOT NULL,
-    created_at TEXT NOT NULL
-  );
-`);
+      CREATE TABLE IF NOT EXISTS sandbox_evaluations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        division TEXT NOT NULL,
+        prompt_title TEXT NOT NULL,
+        response_text TEXT NOT NULL,
+        suggested_level TEXT NOT NULL,
+        confidence INTEGER NOT NULL,
+        created_at TEXT NOT NULL
+      );
+    `);
+
+    return {
+      engineName: IS_VERCEL ? "Parrot AI Serverless Node.js + SQLite" : "Parrot AI Full-Stack Node.js + SQLite",
+      getStats() {
+        return {
+          pilotCount: db.prepare("SELECT COUNT(*) AS count FROM pilot_inquiries").get().count,
+          evalCount: db.prepare("SELECT COUNT(*) AS count FROM sandbox_evaluations").get().count,
+          overrideCount: db.prepare("SELECT COUNT(*) AS count FROM teacher_overrides").get().count,
+        };
+      },
+      insertEvaluation({ division, promptTitle, responseText, level, confidence, createdAt }) {
+        db.prepare(`
+          INSERT INTO sandbox_evaluations (division, prompt_title, response_text, suggested_level, confidence, created_at)
+          VALUES (?, ?, ?, ?, ?, ?)
+        `).run(division, promptTitle, responseText, level, confidence, createdAt);
+      },
+      recentEvaluations() {
+        return db
+          .prepare(
+            "SELECT id, division, suggested_level, confidence, substr(response_text, 1, 90) AS preview, created_at FROM sandbox_evaluations ORDER BY id DESC LIMIT 6"
+          )
+          .all();
+      },
+      listOverrides() {
+        return db.prepare("SELECT * FROM teacher_overrides").all();
+      },
+      upsertOverride({ studentKey, competency, level, verified, teacherNote, updatedAt }) {
+        db.prepare(`
+          INSERT INTO teacher_overrides (student_key, competency, level, verified, teacher_note, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?)
+          ON CONFLICT(student_key) DO UPDATE SET
+            competency = excluded.competency,
+            level = excluded.level,
+            verified = excluded.verified,
+            teacher_note = excluded.teacher_note,
+            updated_at = excluded.updated_at
+        `).run(studentKey, competency, level, verified, teacherNote, updatedAt);
+      },
+      listPilots() {
+        return db
+          .prepare(
+            "SELECT ref_code, school_name, location, contact_name, divisions, curriculum, cohort_size, created_at FROM pilot_inquiries ORDER BY id DESC LIMIT 15"
+          )
+          .all();
+      },
+      insertPilot({ refCode, schoolName, location, contactName, contactEmail, divisionsText, curriculum, cohortSize, objectives, createdAt }) {
+        db.prepare(`
+          INSERT INTO pilot_inquiries (ref_code, school_name, location, contact_name, contact_email, divisions, curriculum, cohort_size, objectives, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(refCode, schoolName, location, contactName, contactEmail, divisionsText, curriculum, cohortSize, objectives, createdAt);
+      },
+    };
+  } catch (_err) {
+    const pilots = [];
+    const evals = [];
+    const overrides = new Map();
+    let evalId = 1;
+    return {
+      engineName: "Parrot AI Serverless Node.js Engine",
+      getStats() {
+        return { pilotCount: pilots.length, evalCount: evals.length, overrideCount: overrides.size };
+      },
+      insertEvaluation({ division, promptTitle, responseText, level, confidence, createdAt }) {
+        evals.push({
+          id: evalId++,
+          division,
+          prompt_title: promptTitle,
+          response_text: responseText,
+          suggested_level: level,
+          confidence,
+          created_at: createdAt,
+        });
+      },
+      recentEvaluations() {
+        return evals
+          .slice(-6)
+          .reverse()
+          .map((r) => ({
+            id: r.id,
+            division: r.division,
+            suggested_level: r.suggested_level,
+            confidence: r.confidence,
+            preview: r.response_text.slice(0, 90),
+            created_at: r.created_at,
+          }));
+      },
+      listOverrides() {
+        return Array.from(overrides.values());
+      },
+      upsertOverride({ studentKey, competency, level, verified, teacherNote, updatedAt }) {
+        overrides.set(studentKey, {
+          student_key: studentKey,
+          competency,
+          level,
+          verified,
+          teacher_note: teacherNote,
+          updated_at: updatedAt,
+        });
+      },
+      listPilots() {
+        return pilots.slice(-15).reverse();
+      },
+      insertPilot({ refCode, schoolName, location, contactName, divisionsText, curriculum, cohortSize, createdAt }) {
+        pilots.push({
+          ref_code: refCode,
+          school_name: schoolName,
+          location,
+          contact_name: contactName,
+          divisions: divisionsText,
+          curriculum,
+          cohort_size: cohortSize,
+          created_at: createdAt,
+        });
+      },
+    };
+  }
+}
+
+const store = createStore();
 
 /* --------------------------------------------------------------------------
    2. CRITERION-REFERENCED COMMUNICATION EVALUATION ENGINE
@@ -276,11 +400,14 @@ function evaluateStudentResponse({ division = "middle", promptTitle = "Structure
   }
 
   try {
-    const stmt = db.prepare(`
-      INSERT INTO sandbox_evaluations (division, prompt_title, response_text, suggested_level, confidence, created_at)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `);
-    stmt.run(division, promptTitle, clean.slice(0, 2000), level, confidence, new Date().toISOString());
+    store.insertEvaluation({
+      division,
+      promptTitle,
+      responseText: clean.slice(0, 2000),
+      level,
+      confidence,
+      createdAt: new Date().toISOString(),
+    });
   } catch (_err) {
     // Non-blocking audit insert
   }
@@ -333,6 +460,19 @@ function sendJson(res, status, payload) {
 }
 
 function readJsonBody(req, maxBytes = 32768) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
+      return Promise.resolve(req.body);
+    }
+    const rawStr = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : String(req.body);
+    if (rawStr.length > maxBytes) return Promise.reject(new Error("Payload too large"));
+    try {
+      return Promise.resolve(rawStr ? JSON.parse(rawStr) : {});
+    } catch (_e) {
+      return Promise.reject(new Error("Invalid JSON payload"));
+    }
+  }
+
   return new Promise((resolve, reject) => {
     let raw = "";
     req.on("data", (chunk) => {
@@ -353,18 +493,20 @@ function readJsonBody(req, maxBytes = 32768) {
   });
 }
 
-const server = http.createServer(async (req, res) => {
+async function requestHandler(req, res) {
   const parsedUrl = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
-  const pathname = decodeURIComponent(parsedUrl.pathname);
+  let pathname = decodeURIComponent(parsedUrl.pathname);
+  if (pathname.length > 1) pathname = pathname.replace(/\/+$/, "");
+  const routedSubpath = parsedUrl.searchParams.get("__route");
+  if (routedSubpath && (pathname === "/api/index.js" || pathname === "/api/index")) {
+    pathname = `/api/${routedSubpath.replace(/^\/+/, "").replace(/\/+$/, "")}`;
+  }
 
   if (pathname === "/api/health" && req.method === "GET") {
-    const pilotCount = db.prepare("SELECT COUNT(*) AS count FROM pilot_inquiries").get().count;
-    const evalCount = db.prepare("SELECT COUNT(*) AS count FROM sandbox_evaluations").get().count;
-    const overrideCount = db.prepare("SELECT COUNT(*) AS count FROM teacher_overrides").get().count;
     return sendJson(res, 200, {
       ok: true,
-      engine: "Parrot AI Full-Stack Node.js + SQLite",
-      stats: { pilotCount, evalCount, overrideCount },
+      engine: store.engineName,
+      stats: store.getStats(),
     });
   }
 
@@ -383,17 +525,11 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === "/api/evaluations/recent" && req.method === "GET") {
-    const rows = db
-      .prepare(
-        "SELECT id, division, suggested_level, confidence, substr(response_text, 1, 90) AS preview, created_at FROM sandbox_evaluations ORDER BY id DESC LIMIT 6"
-      )
-      .all();
-    return sendJson(res, 200, { ok: true, evaluations: rows });
+    return sendJson(res, 200, { ok: true, evaluations: store.recentEvaluations() });
   }
 
   if (pathname === "/api/overrides" && req.method === "GET") {
-    const rows = db.prepare("SELECT * FROM teacher_overrides").all();
-    return sendJson(res, 200, { ok: true, overrides: rows });
+    return sendJson(res, 200, { ok: true, overrides: store.listOverrides() });
   }
 
   if (pathname === "/api/overrides" && req.method === "POST") {
@@ -409,18 +545,8 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { ok: false, error: "Valid studentKey, competency, and rubric level required." });
       }
 
-      const stmt = db.prepare(`
-        INSERT INTO teacher_overrides (student_key, competency, level, verified, teacher_note, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?)
-        ON CONFLICT(student_key) DO UPDATE SET
-          competency = excluded.competency,
-          level = excluded.level,
-          verified = excluded.verified,
-          teacher_note = excluded.teacher_note,
-          updated_at = excluded.updated_at
-      `);
       const now = new Date().toISOString();
-      stmt.run(studentKey, competency, level, verified, teacherNote, now);
+      store.upsertOverride({ studentKey, competency, level, verified, teacherNote, updatedAt: now });
       return sendJson(res, 200, {
         ok: true,
         saved: { studentKey, competency, level, verified: Boolean(verified), teacherNote, updatedAt: now },
@@ -431,11 +557,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === "/api/pilots" && req.method === "GET") {
-    const rows = db
-      .prepare(
-        "SELECT ref_code, school_name, location, contact_name, divisions, curriculum, cohort_size, created_at FROM pilot_inquiries ORDER BY id DESC LIMIT 15"
-      )
-      .all();
+    const rows = store.listPilots();
     return sendJson(res, 200, { ok: true, count: rows.length, pilots: rows });
   }
 
@@ -464,22 +586,18 @@ const server = http.createServer(async (req, res) => {
       const refCode = `PAI-${new Date().getFullYear()}-${crypto.randomInt(1000, 9999)}`;
       const createdAt = new Date().toISOString();
 
-      const stmt = db.prepare(`
-        INSERT INTO pilot_inquiries (ref_code, school_name, location, contact_name, contact_email, divisions, curriculum, cohort_size, objectives, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `);
-      stmt.run(
+      store.insertPilot({
         refCode,
         schoolName,
         location,
         contactName,
         contactEmail,
-        divisions.join("; "),
+        divisionsText: divisions.join("; "),
         curriculum,
         cohortSize,
         objectives,
-        createdAt
-      );
+        createdAt,
+      });
 
       return sendJson(res, 201, {
         ok: true,
@@ -499,6 +617,10 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
+  }
+
+  if (pathname.startsWith("/api/")) {
+    return sendJson(res, 404, { ok: false, error: "API route not found" });
   }
 
   const safeRel = path.normalize(pathname).replace(/^(\.\.[/\\])+/, "");
@@ -523,12 +645,18 @@ const server = http.createServer(async (req, res) => {
     });
     res.end(data);
   });
-});
+}
 
-server.listen(PORT, "127.0.0.1", () => {
-  const url = `http://127.0.0.1:${PORT}`;
-  console.log(`Parrot AI Full-Stack Server running at ${url}`);
-  if (process.argv.includes("--open")) {
-    execFile("cmd.exe", ["/c", "start", "", url], { windowsHide: true });
-  }
-});
+const server = http.createServer(requestHandler);
+
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    const url = `http://${HOST === "0.0.0.0" ? "127.0.0.1" : HOST}:${PORT}`;
+    console.log(`Parrot AI Full-Stack Server running at ${url}`);
+    if (process.argv.includes("--open") && process.platform === "win32") {
+      execFile("cmd.exe", ["/c", "start", "", url], { windowsHide: true });
+    }
+  });
+}
+
+module.exports = { server, requestHandler, evaluateStudentResponse };
