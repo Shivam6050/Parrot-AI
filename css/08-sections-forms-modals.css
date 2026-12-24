@@ -50,7 +50,7 @@
 }
 
 .dark-col-title--scored { color: var(--brand-bright); }
-.dark-col-title--excluded { color: #F87171; }
+.dark-col-title--excluded { color: #E89B84; }
 
 .dark-list {
   list-style: none;
@@ -457,7 +457,24 @@
   border-radius: var(--r-sm);
   font-size: 0.88rem;
   background: var(--bg-panel);
-  transition: border-color 0.16s, box-shadow 0.16s;
+  transition: border-color 0.16s, box-shadow 0.16s, background-color 0.16s;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.3rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23342F2A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.78rem center;
+  background-size: 14px 14px;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: #AD977E;
 }
 
 .input:focus,
@@ -543,7 +560,7 @@
   position: fixed;
   inset: 0;
   z-index: 1500;
-  background: rgba(12, 14, 18, 0.44);
+  background: rgba(22, 17, 13, 0.46);
   backdrop-filter: blur(5px);
   display: grid;
   place-items: start center;
@@ -601,9 +618,31 @@
 }
 
 .cmd-btn:hover,
-.cmd-btn:focus-visible {
-  background: var(--bg-well);
+.cmd-btn:focus-visible,
+.cmd-btn.is-active {
+  background: var(--brand-soft);
+  color: var(--ink-900);
   outline: none;
+}
+
+.cmd-btn__tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-500);
+  margin-left: 0.75rem;
+  flex-shrink: 0;
+}
+
+.cmd-btn.is-active .cmd-btn__tag {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.cmd-empty {
+  padding: 1.35rem 1rem;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-500);
 }
 
 /* Sonner-Style Stacked Floating Toasts */
@@ -622,11 +661,11 @@
 .toast-item {
   pointer-events: auto;
   background: var(--ink-900);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(255, 248, 240, 0.14);
   border-radius: var(--r-md);
   padding: 0.75rem 0.95rem;
-  box-shadow: 0 16px 36px -8px rgba(12, 14, 18, 0.35);
+  box-shadow: 0 16px 36px -8px rgba(22, 17, 13, 0.38);
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;

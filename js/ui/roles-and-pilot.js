@@ -66,6 +66,32 @@ function formatPilotBrief(p) {
 }
 
 if (pilotForm) {
+  ["schoolName", "schoolLocation", "contactName"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", () => {
+        if (el.value.trim().length >= 2) setErr(id, "");
+      });
+    }
+  });
+
+  const emailEl = document.getElementById("contactEmail");
+  if (emailEl) {
+    emailEl.addEventListener("input", () => {
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim())) {
+        setErr("contactEmail", "");
+      }
+    });
+  }
+
+  document.querySelectorAll('input[name="divisions"]').forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const checkedCount = document.querySelectorAll('input[name="divisions"]:checked').length;
+      const divErr = document.getElementById("err-divisions");
+      if (checkedCount > 0 && divErr) divErr.textContent = "";
+    });
+  });
+
   pilotForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -126,6 +152,7 @@ if (pilotForm) {
       document.getElementById("receiptTime").textContent = new Date(data.pilot.createdAt).toUTCString();
       receiptPre.textContent = formatPilotBrief(data.pilot);
       receiptBox.hidden = false;
+      receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       statusSpan.textContent = "Demo request confirmed ✓";
 
       showToast(`Demo Request Confirmed · ${data.pilot.refCode}`, `Walkthrough brief prepared for ${schoolName}.`);
@@ -146,6 +173,7 @@ if (pilotForm) {
       document.getElementById("receiptTime").textContent = new Date(fallbackPilot.createdAt).toUTCString();
       receiptPre.textContent = formatPilotBrief(fallbackPilot);
       receiptBox.hidden = false;
+      receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       statusSpan.textContent = "Agenda brief prepared ✓";
       showToast("Demo Request Prepared", "Copy or download your session brief below.");
     } finally {

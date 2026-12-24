@@ -4,7 +4,7 @@
 
 import { COMPETENCIES, MATRIX_LABELS, COMP_DIAGRAM_TAGS, compIcon } from "../data/competencies.js";
 import { renderCompetencyDiagramSvg } from "../diagrams/card-diagrams.js";
-import { reducedMotion, animatePanel, syncSlidingSegment, bindDeckSwipeAndKeys } from "./motion.js";
+import { reducedMotion, animatePanel, syncSlidingSegment, bindDeckSwipeAndKeys, showToast } from "./motion.js";
 
 export function initCompetencyDeck({ state, selectStudioTab }) {
   const deck = { filter: "all", active: 0 };
@@ -72,10 +72,24 @@ function buildDeck() {
   deckStack.querySelectorAll("[data-inspect-comp]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const compIdx = Number(btn.getAttribute("data-inspect-comp"));
+      const comp = COMPETENCIES[compIdx];
       const targetDiv =
         deck.filter !== "all" ? deck.filter : state.tab !== "custom" ? state.tab : "middle";
+      const divNames = { primary: "Primary (Year 5)", middle: "Middle (Year 8)", senior: "Senior (Year 12)" };
       selectStudioTab(targetDiv, true, compIdx);
       document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+      showToast(
+        `Inspecting · ${comp.name}`,
+        `Loaded ${divNames[targetDiv] || "Middle (Year 8)"} sample in walkthrough studio.`
+      );
+      const outcomeCard = document.getElementById("studioOutcomeCard");
+      if (outcomeCard) {
+        outcomeCard.classList.remove("is-arrival-pulse");
+        setTimeout(() => {
+          outcomeCard.classList.add("is-arrival-pulse");
+          setTimeout(() => outcomeCard.classList.remove("is-arrival-pulse"), 1150);
+        }, 380);
+      }
     });
   });
 }

@@ -141,7 +141,7 @@
   background: var(--bg-card);
   box-shadow:
     0 1px 3px rgba(28, 20, 12, 0.1),
-    0 0 0 1px rgba(28, 20, 12, 0.05);
+    0 0 0 1px rgba(125, 29, 50, 0.16);
   pointer-events: none;
   z-index: 1;
   transition:
@@ -170,8 +170,8 @@
 }
 
 .site-nav__link[aria-current="location"] {
-  color: var(--ink-900);
-  font-weight: 620;
+  color: var(--brand);
+  font-weight: 630;
 }
 
 .site-nav__link--drawer-only {
@@ -186,7 +186,7 @@
   position: fixed;
   inset: 0;
   z-index: 240;
-  background: rgba(12, 14, 18, 0.32);
+  background: rgba(22, 17, 13, 0.34);
   backdrop-filter: blur(3px);
   animation: fadeBackdrop 0.2s ease both;
 }
@@ -461,8 +461,8 @@
   font-weight: 550;
 }
 
-.section-dark .h-section { color: #FFFFFF; }
-.section-dark .text-muted { color: #7D8594; }
+.section-dark .h-section { color: #FAF5EE; }
+.section-dark .text-muted { color: var(--ink-on-dark-muted); }
 
 .subcopy {
   font-size: clamp(1rem, 1.18vw, 1.1rem);

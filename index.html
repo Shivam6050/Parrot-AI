@@ -210,7 +210,7 @@
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-          <kbd>Ctrl K</kbd>
+          <kbd id="cmdShortcutBadge">Ctrl K</kbd>
         </button>
 
         <a href="#pilot" class="btn btn--dark btn--sm header-cta-btn">
@@ -515,7 +515,7 @@
               </div>
 
               <!-- STEP 02 CARD: Rubric Evidence & Personalized Roadmap -->
-              <section class="studio-card studio-card--outcome" aria-label="Step 2: Rubric placement and personalized student roadmap" aria-live="polite">
+              <section class="studio-card studio-card--outcome" id="studioOutcomeCard" aria-label="Step 2: Rubric placement and personalized student roadmap" aria-live="polite">
                 <div class="studio-card__head">
                   <div class="studio-step-pill">
                     <span class="studio-step-pill__num">02</span>
@@ -543,6 +543,14 @@
                     <p id="studioEvidenceText">
                       Accurate scientific vocabulary, but self-interrupts mid-clause because the 3-step sequence wasn’t framed before speaking.
                     </p>
+                  </div>
+
+                  <div class="studio-custom-diagnostics" id="studioCustomDiagnostics" hidden>
+                    <div class="studio-highlighted-box">
+                      <strong>Quoted Discourse Markers</strong>
+                      <div class="studio-highlighted-preview" id="studioHighlightedPreview"></div>
+                    </div>
+                    <div class="studio-submeters" id="studioSubMetersGrid" aria-label="Four-dimension discourse sub-meters"></div>
                   </div>
 
                   <div class="studio-insight-item studio-insight-item--plan">
@@ -610,6 +618,12 @@
               </p>
             </div>
             <div class="bento-well">
+              <div class="spark-term-strip" role="group" aria-label="Select student progression milestone">
+                <button type="button" class="spark-term-btn" data-spark-btn="0" aria-pressed="false">Y6 Summer</button>
+                <button type="button" class="spark-term-btn" data-spark-btn="1" aria-pressed="false">Y7 Winter</button>
+                <button type="button" class="spark-term-btn" data-spark-btn="2" aria-pressed="true">Y8 Spring</button>
+                <button type="button" class="spark-term-btn" data-spark-btn="3" aria-pressed="false">Y9 Autumn</button>
+              </div>
               <svg class="sparkline-svg" viewBox="0 0 460 92" aria-label="Interactive four-term student growth curve">
                 <defs>
                   <linearGradient id="sparkArea" x1="0" y1="0" x2="0" y2="1">
@@ -622,10 +636,10 @@
                 <line x1="24" y1="18" x2="436" y2="18" stroke="#D8C7B2" stroke-dasharray="3 3" />
                 <path d="M 36 70 C 110 68, 130 50, 170 48 C 225 45, 260 28, 305 26 C 355 24, 390 16, 426 15 L 426 84 L 36 84 Z" fill="url(#sparkArea)" />
                 <path d="M 36 70 C 110 68, 130 50, 170 48 C 225 45, 260 28, 305 26 C 355 24, 390 16, 426 15" fill="none" stroke="#7D1D32" stroke-width="2.4" stroke-linecap="round" />
-                <circle class="spark-node" data-spark="0" cx="36" cy="70" r="5.5" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
-                <circle class="spark-node" data-spark="1" cx="170" cy="48" r="5.5" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
-                <circle class="spark-node is-active" data-spark="2" cx="305" cy="26" r="6.8" fill="#7D1D32" stroke="#FAF5EE" stroke-width="2" />
-                <circle class="spark-node" data-spark="3" cx="426" cy="15" r="5.5" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
+                <circle class="spark-node" data-spark="0" tabindex="0" role="button" aria-label="Year 6 Summer milestone: Emerging" cx="36" cy="70" r="6" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
+                <circle class="spark-node" data-spark="1" tabindex="0" role="button" aria-label="Year 7 Winter milestone: Developing" cx="170" cy="48" r="6" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
+                <circle class="spark-node is-active" data-spark="2" tabindex="0" role="button" aria-label="Year 8 Spring milestone: Proficient" cx="305" cy="26" r="7.2" fill="#7D1D32" stroke="#FAF5EE" stroke-width="2" />
+                <circle class="spark-node" data-spark="3" tabindex="0" role="button" aria-label="Year 9 Autumn milestone: Advanced" cx="426" cy="15" r="6" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
               </svg>
               <div class="sparkline-detail" id="sparklineDetailBox" aria-live="polite">
                 <span><strong>Year 8 Spring</strong> · Connects 2 independent reasons with evidence</span>
@@ -1358,8 +1372,9 @@
         <div>
           <a href="#top" class="brand" style="margin-bottom: 0.65rem;">
             <span class="brand__mark" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
+                <circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
               </svg>
             </span>
             <span>Parrot AI</span>

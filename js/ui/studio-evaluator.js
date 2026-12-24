@@ -36,6 +36,9 @@ const studioTierBadge = document.getElementById("studioTierBadge");
 const studioCompTitle = document.getElementById("studioCompTitle");
 const studioTierDots = document.getElementById("studioTierDots");
 const studioEvidenceText = document.getElementById("studioEvidenceText");
+const studioCustomDiagnostics = document.getElementById("studioCustomDiagnostics");
+const studioHighlightedPreview = document.getElementById("studioHighlightedPreview");
+const studioSubMetersGrid = document.getElementById("studioSubMetersGrid");
 const studioPlanText = document.getElementById("studioPlanText");
 const studioApproveStatus = document.getElementById("studioApproveStatus");
 const studioApproveBtn = document.getElementById("studioApproveBtn");
@@ -167,6 +170,7 @@ function renderStudio(withTransition = true) {
   if (studioCustomBody) studioCustomBody.hidden = !isCustom;
 
   if (!isCustom) {
+    if (studioCustomDiagnostics) studioCustomDiagnostics.hidden = true;
     const sample = getActiveSampleData();
     const compMeta = COMPETENCIES[sample.compIndex];
     const saved = state.persistedOverrides[sample.key];
@@ -296,6 +300,11 @@ if (sandboxInput) {
 
 function evaluateLocallyFallback(text) {
   const clean = (text || "").trim();
+  const esc = (s) =>
+    String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
   const words = clean ? clean.split(/\s+/) : [];
   if (words.length < 12) {
     return {
@@ -303,20 +312,38 @@ function evaluateLocallyFallback(text) {
       wordCount: words.length,
       confidence: 0,
       level: "Insufficient Evidence",
+      highlightedHtml: esc(clean || "No student sample entered yet."),
+      subMeters: [
+        { label: "Sample Sufficiency", pct: Math.min(95, Math.round((words.length / 12) * 100)) },
+        { label: "Structural Signposting", pct: 0 },
+        { label: "Causal Reasoning", pct: 0 },
+        { label: "Perspective & Register", pct: 0 },
+      ],
       observation: `Only ${words.length} words captured. Parrot AI withholds rubric scoring below 12 words rather than guessing.`,
       weeklyPlan: [
         "Prompt the student for one concrete reason ('because...') and one example before scoring.",
       ],
     };
   }
-  const hasContrast = /\b(while|although|however|therefore|consequently)\b/i.test(clean);
-  const hasReason = /\b(first|second|because|since|for example|for instance)\b/i.test(clean);
+  const hasContrast = /\b(while|although|however|therefore|consequently|on the other hand|despite)\b/i.test(clean);
+  const hasReason = /\b(first|second|because|since|for example|for instance|furthermore|additionally)\b/i.test(clean);
   const level = hasContrast && words.length >= 35 ? "Advanced" : hasReason ? "Proficient" : "Emerging";
+  const highlightedHtml = esc(clean).replace(
+    /\b(while|although|however|therefore|consequently|because|since|first|second|for example|for instance|furthermore|additionally|and then)\b/gi,
+    "<mark>$1</mark>"
+  );
   return {
     sufficient: true,
     wordCount: words.length,
     confidence: 90,
     level,
+    highlightedHtml,
+    subMeters: [
+      { label: "Sample Sufficiency", pct: Math.min(100, Math.round((words.length / 45) * 100)) },
+      { label: "Structural Signposting", pct: hasReason ? 84 : 34 },
+      { label: "Causal Reasoning", pct: hasReason ? 86 : 30 },
+      { label: "Perspective & Register", pct: hasContrast ? 92 : 46 },
+    ],
     observation:
       level === "Advanced"
         ? "Frames a clear position, supports it with causal reasoning, and qualifies a counterpoint."
@@ -339,6 +366,32 @@ function applyCustomEvalToOutcome(ev) {
   }
   setTierDots(ev.level);
   if (studioEvidenceText) studioEvidenceText.textContent = ev.observation;
+
+  if (studioCustomDiagnostics) {
+    studioCustomDiagnostics.hidden = false;
+    if (studioHighlightedPreview) {
+      studioHighlightedPreview.innerHTML = ev.highlightedHtml
+        ? `“${ev.highlightedHtml}”`
+        : "No discourse markers captured yet.";
+    }
+    if (studioSubMetersGrid && Array.isArray(ev.subMeters)) {
+      studioSubMetersGrid.innerHTML = ev.subMeters
+        .map(
+          (m) => `
+          <div class="studio-submeter">
+            <div class="studio-submeter__meta">
+              <span>${m.label}</span>
+              <span>${m.pct}%</span>
+            </div>
+            <div class="studio-submeter__track">
+              <span class="studio-submeter__fill" style="width: ${Math.max(0, Math.min(100, Number(m.pct) || 0))}%"></span>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+  }
+
   if (studioPlanText) {
     studioPlanText.textContent = Array.isArray(ev.weeklyPlan)
       ? ev.weeklyPlan.join(" ")

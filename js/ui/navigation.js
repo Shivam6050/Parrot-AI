@@ -137,6 +137,11 @@ window.addEventListener("scroll", updateScrollSpy, { passive: true });
 const cmdModal = document.getElementById("cmdModal");
 const cmdInput = document.getElementById("cmdInput");
 const cmdResults = document.getElementById("cmdResults");
+const cmdShortcutBadge = document.getElementById("cmdShortcutBadge");
+
+if (cmdShortcutBadge && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "")) {
+  cmdShortcutBadge.textContent = "⌘ K";
+}
 
 const COMMANDS = [
   {
@@ -194,18 +199,46 @@ const COMMANDS = [
   },
 ];
 
+let filteredCmds = COMMANDS;
+let activeCmdIdx = 0;
+
+function syncActiveCmdHighlight() {
+  const btns = Array.from(cmdResults.querySelectorAll(".cmd-btn"));
+  btns.forEach((btn, idx) => {
+    const active = idx === activeCmdIdx;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+    if (active) btn.scrollIntoView({ block: "nearest" });
+  });
+}
+
 function renderCmdList(q = "") {
   const query = q.trim().toLowerCase();
-  const list = COMMANDS.filter(
+  filteredCmds = COMMANDS.filter(
     (c) => !query || c.label.toLowerCase().includes(query) || c.tag.toLowerCase().includes(query)
   );
+  activeCmdIdx = 0;
   cmdResults.innerHTML = "";
-  list.forEach((item) => {
+
+  if (filteredCmds.length === 0) {
+    const emptyLi = document.createElement("li");
+    emptyLi.className = "cmd-empty";
+    emptyLi.textContent = "No matching sections or actions found.";
+    cmdResults.appendChild(emptyLi);
+    return;
+  }
+
+  filteredCmds.forEach((item, idx) => {
     const li = document.createElement("li");
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "cmd-btn";
-    btn.innerHTML = `<span>${item.label}</span><span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-400);">${item.tag}</span>`;
+    btn.className = `cmd-btn${idx === 0 ? " is-active" : ""}`;
+    btn.setAttribute("aria-selected", String(idx === 0));
+    btn.innerHTML = `<span>${item.label}</span><span class="cmd-btn__tag">${item.tag}</span>`;
+    btn.addEventListener("pointerenter", () => {
+      activeCmdIdx = idx;
+      syncActiveCmdHighlight();
+    });
     btn.addEventListener("click", () => {
       cmdModal.hidden = true;
       item.action();
@@ -226,6 +259,25 @@ cmdModal.addEventListener("click", (e) => {
   if (e.target === cmdModal) cmdModal.hidden = true;
 });
 cmdInput.addEventListener("input", () => renderCmdList(cmdInput.value));
+cmdInput.addEventListener("keydown", (e) => {
+  if (!filteredCmds.length) return;
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    activeCmdIdx = (activeCmdIdx + 1) % filteredCmds.length;
+    syncActiveCmdHighlight();
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    activeCmdIdx = (activeCmdIdx - 1 + filteredCmds.length) % filteredCmds.length;
+    syncActiveCmdHighlight();
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    const chosen = filteredCmds[activeCmdIdx];
+    if (chosen) {
+      cmdModal.hidden = true;
+      chosen.action();
+    }
+  }
+});
 
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {

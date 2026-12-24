@@ -32,8 +32,8 @@ export function showToast(title, subtext) {
   item.innerHTML = `
     <span class="toast-dot" aria-hidden="true"></span>
     <div>
-      <strong style="display:block; font-size:0.82rem;">${title}</strong>
-      ${subtext ? `<span style="color:#A3ABB8; font-size:0.75rem;">${subtext}</span>` : ""}
+      <strong style="display:block; font-size:0.82rem; color:var(--ink-on-dark);">${title}</strong>
+      ${subtext ? `<span style="color:var(--ink-on-dark-muted); font-size:0.75rem;">${subtext}</span>` : ""}
     </div>
   `;
   toastViewport.appendChild(item);
