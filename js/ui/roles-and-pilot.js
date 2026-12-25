@@ -25,14 +25,14 @@ const csvBtn = document.getElementById("downloadCohortCsvBtn");
 if (csvBtn) {
   csvBtn.addEventListener("click", () => {
     const csv = [
-      "Notice,ILLUSTRATIVE SAMPLE COHORT REPORT - PARROT AI K-12",
-      "Division,Years,Completion_Pct,Emerging_Pct,Developing_Pct,Proficient_Pct,Advanced_Pct,Teacher_Verified_Pct",
-      "Primary,Years 1-6 / K-5,95%,20%,42%,30%,8%,100%",
-      "Middle,Years 7-9 / 6-8,94%,14%,38%,36%,12%,100%",
-      "Senior,Years 10-13 / 9-12,93%,9%,31%,42%,18%,100%",
+      "Notice,ILLUSTRATIVE SAMPLE SCHOOL REPORT - PARROT AI (GRADES 1-12)",
+      "Division,Grades,Activity_Completion_Pct,Emerging_Pct,Developing_Pct,Proficient_Pct,Advanced_Pct,Teacher_Approved_Pct",
+      "Primary,Grades 1-5,95%,20%,42%,30%,8%,100%",
+      "Middle,Grades 6-8,94%,14%,38%,36%,12%,100%",
+      "Senior,Grades 9-12,93%,9%,31%,42%,18%,100%",
     ].join("\n");
-    downloadFile("parrot-ai-k12-cohort-summary.csv", csv, "text/csv");
-    showToast("Cohort CSV Exported", "Downloaded parrot-ai-k12-cohort-summary.csv");
+    downloadFile("parrot-ai-sample-school-report.csv", csv, "text/csv");
+    showToast("Sample Report Exported", "Downloaded parrot-ai-sample-school-report.csv");
   });
 }
 
@@ -119,13 +119,13 @@ if (pilotForm) {
     if (schoolLocation.length < 2) { setErr("schoolLocation", "Enter city and country."); bad = bad || "schoolLocation"; } else setErr("schoolLocation", "");
     if (contactName.length < 2) { setErr("contactName", "Enter your name and title."); bad = bad || "contactName"; } else setErr("contactName", "");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactEmail)) {
-      setErr("contactEmail", "Enter a valid institutional email.");
+      setErr("contactEmail", "Enter a valid official school email.");
       bad = bad || "contactEmail";
     } else setErr("contactEmail", "");
 
     const divErr = document.getElementById("err-divisions");
     if (divisions.length === 0) {
-      divErr.textContent = "Select at least one K–12 division.";
+      divErr.textContent = "Select at least one grade group.";
       bad = bad || "divisions";
     } else divErr.textContent = "";
 

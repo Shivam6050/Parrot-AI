@@ -111,6 +111,18 @@
   align-items: center;
 }
 
+.role-lbl-short {
+  display: none;
+}
+
+.role-actions {
+  margin-top: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
 .workflow-mock-head {
   display: flex;
   align-items: center;

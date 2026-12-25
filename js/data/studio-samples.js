@@ -94,19 +94,19 @@ export const ACTIVITY_MODES = {
   },
   reading: {
     key: "act-reading",
-    modeLabel: "Reading & Retell",
-    studentBadge: "Grade 6 · Aarav T. · Reading & Expression",
-    taskLabel: "Activity · Expressive Reading & Summary",
-    prompt: "“Read the short passage aloud clearly, then explain the main lesson in your own words.”",
+    modeLabel: "Reading & Writing",
+    studentBadge: "Grade 7 · Aarav T. · Reading & Summary",
+    taskLabel: "Activity · Expressive Reading & Written Summary",
+    prompt: "“Read the short passage aloud clearly, then write a 3-sentence summary in your own words.”",
     quoteHtml:
-      "“<mark>Read passage clearly at a steady pace.</mark> Summary: The inventor failed three times <mark>and then</mark> tried a lighter wing <mark>and then</mark> it finally flew.”",
+      "“<mark>Read passage aloud smoothly at a natural pace.</mark> Written note: The inventor failed three times <mark>and then</mark> tried a lighter wing <mark>and then</mark> it finally flew.”",
     duration: "0:46",
     seconds: 46,
     compIndex: 1,
     overallTier: "Developing",
-    headlineSkill: "Reading & Expression Profile",
-    strengthTag: "✓ Clear Reading Fluency & Pronunciation",
-    gapTag: "⚡ Focus: Retelling Without 'And Then' Loops",
+    headlineSkill: "Reading & Writing Profile",
+    strengthTag: "✓ Smooth Reading Fluency & Clear Words",
+    gapTag: "⚡ Focus: Written Sentence Links & Structure",
     skills: [
       { name: "Confidence", pct: 79 },
       { name: "Fluency", pct: 85 },
@@ -116,20 +116,20 @@ export const ACTIVITY_MODES = {
       { name: "Listening", pct: 80 },
     ],
     planSteps: [
-      "Read-and-retell using 'First', 'Because', and 'Finally'",
-      "Voice tone emphasis on key story turning points",
-      "Fresh passage reading & 30s summary check",
+      "Replace repeated 'and then' with 'First', 'Because', 'Finally'",
+      "3-sentence clear written summary frame",
+      "Fresh passage reading & short writing check",
     ],
   },
 };
 
 export const COMP_TO_MODE = [
-  "speaking",  // 01 Confidence
-  "reading",   // 02 Fluency
-  "speaking",  // 03 Thinking
-  "reading",   // 04 Expression
-  "speaking",  // 05 Articulation
+  "speaking",  // 01 Confidence & Poise
+  "reading",   // 02 Fluency & Natural Flow
+  "speaking",  // 03 Thinking & Idea Structure
+  "reading",   // 04 Expression & Tone
+  "speaking",  // 05 Articulation & Clarity
   "interview", // 06 Listening & Interviews
-  "gd",        // 07 Group Discussion
-  "gd",        // 08 Writing & Situation Fit
+  "gd",        // 07 Group Discussion Skills
+  "reading",   // 08 Writing & Situation Fit
 ];

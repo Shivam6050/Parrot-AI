@@ -164,7 +164,7 @@
           <span class="nav-pill-hover" id="navHoverPill" aria-hidden="true"></span>
           <span class="nav-pill-active" id="navActivePill" aria-hidden="true"></span>
 
-          <a href="#why-parrot" class="site-nav__link" data-nav-target="why-parrot" aria-current="location">
+          <a href="#why-parrot" class="site-nav__link" data-nav-target="why-parrot">
             <span>The Problem</span>
           </a>
           <a href="#solution" class="site-nav__link" data-nav-target="solution">
@@ -405,16 +405,20 @@
               <div class="sliding-seg studio-tabs" role="tablist" aria-label="Select student communication activity format" data-sliding-seg>
                 <span class="sliding-pill-bg" aria-hidden="true"></span>
                 <button type="button" class="studio-tab" role="tab" aria-selected="true" data-studio-tab="speaking">
-                  Topic Speaking
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                  <span>Topic Speaking</span>
                 </button>
                 <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="interview">
-                  1-on-1 Interview
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>1-on-1 Interview</span>
                 </button>
                 <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="gd">
-                  Group Discussion
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>Group Discussion</span>
                 </button>
                 <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="reading">
-                  Reading &amp; Retell
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                  <span>Reading &amp; Writing</span>
                 </button>
               </div>
             </div>
@@ -432,25 +436,6 @@
                 </div>
 
                 <div class="studio-card__body">
-                  <div class="studio-mode-strip" aria-label="Supported input formats">
-                    <span class="studio-mode-chip">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-                      Voice
-                    </span>
-                    <span class="studio-mode-chip">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                      Interview
-                    </span>
-                    <span class="studio-mode-chip">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                      Group GD
-                    </span>
-                    <span class="studio-mode-chip">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-                      Reading
-                    </span>
-                  </div>
-
                   <div class="studio-prompt">
                     <span class="studio-prompt__label" id="studioTaskLabel">Activity · Speaking on a Topic</span>
                     <p class="studio-prompt__text" id="studioPromptText">
@@ -497,6 +482,7 @@
                   <div>
                     <span class="studio-prompt__label">Core Skill Breakdown</span>
                     <h2 class="studio-comp-title" id="studioCompTitle">Topic Speaking Profile</h2>
+                    <span class="studio-focus-tag" id="studioFocusSkillBadge" hidden></span>
                   </div>
                   <div class="studio-meter" id="studioTierDots" aria-label="4-level skill meter">
                     <span class="studio-meter__dot is-on"></span>
@@ -991,9 +977,15 @@
 
           <div class="sliding-seg" role="tablist" aria-label="Select school stakeholder view" data-sliding-seg>
             <span class="sliding-pill-bg" aria-hidden="true"></span>
-            <button type="button" class="seg-pill" role="tab" aria-selected="true" data-role="leader" id="rtab-leader" aria-controls="rpanel-leader">Principals &amp; Owners</button>
+            <button type="button" class="seg-pill" role="tab" aria-selected="true" data-role="leader" id="rtab-leader" aria-controls="rpanel-leader">
+              <span class="role-lbl-full">Principals &amp; Owners</span>
+              <span class="role-lbl-short">Principals</span>
+            </button>
             <button type="button" class="seg-pill" role="tab" aria-selected="false" data-role="teacher" id="rtab-teacher" aria-controls="rpanel-teacher">Teachers</button>
-            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-role="student" id="rtab-student" aria-controls="rpanel-student">Students &amp; Parents</button>
+            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-role="student" id="rtab-student" aria-controls="rpanel-student">
+              <span class="role-lbl-full">Students &amp; Parents</span>
+              <span class="role-lbl-short">Parents</span>
+            </button>
           </div>
         </div>
 
@@ -1011,9 +1003,13 @@
                   <li><span class="check-icon">✓</span><span>Grade-wise dashboard tracking progress from Emerging to Advanced</span></li>
                   <li><span class="check-icon">✓</span><span>100% teacher-checked reports with zero extra admin burden</span></li>
                 </ul>
-                <div style="margin-top: 1.15rem;">
+                <div class="role-actions">
+                  <a href="#pilot" class="btn btn--dark btn--sm">
+                    <span>Book a School Demo</span>
+                    <span class="btn__icon-shift" aria-hidden="true">→</span>
+                  </a>
                   <button type="button" class="btn btn--light btn--sm" id="downloadCohortCsvBtn">
-                    Download Sample School Report (.CSV)
+                    Download Sample Report (.CSV)
                   </button>
                 </div>
               </div>
@@ -1436,15 +1432,15 @@
                 <span class="field__label" id="divGroupLabel">Grades of Interest *</span>
                 <div class="check-group" role="group" aria-labelledby="divGroupLabel">
                   <label class="check-chip">
-                    <input type="checkbox" name="divisions" value="Primary (Years 1–6 / K–5)" />
+                    <input type="checkbox" name="divisions" value="Primary (Grades 1–5)" />
                     <span>Primary (Grades 1–5)</span>
                   </label>
                   <label class="check-chip">
-                    <input type="checkbox" name="divisions" value="Middle (Years 7–9 / 6–8)" checked />
+                    <input type="checkbox" name="divisions" value="Middle (Grades 6–8)" checked />
                     <span>Middle (Grades 6–8)</span>
                   </label>
                   <label class="check-chip">
-                    <input type="checkbox" name="divisions" value="Senior (Years 10–13 / 9–12)" />
+                    <input type="checkbox" name="divisions" value="Senior (Grades 9–12)" />
                     <span>Senior (Grades 9–12)</span>
                   </label>
                 </div>
@@ -1466,9 +1462,9 @@
                 <label for="cohortSize">Student Strength</label>
                 <select class="select" id="cohortSize" name="cohortSize">
                   <option value="30–60 students (1–2 classes)">30–60 students (1–2 classes)</option>
-                  <option value="60–150 students (Single year group)" selected>60–150 students (Single grade)</option>
+                  <option value="60–150 students (Single grade)" selected>60–150 students (Single grade)</option>
                   <option value="150–400 students (Division)">150–400 students (Division)</option>
-                  <option value="400+ students (Whole school / Trust)">400+ students (Whole school / Group)</option>
+                  <option value="400+ students (Whole school / Group)">400+ students (Whole school / Group)</option>
                 </select>
               </div>
 

@@ -544,8 +544,8 @@ async function requestHandlerInner(req, res) {
       const divisions = Array.isArray(body.divisions)
         ? body.divisions.slice(0, 5).map((d) => sanitizePlainField(d, 60)).filter(Boolean)
         : [];
-      const curriculum = sanitizePlainField(body.curriculum || "British National / GCSE / A-Level", 100);
-      const cohortSize = sanitizePlainField(body.cohortSize || "60–150 students", 100);
+      const curriculum = sanitizePlainField(body.curriculum || "CBSE / ICSE", 100);
+      const cohortSize = sanitizePlainField(body.cohortSize || "60–150 students (Single grade)", 100);
       const objectives = sanitizePlainField(body.pilotGoals || "", 1000);
 
       if (schoolName.length < 2) return sendJson(res, 422, { ok: false, field: "schoolName", error: "School or trust name is required." });

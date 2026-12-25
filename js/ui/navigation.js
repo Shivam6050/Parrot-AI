@@ -54,16 +54,19 @@ export function initNavigation({ selectStudioTab, focusSandboxInput }) {
     if (e.matches) setDrawerOpen(false);
   });
 
-  // Sync Gliding Active Pill to Currently Active Link
+  // Sync Gliding Active Pill to Currently Active Link (fades out cleanly while in Hero stage)
   function syncNavActivePill() {
     if (!navActivePill) return;
     const visibleLinks = navLinks.filter((l) => l.offsetParent !== null);
     if (!visibleLinks.length) return;
-    const current =
-      visibleLinks.find((l) => l.getAttribute("aria-current") === "location") || visibleLinks[0];
-    if (!current) return;
+    const current = visibleLinks.find((l) => l.getAttribute("aria-current") === "location");
+    if (!current) {
+      navActivePill.style.opacity = "0";
+      return;
+    }
     navActivePill.style.width = `${current.offsetWidth}px`;
     navActivePill.style.transform = `translateX(${current.offsetLeft}px)`;
+    navActivePill.style.opacity = "1";
   }
 
   // Magnetic Hover Ghost Pill inside Capsule Track
@@ -107,7 +110,7 @@ export function initNavigation({ selectStudioTab, focusSandboxInput }) {
   function updateScrollSpy() {
     const threshold = 165;
     const isDesktop = window.innerWidth > 1060;
-    let activeItem = spyTargets[0];
+    let activeItem = null;
     for (const item of spyTargets) {
       if (isDesktop && item.link.classList.contains("site-nav__link--drawer-only")) continue;
       const rect = item.sec.getBoundingClientRect();
@@ -115,10 +118,9 @@ export function initNavigation({ selectStudioTab, focusSandboxInput }) {
         activeItem = item;
       }
     }
-    if (!activeItem) return;
     let changed = false;
     navLinks.forEach((l) => {
-      const isMatch = l === activeItem.link;
+      const isMatch = Boolean(activeItem && l === activeItem.link);
       const hadAttr = l.getAttribute("aria-current") === "location";
       if (isMatch && !hadAttr) {
         l.setAttribute("aria-current", "location");
@@ -128,7 +130,7 @@ export function initNavigation({ selectStudioTab, focusSandboxInput }) {
         changed = true;
       }
     });
-    if (changed) syncNavActivePill();
+    if (changed || !activeItem) syncNavActivePill();
   }
 
   window.addEventListener("scroll", updateScrollSpy, { passive: true });
@@ -186,8 +188,8 @@ export function initNavigation({ selectStudioTab, focusSandboxInput }) {
       },
     },
     {
-      label: "Activity Preview → Reading & Expressive Retell",
-      tag: "Reading",
+      label: "Activity Preview → Reading & Short Writing",
+      tag: "Read & Write",
       action: () => {
         selectStudioTab("reading", true);
         document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });

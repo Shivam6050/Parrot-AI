@@ -35,6 +35,7 @@ export function initStudioEvaluator() {
   const studioDuration = document.getElementById("studioDuration");
   const studioTierBadge = document.getElementById("studioTierBadge");
   const studioCompTitle = document.getElementById("studioCompTitle");
+  const studioFocusSkillBadge = document.getElementById("studioFocusSkillBadge");
   const studioTierDots = document.getElementById("studioTierDots");
   const studioSkillsBars = document.getElementById("studioSkillsBars");
   const studioStrengthPill = document.getElementById("studioStrengthPill");
@@ -59,13 +60,13 @@ export function initStudioEvaluator() {
   function getActiveModeData() {
     const base = ACTIVITY_MODES[state.tab] || ACTIVITY_MODES.speaking;
     if (state.overrideCompIndex === null) {
-      return base;
+      return { ...base, focusedComp: null };
     }
     const comp = COMPETENCIES[state.overrideCompIndex] || COMPETENCIES[0];
     return {
       ...base,
       key: `${base.key}-${state.overrideCompIndex}`,
-      headlineSkill: `${comp.name} · Report`,
+      focusedComp: comp,
     };
   }
 
@@ -209,6 +210,15 @@ export function initStudioEvaluator() {
       studioTierBadge.setAttribute("data-tier", effectiveLevel);
     }
     if (studioCompTitle) studioCompTitle.textContent = sample.headlineSkill;
+    if (studioFocusSkillBadge) {
+      if (sample.focusedComp) {
+        studioFocusSkillBadge.textContent = `Viewing Skill ${sample.focusedComp.num} · ${sample.focusedComp.name}`;
+        studioFocusSkillBadge.hidden = false;
+      } else {
+        studioFocusSkillBadge.textContent = "";
+        studioFocusSkillBadge.hidden = true;
+      }
+    }
     setTierDots(effectiveLevel);
 
     renderSkillBars(sample.skills);

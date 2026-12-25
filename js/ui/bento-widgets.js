@@ -62,7 +62,7 @@ if (cycleDraftBtn && bentoDraftCard) {
       document.getElementById("bentoDraftCounter").textContent = `Queue ${draftIdx + 1} of ${DRAFT_QUEUE.length}`;
       bentoDraftCard.classList.remove("is-cycling");
     }, 170);
-    showToast("Draft Approved ✓", "Personalized student roadmap unlocked.");
+    showToast("Report Approved ✓", "Personalised improvement plan unlocked.");
   });
 }
 

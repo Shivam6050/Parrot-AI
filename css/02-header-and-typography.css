@@ -137,6 +137,7 @@
   bottom: 4px;
   left: 0;
   width: 0;
+  opacity: 0;
   border-radius: 999px;
   background: var(--bg-card);
   box-shadow:
@@ -146,7 +147,8 @@
   z-index: 1;
   transition:
     transform 0.34s var(--ease-spring),
-    width 0.34s var(--ease-spring);
+    width 0.34s var(--ease-spring),
+    opacity 0.2s ease;
 }
 
 .site-nav__link {

@@ -23,11 +23,11 @@
   --line-dark: rgba(255, 248, 240, 0.09);
   --line-dark-strong: rgba(255, 248, 240, 0.16);
 
-  /* Warm Espresso-Obsidian High-Contrast Typography */
+  /* Warm Espresso-Obsidian High-Contrast Typography (WCAG 2.1 AA Verified Across Beige Surfaces) */
   --ink-900: #161412;
   --ink-700: #342F2A;
   --ink-500: #5E564D;
-  --ink-400: #807569;
+  --ink-400: #685E53;
 
   --ink-on-dark: #F7F2EB;
   --ink-on-dark-muted: #B6AEA4;
