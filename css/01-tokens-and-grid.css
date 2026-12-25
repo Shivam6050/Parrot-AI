@@ -75,12 +75,12 @@
   --r-lg: 16px;
   --r-xl: 22px;
 
-  /* Warm Umber-Tinted Double-Ring Tactile Elevation */
+  /* Warm Umber-Tinted Double-Ring Tactile Elevation + Top Specular Hairline */
   --shadow-btn-dark: inset 0 1px 0 rgba(255, 250, 244, 0.22), 0 1px 2px rgba(24, 18, 12, 0.2), 0 6px 16px -4px rgba(24, 18, 12, 0.18);
-  --shadow-btn-light: 0 1px 2px rgba(28, 20, 12, 0.06), inset 0 1px 0 rgba(255, 252, 247, 0.78), inset 0 -1px 0 rgba(28, 20, 12, 0.04);
-  --shadow-card: 0 0 0 1px rgba(28, 20, 12, 0.04), 0 2px 5px rgba(28, 20, 12, 0.04), 0 14px 32px -10px rgba(34, 24, 14, 0.08);
-  --shadow-card-hover: 0 0 0 1px rgba(125, 29, 50, 0.28), 0 6px 14px rgba(34, 24, 14, 0.06), 0 22px 44px -14px rgba(34, 24, 14, 0.13);
-  --shadow-window: 0 2px 8px rgba(34, 24, 14, 0.05), 0 36px 90px -22px rgba(34, 24, 14, 0.17);
+  --shadow-btn-light: 0 1px 2px rgba(28, 20, 12, 0.06), inset 0 1px 0 rgba(255, 252, 247, 0.85), inset 0 -1px 0 rgba(28, 20, 12, 0.04);
+  --shadow-card: inset 0 1px 0 rgba(255, 253, 249, 0.88), 0 0 0 1px rgba(28, 20, 12, 0.04), 0 2px 5px rgba(28, 20, 12, 0.04), 0 14px 32px -10px rgba(34, 24, 14, 0.085);
+  --shadow-card-hover: inset 0 1px 0 rgba(255, 253, 249, 0.95), 0 0 0 1px rgba(125, 29, 50, 0.28), 0 6px 14px rgba(34, 24, 14, 0.06), 0 22px 44px -14px rgba(34, 24, 14, 0.13);
+  --shadow-window: inset 0 1px 0 rgba(255, 253, 249, 0.9), 0 2px 8px rgba(34, 24, 14, 0.05), 0 36px 90px -22px rgba(34, 24, 14, 0.17);
 
   /* Motion Curves */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -333,15 +333,21 @@ svg {
   .grid-divider__marks::after {
     content: "+";
     position: absolute;
-    top: -8px;
+    top: -10px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
     font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1;
-    color: #B5A38E;
-    background: var(--bg-page);
-    padding: 1px 3px;
+    color: #8A7A68;
+    background: var(--bg-card);
+    border: 1px solid var(--line-card);
+    box-shadow: 0 1px 2px rgba(28, 20, 12, 0.06);
     z-index: 2;
   }
-  .grid-divider__marks::before { left: -6px; }
-  .grid-divider__marks::after { right: -6px; }
+  .grid-divider__marks::before { left: -9.5px; }
+  .grid-divider__marks::after { right: -9.5px; }
 }

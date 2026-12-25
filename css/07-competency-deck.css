@@ -449,6 +449,7 @@
 
 .deck-index-label {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-500);

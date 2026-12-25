@@ -37,6 +37,7 @@ export function initStudioEvaluator() {
   const studioCompTitle = document.getElementById("studioCompTitle");
   const studioFocusSkillBadge = document.getElementById("studioFocusSkillBadge");
   const studioTierDots = document.getElementById("studioTierDots");
+  const studioTierCaption = document.getElementById("studioTierCaption");
   const studioSkillsBars = document.getElementById("studioSkillsBars");
   const studioStrengthPill = document.getElementById("studioStrengthPill");
   const studioGapPill = document.getElementById("studioGapPill");
@@ -121,35 +122,56 @@ export function initStudioEvaluator() {
     dots.forEach((dot, idx) => {
       dot.classList.toggle("is-on", idx < count);
     });
+    if (studioTierCaption) {
+      studioTierCaption.textContent = `Level ${count} of 4`;
+    }
   }
+
+  // Persist the 6 skill-bar DOM rows across tab switches so CSS width transitions glide smoothly
+  const skillRowEls = [];
 
   function renderSkillBars(skills) {
     if (!studioSkillsBars || !Array.isArray(skills)) return;
-    studioSkillsBars.textContent = "";
-    skills.forEach((sk) => {
+
+    if (skillRowEls.length !== skills.length) {
+      studioSkillsBars.textContent = "";
+      skillRowEls.length = 0;
+      skills.forEach((sk) => {
+        const pct = Math.max(0, Math.min(100, Math.round(Number(sk.pct) || 0)));
+        const row = document.createElement("div");
+        row.className = `studio-submeter${sk.focus ? " is-focus-skill" : ""}`;
+
+        const meta = document.createElement("div");
+        meta.className = "studio-submeter__meta";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = sk.name;
+        const pctSpan = document.createElement("span");
+        pctSpan.textContent = `${pct}%`;
+        meta.appendChild(nameSpan);
+        meta.appendChild(pctSpan);
+
+        const track = document.createElement("div");
+        track.className = "studio-submeter__track";
+        const fill = document.createElement("span");
+        fill.className = "studio-submeter__fill";
+        fill.style.width = `${pct}%`;
+        track.appendChild(fill);
+
+        row.appendChild(meta);
+        row.appendChild(track);
+        studioSkillsBars.appendChild(row);
+        skillRowEls.push({ row, nameSpan, pctSpan, fill });
+      });
+      return;
+    }
+
+    skills.forEach((sk, idx) => {
       const pct = Math.max(0, Math.min(100, Math.round(Number(sk.pct) || 0)));
-      const row = document.createElement("div");
-      row.className = `studio-submeter${sk.focus ? " is-focus-skill" : ""}`;
-
-      const meta = document.createElement("div");
-      meta.className = "studio-submeter__meta";
-      const nameSpan = document.createElement("span");
-      nameSpan.textContent = sk.name;
-      const pctSpan = document.createElement("span");
-      pctSpan.textContent = `${pct}%`;
-      meta.appendChild(nameSpan);
-      meta.appendChild(pctSpan);
-
-      const track = document.createElement("div");
-      track.className = "studio-submeter__track";
-      const fill = document.createElement("span");
-      fill.className = "studio-submeter__fill";
-      fill.style.width = `${pct}%`;
-      track.appendChild(fill);
-
-      row.appendChild(meta);
-      row.appendChild(track);
-      studioSkillsBars.appendChild(row);
+      const el = skillRowEls[idx];
+      el.row.classList.toggle("is-focus-skill", Boolean(sk.focus));
+      el.nameSpan.textContent = sk.name;
+      el.pctSpan.textContent = `${pct}%`;
+      el.fill.style.width = `${pct}%`;
     });
   }
 

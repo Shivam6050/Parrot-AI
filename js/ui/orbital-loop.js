@@ -108,8 +108,9 @@ function showPhase(next) {
   const dial = document.getElementById("orbitalDial");
   if (dial) dial.style.setProperty("--dial-turn", `${orbit.dialPos * 72}deg`);
 
+  const arcOffsets = [94, 73, 50, 26, 0];
   const arc = document.getElementById("orbitalProgressArc");
-  if (arc) arc.setAttribute("stroke-dashoffset", String(100 - Math.max(5, target * 20 + 5)));
+  if (arc) arc.setAttribute("stroke-dashoffset", String(arcOffsets[target] ?? 94));
 
   const pulse = document.getElementById("orbitalPulseTrace");
   if (pulse && !reducedMotion.matches && dir !== 0) {

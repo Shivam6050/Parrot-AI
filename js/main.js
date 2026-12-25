@@ -19,11 +19,12 @@ initCompetencyDeck({
   state: studio.state,
   selectStudioTab: studio.selectStudioTab,
 });
-initRolesAndPilot();
+const rolesPilot = initRolesAndPilot();
 
 const nav = initNavigation({
   selectStudioTab: studio.selectStudioTab,
   focusSandboxInput: studio.focusSandboxInput,
+  openSampleReportModal: rolesPilot.openSampleReportModal,
 });
 
 initGlobalScrollAndSpotlight({

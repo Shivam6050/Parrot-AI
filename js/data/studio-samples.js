@@ -133,3 +133,108 @@ export const COMP_TO_MODE = [
   "gd",        // 07 Group Discussion Skills
   "reading",   // 08 Writing & Situation Fit
 ];
+
+export const SAMPLE_REPORTS = {
+  middle: {
+    student: "Maya L.",
+    grade: "Grade 8 · Middle School",
+    term: "Term 2 Student Communication Report",
+    overallTier: "Proficient",
+    growthNote: "Term 1: Developing → Term 2: Proficient ↑",
+    activities: [
+      { name: "Topic Speaking", meta: "60s talk · Completed ✓" },
+      { name: "1-on-1 Interview", meta: "Guided Q&A · Completed ✓" },
+      { name: "Group Discussion", meta: "4-peer GD · Completed ✓" },
+      { name: "Reading & Writing", meta: "Passage & summary ✓" },
+    ],
+    skills: [
+      { name: "01 · Confidence & Poise", pct: 86 },
+      { name: "02 · Fluency & Natural Flow", pct: 84 },
+      { name: "03 · Thinking & Idea Structure", pct: 64, focus: true },
+      { name: "04 · Expression & Tone", pct: 88 },
+      { name: "05 · Articulation & Clarity", pct: 79 },
+      { name: "06 · Listening & Interviews", pct: 82 },
+      { name: "07 · Group Discussion Skills", pct: 81 },
+      { name: "08 · Writing & Situation Fit", pct: 77 },
+    ],
+    strengths:
+      "Speaks comfortably with expressive tone, listens carefully to interview questions, and supports points with clear school examples.",
+    focusArea:
+      "Rushes the closing sentence in 60-second topic talks when ideas aren’t ordered before starting.",
+    teacherNote:
+      "Reviewed & Approved by Ms. R. Sharma (Communication Lead) — Visible jump in speaking confidence since Term 1.",
+    planSteps: [
+      "Use the 3-step speaking frame (Opening Point → Clear Reason → Calm Wrap-up)",
+      "Complete two 60-second paced topic talks without rushing the ending",
+      "Term 3 follow-up check across topic speaking and group discussion",
+    ],
+  },
+  primary: {
+    student: "Aarav T.",
+    grade: "Grade 5 · Primary School",
+    term: "Term 2 Student Communication Report",
+    overallTier: "Developing",
+    growthNote: "Term 1: Emerging → Term 2: Developing ↑",
+    activities: [
+      { name: "Topic Speaking", meta: "45s book talk · Completed ✓" },
+      { name: "1-on-1 Interview", meta: "Friendly Q&A · Completed ✓" },
+      { name: "Group Discussion", meta: "Story circle · Completed ✓" },
+      { name: "Reading & Writing", meta: "Story read & note ✓" },
+    ],
+    skills: [
+      { name: "01 · Confidence & Poise", pct: 74 },
+      { name: "02 · Fluency & Natural Flow", pct: 83 },
+      { name: "03 · Thinking & Idea Structure", pct: 58, focus: true },
+      { name: "04 · Expression & Tone", pct: 81 },
+      { name: "05 · Articulation & Clarity", pct: 72 },
+      { name: "06 · Listening & Interviews", pct: 79 },
+      { name: "07 · Group Discussion Skills", pct: 70 },
+      { name: "08 · Writing & Situation Fit", pct: 68 },
+    ],
+    strengths:
+      "Reads aloud smoothly with lively expression and recalls key listening story details accurately.",
+    focusArea:
+      "Links ideas with repeated 'and then' loops when retelling stories or writing short summaries.",
+    teacherNote:
+      "Reviewed & Approved by Mr. D. Thomas (Primary Coordinator) — Participating much more happily in group circles.",
+    planSteps: [
+      "Practice retelling stories using 'First', 'Because', and 'Finally'",
+      "Complete two 4-picture story ordering activities",
+      "Next expressive reading and 3-sentence summary check",
+    ],
+  },
+  senior: {
+    student: "Ananya R.",
+    grade: "Grade 11 · Senior School",
+    term: "Term 2 Student Communication Report",
+    overallTier: "Advanced",
+    growthNote: "Term 1: Proficient → Term 2: Advanced ↑",
+    activities: [
+      { name: "Topic Speaking", meta: "90s issue pitch · Completed ✓" },
+      { name: "1-on-1 Interview", meta: "Mock panel Q&A · Completed ✓" },
+      { name: "Group Discussion", meta: "5-peer consensus · Completed ✓" },
+      { name: "Reading & Writing", meta: "Formal proposal ✓" },
+    ],
+    skills: [
+      { name: "01 · Confidence & Poise", pct: 91 },
+      { name: "02 · Fluency & Natural Flow", pct: 88 },
+      { name: "03 · Thinking & Idea Structure", pct: 92 },
+      { name: "04 · Expression & Tone", pct: 87 },
+      { name: "05 · Articulation & Clarity", pct: 75, focus: true },
+      { name: "06 · Listening & Interviews", pct: 94 },
+      { name: "07 · Group Discussion Skills", pct: 92 },
+      { name: "08 · Writing & Situation Fit", pct: 89 },
+    ],
+    strengths:
+      "Guides group discussions calmly, builds respectfully on classmates’ ideas, and answers unexpected interview follow-ups with poise.",
+    focusArea:
+      "Can keep individual turns under 25 seconds during fast multi-speaker discussions.",
+    teacherNote:
+      "Reviewed & Approved by Dr. K. Menon (Senior Academic Head) — Strong readiness for university and leadership interviews.",
+    planSteps: [
+      "Crisp 20-second core-point summary drill",
+      "Draw quieter teammates into shared group consensus",
+      "Term 3 mock admission interview & discussion check",
+    ],
+  },
+};

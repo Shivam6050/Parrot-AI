@@ -484,11 +484,14 @@
                     <h2 class="studio-comp-title" id="studioCompTitle">Topic Speaking Profile</h2>
                     <span class="studio-focus-tag" id="studioFocusSkillBadge" hidden></span>
                   </div>
-                  <div class="studio-meter" id="studioTierDots" aria-label="4-level skill meter">
-                    <span class="studio-meter__dot is-on"></span>
-                    <span class="studio-meter__dot is-on"></span>
-                    <span class="studio-meter__dot is-on"></span>
-                    <span class="studio-meter__dot"></span>
+                  <div class="studio-meter-wrap">
+                    <div class="studio-meter" id="studioTierDots" aria-label="4-level skill meter">
+                      <span class="studio-meter__dot is-on"></span>
+                      <span class="studio-meter__dot is-on"></span>
+                      <span class="studio-meter__dot is-on"></span>
+                      <span class="studio-meter__dot"></span>
+                    </div>
+                    <span class="studio-meter-caption" id="studioTierCaption">Level 3 of 4</span>
                   </div>
                 </div>
 
@@ -513,9 +516,14 @@
                   <span class="studio-signoff-status" id="studioApproveStatus">
                     Teacher-reviewed · Fair to all accents
                   </span>
-                  <button type="button" class="btn btn--dark btn--sm" id="studioApproveBtn">
-                    ✓ Teacher Approve
-                  </button>
+                  <div class="studio-signoff-actions">
+                    <button type="button" class="btn btn--light btn--sm" id="openSampleReportStudioBtn">
+                      Sample Report ↗
+                    </button>
+                    <button type="button" class="btn btn--dark btn--sm" id="studioApproveBtn">
+                      ✓ Teacher Approve
+                    </button>
+                  </div>
                 </div>
               </section>
             </div>
@@ -574,10 +582,12 @@
                 <line x1="122" y1="60" x2="152" y2="60" stroke="#7D1D32" stroke-width="1.6" stroke-dasharray="3 3" />
 
                 <!-- Stalled Speech Bubble -->
-                <rect x="160" y="22" width="102" height="62" rx="12" fill="#F4E4E7" stroke="#7D1D32" stroke-width="1.5" />
-                <path d="M 178 84 L 172 97 L 190 84" fill="#F4E4E7" stroke="#7D1D32" stroke-width="1.5" stroke-linejoin="round" />
-                <text x="211" y="51" text-anchor="middle" fill="#7D1D32" font-family="Inter, sans-serif" font-size="13" font-weight="700">“Um… wait…”</text>
-                <text x="211" y="69" text-anchor="middle" fill="#5E1424" font-family="JetBrains Mono, monospace" font-size="8">INTERVIEW / GD</text>
+                <g class="prob-hesitate-bubble">
+                  <rect x="160" y="22" width="102" height="62" rx="12" fill="#F4E4E7" stroke="#7D1D32" stroke-width="1.5" />
+                  <path d="M 178 84 L 172 97 L 190 84" fill="#F4E4E7" stroke="#7D1D32" stroke-width="1.5" stroke-linejoin="round" />
+                  <text x="211" y="51" text-anchor="middle" fill="#7D1D32" font-family="Inter, sans-serif" font-size="13" font-weight="700">“Um… wait…”</text>
+                  <text x="211" y="69" text-anchor="middle" fill="#5E1424" font-family="JetBrains Mono, monospace" font-size="8">INTERVIEW / GD</text>
+                </g>
               </svg>
             </div>
             <div>
@@ -594,25 +604,59 @@
             <div class="problem-svg-stage" aria-hidden="true">
               <svg class="problem-svg" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Period Clock -->
-                <circle cx="58" cy="60" r="32" fill="#FAF5EE" stroke="#181615" stroke-width="1.6" />
-                <path d="M 58 60 L 58 38 M 58 60 L 74 66" stroke="#7D1D32" stroke-width="2.2" stroke-linecap="round" />
-                <text x="58" y="106" text-anchor="middle" fill="#6F665E" font-family="JetBrains Mono, monospace" font-size="8">40-MIN PERIOD</text>
+                <circle cx="52" cy="53" r="28" fill="#FAF5EE" stroke="#181615" stroke-width="1.6" />
+                <path d="M 52 53 L 52 34 M 52 53 L 66 59" stroke="#7D1D32" stroke-width="2.1" stroke-linecap="round" />
+                <text x="52" y="100" text-anchor="middle" fill="#685E53" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600">40-MIN PERIOD</text>
 
-                <!-- 18 Student Dots: Only 3 Heard, Rest Silent -->
-                <g transform="translate(116, 22)">
-                  <circle cx="14" cy="14" r="9" fill="#7D1D32" />
-                  <circle cx="42" cy="14" r="9" fill="#7D1D32" />
-                  <circle cx="70" cy="14" r="9" fill="#7D1D32" />
-                  <circle cx="98" cy="14" r="9" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="126" cy="14" r="9" fill="#E6D9C8" stroke="#C9B7A1" />
+                <!-- True 40-Student Classroom Matrix (8 x 5 = 40 Desks: 3 Speak, 37 Unheard) -->
+                <g transform="translate(110, 17)">
+                  <!-- Row 1 (3 Active Speakers + 5 Unheard) -->
+                  <circle class="prob-speak-dot" style="--sd:0s" cx="10" cy="8" r="4.6" fill="#7D1D32" />
+                  <circle class="prob-speak-dot" style="--sd:0.35s" cx="28" cy="8" r="4.6" fill="#7D1D32" />
+                  <circle class="prob-speak-dot" style="--sd:0.7s" cx="46" cy="8" r="4.6" fill="#7D1D32" />
+                  <circle cx="64" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="82" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="100" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="118" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="136" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <!-- Row 2 (8 Unheard) -->
+                  <circle cx="10" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="28" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="46" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="64" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="82" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="100" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="118" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="136" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <!-- Row 3 (8 Unheard) -->
+                  <circle cx="10" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="28" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="46" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="64" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="82" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="100" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="118" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="136" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <!-- Row 4 (8 Unheard) -->
+                  <circle cx="10" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="28" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="46" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="64" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="82" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="100" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="118" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="136" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <!-- Row 5 (8 Unheard) -->
+                  <circle cx="10" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="28" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="46" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="64" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="82" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="100" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="118" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
+                  <circle cx="136" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
 
-                  <circle cx="14" cy="40" r="9" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="42" cy="40" r="9" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="70" cy="40" r="9" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="98" cy="40" r="9" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="126" cy="40" r="9" fill="#E6D9C8" stroke="#C9B7A1" />
-
-                  <text x="70" y="72" text-anchor="middle" fill="#7D1D32" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">3 SPEAK · 37 UNHEARD</text>
+                  <text x="73" y="83" text-anchor="middle" fill="#7D1D32" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700">3 SPEAK · 37 UNHEARD</text>
                 </g>
               </svg>
             </div>
@@ -638,6 +682,7 @@
                 <text x="46" y="63" fill="#7D1D32" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700">COMMUNICATION REMARK</text>
                 <text x="46" y="80" fill="#181615" font-family="Inter, sans-serif" font-size="11" font-weight="650">“Good — needs practice.”</text>
 
+                <circle class="prob-question-halo" cx="226" cy="69" r="11" stroke="#7D1D32" stroke-width="1.4" />
                 <circle cx="226" cy="69" r="10.5" fill="#7D1D32" />
                 <text x="226" y="73" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">?</text>
               </svg>
@@ -874,7 +919,7 @@
             <div class="orbital-wheel" id="orbitalWheelStage" role="tablist" aria-label="Five-process continuous development loop" data-reveal style="--delay: 100ms;">
               <svg class="orbital-track-svg" viewBox="0 0 400 400" aria-hidden="true">
                 <circle class="orbital-base-ring" cx="200" cy="200" r="153" />
-                <circle class="orbital-progress-arc" id="orbitalProgressArc" cx="200" cy="200" r="153" pathLength="100" stroke-dasharray="100" stroke-dashoffset="80" transform="rotate(-90 200 200)" />
+                <circle class="orbital-progress-arc" id="orbitalProgressArc" cx="200" cy="200" r="153" pathLength="100" stroke-dasharray="100" stroke-dashoffset="94" transform="rotate(-90 200 200)" />
                 <circle class="orbital-pulse-trace" id="orbitalPulseTrace" cx="200" cy="200" r="153" pathLength="100" />
                 <g stroke="#DF8699" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
                   <path transform="rotate(36 200 200)" d="M195 41l7 6-7 6" />
@@ -1013,8 +1058,11 @@
                     <span>Book a School Demo</span>
                     <span class="btn__icon-shift" aria-hidden="true">→</span>
                   </a>
+                  <button type="button" class="btn btn--light btn--sm" id="openSampleReportLeaderBtn">
+                    View Sample Student Report
+                  </button>
                   <button type="button" class="btn btn--light btn--sm" id="downloadCohortCsvBtn">
-                    Download Sample Report (.CSV)
+                    School CSV
                   </button>
                 </div>
               </div>
@@ -1490,6 +1538,12 @@
               </button>
               <span style="font-size: 0.76rem; color: var(--ink-400);" id="pilotSubmitStatus" aria-live="polite"></span>
             </div>
+
+            <div class="demo-trust-strip" aria-label="Demo session assurances">
+              <span><i aria-hidden="true">✓</i>No student data needed</span>
+              <span><i aria-hidden="true">✓</i>Tailored to your grades</span>
+              <span><i aria-hidden="true">✓</i>Instant agenda receipt</span>
+            </div>
           </form>
 
           <!-- Server-Persisted Confirmation Receipt -->
@@ -1522,6 +1576,84 @@
     </div>
   </div>
 
+  <!-- Interactive Sample Student Communication Report Modal (Primary / Middle / Senior) -->
+  <div class="modal-backdrop report-modal-backdrop" id="sampleReportModal" hidden role="dialog" aria-modal="true" aria-labelledby="reportStudentName">
+    <div class="report-modal-card">
+      <div class="report-modal-topbar">
+        <span class="report-modal-kicker">
+          <span class="section-tag__dot" aria-hidden="true"></span>
+          Illustrative Sample Student Report
+        </span>
+
+        <div class="sliding-seg" role="tablist" aria-label="Select sample student grade report" data-sliding-seg>
+          <span class="sliding-pill-bg" aria-hidden="true"></span>
+          <button type="button" class="seg-pill" role="tab" aria-selected="false" data-report-grade="primary">Primary (G5)</button>
+          <button type="button" class="seg-pill" role="tab" aria-selected="true" data-report-grade="middle">Middle (G8)</button>
+          <button type="button" class="seg-pill" role="tab" aria-selected="false" data-report-grade="senior">Senior (G11)</button>
+        </div>
+
+        <button type="button" class="btn btn--light btn--sm" id="closeSampleReportBtn" aria-label="Close sample report">
+          Close ✕
+        </button>
+      </div>
+
+      <div class="report-sheet" id="sampleReportCardBody">
+        <div class="report-header-box">
+          <div>
+            <h2 class="report-student-name" id="reportStudentName">Maya L.</h2>
+            <div class="report-student-meta" id="reportGradeMeta">Grade 8 · Middle School · Term 2 Student Communication Report</div>
+            <span class="report-growth-pill" id="reportGrowthBadge">Term 1: Developing → Term 2: Proficient ↑</span>
+          </div>
+          <div class="report-tier-col">
+            <span class="tier-badge" id="reportOverallTier" data-tier="Proficient">Proficient</span>
+            <span class="studio-meter-caption" id="reportLevelCaption">Level 3 of 4 · Teacher Verified</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="report-section-label">01 · Activities Completed</span>
+          <div class="report-act-grid" id="reportActivitiesGrid"></div>
+        </div>
+
+        <div>
+          <span class="report-section-label">02 · All 8 Core Communication Skill Parameters (0% Accent or Shyness Bias)</span>
+          <div class="studio-submeters" id="reportSkillsGrid"></div>
+        </div>
+
+        <div class="report-two-col">
+          <div class="report-callout">
+            <strong>✓ Demonstrated Strengths</strong>
+            <span id="reportStrengthText"></span>
+          </div>
+          <div class="report-callout report-callout--focus">
+            <strong>⚡ Primary Focus Area</strong>
+            <span id="reportFocusText"></span>
+          </div>
+        </div>
+
+        <div class="studio-plan-box">
+          <strong class="studio-plan-box__title">03 · Personalised Improvement Plan</strong>
+          <ol class="studio-plan-steps" id="reportPlanList"></ol>
+        </div>
+
+        <div class="report-teacher-note" id="reportTeacherSignoff"></div>
+      </div>
+
+      <div class="report-modal-footer">
+        <span class="report-modal-disclaimer">Illustrative synthetic student record · Ready for parent &amp; term review</span>
+        <div class="report-modal-actions">
+          <button type="button" class="btn btn--light btn--sm" id="printSampleReportBtn">
+            Print / Save PDF
+          </button>
+          <button type="button" class="btn btn--dark btn--sm" id="bookFromReportBtn">
+            <span>Book a School Demo</span>
+            <span class="btn__icon-shift" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Sonner-Style Stacked Floating Toasts -->
   <div class="toast-viewport" id="toastViewport" aria-live="polite"></div>
 
@@ -1549,8 +1681,8 @@
           <ul>
             <li><a href="#why-parrot">Why Schools Need This</a></li>
             <li><a href="#solution">What Parrot AI Does</a></li>
+            <li><a href="#workspace" id="footerOpenSampleReportLink">Sample Student Report</a></li>
             <li><a href="#workspace" id="footerOpenSandboxLink">1-on-1 Interview Preview</a></li>
-            <li><a href="#how-it-works">5-Step Growth Loop</a></li>
           </ul>
         </div>
 
@@ -1577,7 +1709,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Parrot AI. Student profiles shown in interactive previews are illustrative examples.</span>
-        <span>K–12 School Communication Platform</span>
+        <a href="#top" class="footer-top-link">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>

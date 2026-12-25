@@ -2,7 +2,7 @@
    PARROT AI — Sticky Capsule Navigation, Scroll-Spy, Mobile Drawer & Ctrl+K
    ========================================================================== */
 
-export function initNavigation({ selectStudioTab, focusSandboxInput }) {
+export function initNavigation({ selectStudioTab, focusSandboxInput, openSampleReportModal }) {
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileMenuLabel = document.getElementById("mobileMenuLabel");
   const primaryNav = document.getElementById("primaryNav");
@@ -163,6 +163,13 @@ export function initNavigation({ selectStudioTab, focusSandboxInput }) {
   }
 
   const COMMANDS = [
+    {
+      label: "Inspect Full Sample Student Communication Report (Grades 5, 8 & 11)",
+      tag: "Sample Report",
+      action: () => {
+        if (openSampleReportModal) openSampleReportModal("middle");
+      },
+    },
     {
       label: "Activity Preview → Speaking on a Topic",
       tag: "Speaking",

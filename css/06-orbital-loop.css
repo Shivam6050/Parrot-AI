@@ -11,9 +11,15 @@
 .dark-chapter-wrap > .section-dark {
   max-width: 1360px;
   margin-inline: auto;
+  padding-inline: clamp(0.45rem, 2.2vw, 1.75rem);
   border-radius: clamp(20px, 2.5vw, 32px);
   border: 1px solid rgba(255, 246, 234, 0.09);
   box-shadow: 0 28px 68px -22px rgba(24, 17, 10, 0.34);
+}
+
+.section-orbital :focus-visible,
+.section-dark :focus-visible {
+  outline-color: var(--brand-bright);
 }
 
 .section-orbital {
@@ -481,6 +487,7 @@
 
 .orbital-counter {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   color: #C9C0B5;
   margin-inline: 0.25rem 0.45rem;

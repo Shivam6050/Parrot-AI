@@ -2,6 +2,8 @@
    PARROT AI — School Role Views, CSV Export (#roles) & Demo Booking (#pilot)
    ========================================================================== */
 
+import { TIER_TO_COUNT } from "../data/competencies.js";
+import { SAMPLE_REPORTS } from "../data/studio-samples.js";
 import { animatePanel, syncSlidingSegment, showToast, downloadFile } from "./motion.js";
 
 export function initRolesAndPilot() {
@@ -213,4 +215,217 @@ document.getElementById("downloadReceiptBtn").addEventListener("click", () => {
     showToast("Demo Brief Downloaded", "Saved parrot-ai-demo-session-brief.txt");
   }
 });
+
+/* ==========================================================================
+   INTERACTIVE SAMPLE STUDENT COMMUNICATION REPORT MODAL (#sampleReportModal)
+   ========================================================================== */
+const reportModal = document.getElementById("sampleReportModal");
+const closeReportBtn = document.getElementById("closeSampleReportBtn");
+const printReportBtn = document.getElementById("printSampleReportBtn");
+const bookFromReportBtn = document.getElementById("bookFromReportBtn");
+const reportGradeTabs = Array.from(document.querySelectorAll("[data-report-grade]"));
+const reportCardBody = document.getElementById("sampleReportCardBody");
+const reportStudentName = document.getElementById("reportStudentName");
+const reportGradeMeta = document.getElementById("reportGradeMeta");
+const reportGrowthBadge = document.getElementById("reportGrowthBadge");
+const reportOverallTier = document.getElementById("reportOverallTier");
+const reportLevelCaption = document.getElementById("reportLevelCaption");
+const reportActivitiesGrid = document.getElementById("reportActivitiesGrid");
+const reportSkillsGrid = document.getElementById("reportSkillsGrid");
+const reportStrengthText = document.getElementById("reportStrengthText");
+const reportFocusText = document.getElementById("reportFocusText");
+const reportPlanList = document.getElementById("reportPlanList");
+const reportTeacherSignoff = document.getElementById("reportTeacherSignoff");
+
+let lastReportTrigger = null;
+const reportSkillEls = [];
+
+function renderSampleReport(gradeKey = "middle", withAnim = false) {
+  const r = SAMPLE_REPORTS[gradeKey] || SAMPLE_REPORTS.middle;
+  reportGradeTabs.forEach((btn) => {
+    const active = btn.getAttribute("data-report-grade") === gradeKey;
+    btn.setAttribute("aria-selected", String(active));
+  });
+  if (reportGradeTabs[0]) {
+    syncSlidingSegment(reportGradeTabs[0].closest("[data-sliding-seg]"));
+  }
+
+  if (reportStudentName) reportStudentName.textContent = r.student;
+  if (reportGradeMeta) reportGradeMeta.textContent = `${r.grade} · ${r.term}`;
+  if (reportGrowthBadge) reportGrowthBadge.textContent = r.growthNote;
+  if (reportOverallTier) {
+    reportOverallTier.textContent = r.overallTier;
+    reportOverallTier.setAttribute("data-tier", r.overallTier);
+  }
+  if (reportLevelCaption) {
+    const lvl = TIER_TO_COUNT[r.overallTier] || 3;
+    reportLevelCaption.textContent = `Level ${lvl} of 4 · Teacher Verified`;
+  }
+
+  if (reportActivitiesGrid) {
+    reportActivitiesGrid.textContent = "";
+    r.activities.forEach((act) => {
+      const chip = document.createElement("div");
+      chip.className = "report-act-chip";
+      const strong = document.createElement("strong");
+      strong.textContent = act.name;
+      const meta = document.createElement("span");
+      meta.textContent = act.meta;
+      chip.appendChild(strong);
+      chip.appendChild(meta);
+      reportActivitiesGrid.appendChild(chip);
+    });
+  }
+
+  if (reportSkillsGrid) {
+    if (reportSkillEls.length !== r.skills.length) {
+      reportSkillsGrid.textContent = "";
+      reportSkillEls.length = 0;
+      r.skills.forEach((sk) => {
+        const row = document.createElement("div");
+        row.className = `studio-submeter${sk.focus ? " is-focus-skill" : ""}`;
+        const meta = document.createElement("div");
+        meta.className = "studio-submeter__meta";
+        const nSpan = document.createElement("span");
+        nSpan.textContent = sk.name;
+        const pSpan = document.createElement("span");
+        pSpan.textContent = `${sk.pct}%`;
+        meta.appendChild(nSpan);
+        meta.appendChild(pSpan);
+
+        const track = document.createElement("div");
+        track.className = "studio-submeter__track";
+        const fill = document.createElement("span");
+        fill.className = "studio-submeter__fill";
+        fill.style.width = `${sk.pct}%`;
+        track.appendChild(fill);
+
+        row.appendChild(meta);
+        row.appendChild(track);
+        reportSkillsGrid.appendChild(row);
+        reportSkillEls.push({ row, nSpan, pSpan, fill });
+      });
+    } else {
+      r.skills.forEach((sk, i) => {
+        const el = reportSkillEls[i];
+        el.row.classList.toggle("is-focus-skill", Boolean(sk.focus));
+        el.nSpan.textContent = sk.name;
+        el.pSpan.textContent = `${sk.pct}%`;
+        el.fill.style.width = `${sk.pct}%`;
+      });
+    }
+  }
+
+  if (reportStrengthText) reportStrengthText.textContent = r.strengths;
+  if (reportFocusText) reportFocusText.textContent = r.focusArea;
+  if (reportTeacherSignoff) reportTeacherSignoff.textContent = `✓ ${r.teacherNote}`;
+
+  if (reportPlanList) {
+    reportPlanList.textContent = "";
+    r.planSteps.forEach((step, idx) => {
+      const li = document.createElement("li");
+      li.className = "studio-plan-step";
+      const num = document.createElement("span");
+      num.className = "studio-plan-step__num";
+      num.textContent = `0${idx + 1}`;
+      const txt = document.createElement("span");
+      txt.textContent = step;
+      li.appendChild(num);
+      li.appendChild(txt);
+      reportPlanList.appendChild(li);
+    });
+  }
+
+  if (withAnim && reportCardBody) {
+    animatePanel(reportCardBody);
+  }
+}
+
+function openSampleReportModal(gradeKey = "middle", triggerEl = null) {
+  if (!reportModal) return;
+  lastReportTrigger = triggerEl || document.activeElement;
+  reportModal.hidden = false;
+  renderSampleReport(gradeKey, false);
+  window.requestAnimationFrame(() => {
+    if (reportGradeTabs[0]) {
+      syncSlidingSegment(reportGradeTabs[0].closest("[data-sliding-seg]"));
+    }
+    if (closeReportBtn) closeReportBtn.focus();
+  });
+}
+
+function closeSampleReportModal({ restoreFocus = true } = {}) {
+  if (!reportModal || reportModal.hidden) return;
+  reportModal.hidden = true;
+  if (restoreFocus && lastReportTrigger && typeof lastReportTrigger.focus === "function") {
+    lastReportTrigger.focus();
+  }
+}
+
+reportGradeTabs.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    renderSampleReport(btn.getAttribute("data-report-grade"), true);
+  });
+});
+
+["openSampleReportStudioBtn", "openSampleReportLeaderBtn", "footerOpenSampleReportLink"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      openSampleReportModal("middle", el);
+    });
+  }
+});
+
+if (closeReportBtn) {
+  closeReportBtn.addEventListener("click", () => closeSampleReportModal({ restoreFocus: true }));
+}
+
+if (reportModal) {
+  reportModal.addEventListener("click", (e) => {
+    if (e.target === reportModal) closeSampleReportModal({ restoreFocus: true });
+  });
+}
+
+if (printReportBtn) {
+  printReportBtn.addEventListener("click", () => {
+    window.print();
+  });
+}
+
+if (bookFromReportBtn) {
+  bookFromReportBtn.addEventListener("click", () => {
+    closeSampleReportModal({ restoreFocus: false });
+    const pilotSec = document.getElementById("pilot");
+    const schoolInput = document.getElementById("schoolName");
+    if (pilotSec) pilotSec.scrollIntoView({ behavior: "smooth" });
+    if (schoolInput) setTimeout(() => schoolInput.focus(), 320);
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!reportModal || reportModal.hidden) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeSampleReportModal({ restoreFocus: true });
+  } else if (e.key === "Tab") {
+    const focusables = Array.from(
+      reportModal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+    );
+    if (focusables.length > 0) {
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+});
+
+return { openSampleReportModal };
 }

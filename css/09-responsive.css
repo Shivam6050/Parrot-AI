@@ -167,6 +167,7 @@
     border-bottom: 1px solid var(--line-dark);
   }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-act-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 780px) {
@@ -238,8 +239,22 @@
     flex-direction: column;
     align-items: stretch;
   }
-  .studio-signoff-bar .btn {
+  .studio-signoff-actions {
     width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .studio-signoff-bar .btn,
+  .report-modal-actions,
+  .report-modal-actions .btn {
+    width: 100%;
+  }
+  .report-two-col,
+  .report-act-grid {
+    grid-template-columns: 1fr;
+  }
+  .report-tier-col {
+    align-items: flex-start;
   }
   .orbital-wheel {
     max-width: 330px;

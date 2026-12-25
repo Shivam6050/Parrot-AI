@@ -242,6 +242,7 @@
 
 .kpi-tile__num {
   display: block;
+  font-variant-numeric: tabular-nums;
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -263,6 +264,7 @@
 
 .cohort-bar-stat {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
   color: var(--ink-700);
   text-align: right;
@@ -343,6 +345,7 @@
    ========================================================================== */
 .comparison-shell {
   padding: 0;
+  border-radius: 20px;
 }
 
 .comparison-scroll {
@@ -451,7 +454,8 @@
 .faq-item {
   background: var(--bg-card);
   border: 1px solid var(--line-card);
-  border-radius: var(--r-md);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 253, 249, 0.88);
   transition: border-color 0.2s, box-shadow 0.24s var(--ease-spring);
 }
 
@@ -527,7 +531,7 @@
 .form-shell {
   background: var(--bg-card);
   border: 1px solid var(--line-card);
-  border-radius: var(--r-lg);
+  border-radius: 22px;
   padding: clamp(1.55rem, 3vw, 2.2rem);
   box-shadow: var(--shadow-window);
 }
@@ -674,9 +678,279 @@
   margin: 0.65rem 0;
 }
 
+.demo-trust-strip {
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line-grid);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.05rem;
+  font-size: 0.75rem;
+  font-weight: 550;
+  color: var(--ink-500);
+}
+
+.demo-trust-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.demo-trust-strip i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  transition: border-color 0.16s, color 0.16s, transform 0.18s var(--ease-spring);
+}
+
+.footer-top-link:hover {
+  border-color: var(--brand-border);
+  color: var(--brand);
+  transform: translateY(-1px);
+}
+
 /* ==========================================================================
-   MODALS & SONNER-STYLE FLOATING TOAST NOTIFICATIONS
+   INTERACTIVE SAMPLE STUDENT COMMUNICATION REPORT MODAL (#sampleReportModal)
    ========================================================================== */
+.report-modal-backdrop {
+  align-items: center;
+  padding: 3.5vh 1rem;
+  overflow-y: auto;
+}
+
+.report-modal-card {
+  width: 100%;
+  max-width: 780px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--line-card);
+  border-radius: 22px;
+  box-shadow: var(--shadow-window);
+  animation: panelEnter 0.24s var(--ease-spring) both;
+}
+
+.report-modal-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.35rem;
+  background: rgba(248, 241, 232, 0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-grid);
+  flex-wrap: wrap;
+}
+
+.report-modal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand);
+}
+
+.report-sheet {
+  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+  display: grid;
+  gap: 1.05rem;
+}
+
+.report-header-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(165deg, #F6E8EB 0%, var(--bg-panel) 62%);
+  border: 1px solid var(--brand-border);
+  border-radius: 14px;
+  flex-wrap: wrap;
+}
+
+.report-student-name {
+  margin: 0 0 0.18rem;
+  font-size: 1.34rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--ink-900);
+}
+
+.report-student-meta {
+  font-size: 0.81rem;
+  color: var(--ink-500);
+}
+
+.report-growth-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.45rem;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--brand-border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.report-tier-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.28rem;
+}
+
+.report-section-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-400);
+  margin-bottom: 0.45rem;
+}
+
+.report-act-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.report-act-chip {
+  padding: 0.56rem 0.68rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-grid);
+  border-radius: 10px;
+}
+
+.report-act-chip strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--ink-900);
+}
+
+.report-act-chip span {
+  display: block;
+  margin-top: 0.12rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--brand);
+}
+
+.report-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.report-callout {
+  padding: 0.78rem 0.92rem;
+  border-radius: 11px;
+  border: 1px solid var(--line-card);
+  background: var(--bg-panel);
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
+.report-callout strong {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.22rem;
+  color: var(--ink-900);
+}
+
+.report-callout--focus {
+  background: var(--tier-em-bg);
+  border-color: var(--tier-em-bd);
+}
+
+.report-callout--focus strong {
+  color: var(--tier-em-fg);
+}
+
+.report-teacher-note {
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-grid);
+  font-size: 0.77rem;
+  font-weight: 550;
+  color: var(--ink-700);
+}
+
+.report-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.35rem;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--line-grid);
+  flex-wrap: wrap;
+}
+
+.report-modal-disclaimer {
+  font-size: 0.73rem;
+  color: var(--ink-400);
+}
+
+.report-modal-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  flex-wrap: wrap;
+}
+
+@media print {
+  body > *:not(#sampleReportModal) {
+    display: none !important;
+  }
+  #sampleReportModal {
+    position: static !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+  .report-modal-card {
+    max-height: none !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: 1px solid #D8C7B2 !important;
+  }
+  .report-modal-topbar,
+  .report-modal-footer {
+    display: none !important;
+  }
+}
 .modal-backdrop {
   position: fixed;
   inset: 0;
