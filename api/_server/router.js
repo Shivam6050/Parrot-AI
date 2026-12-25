@@ -65,8 +65,17 @@ const ALLOWED_PUBLIC_ASSETS = new Set([
   "js/ui/studio-evaluator.js",
 ]);
 
-const ALLOWED_STUDENT_KEY_RE = /^(?:(?:pri|mid|sen)-[1-3]-[0-7]|custom-live-eval)$/;
+const ALLOWED_STUDENT_KEY_RE =
+  /^(?:act-(?:speaking|interview|gd|reading)(?:-[0-7])?|(?:pri|mid|sen)-[1-3]-[0-7]|custom-live-eval)$/;
 const ALLOWED_COMPETENCIES = new Set([
+  "Confidence & Poise",
+  "Fluency & Natural Flow",
+  "Thinking & Idea Structure",
+  "Expression & Tone",
+  "Articulation & Clarity",
+  "Listening & Interviews",
+  "Group Discussion Skills",
+  "Writing & Situation Fit",
   "Verbal Expression",
   "Written Communication",
   "Listening & Comprehension",

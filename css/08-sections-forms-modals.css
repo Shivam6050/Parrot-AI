@@ -730,6 +730,7 @@
   align-items: center;
   padding: 3.5vh 1rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .report-modal-card {
@@ -737,6 +738,7 @@
   max-width: 780px;
   max-height: 92dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-card);
   border: 1px solid var(--line-card);
   border-radius: 22px;
@@ -934,6 +936,11 @@
   body > *:not(#sampleReportModal) {
     display: none !important;
   }
+  #sampleReportModal,
+  #sampleReportModal * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   #sampleReportModal {
     position: static !important;
     display: block !important;
@@ -995,6 +1002,7 @@
   padding: 0.4rem;
   max-height: 300px;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .cmd-btn {

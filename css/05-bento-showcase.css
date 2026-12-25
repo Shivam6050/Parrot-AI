@@ -290,34 +290,6 @@
   font-size: 0.79rem;
 }
 
-/* Bento 2: Signal vs Bias Animated Filter */
-.filter-lanes {
-  display: grid;
-  gap: 0.48rem;
-}
-
-.filter-lane {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.48rem 0.7rem;
-  background: var(--bg-card);
-  border: 1px solid var(--line-card);
-  border-radius: 7px;
-  font-size: 0.78rem;
-  transition: transform 0.2s var(--ease-spring);
-}
-
-.elevated-card:hover .filter-lane--pass {
-  transform: translateX(4px);
-  border-color: var(--brand-border);
-}
-
-.filter-lane--block {
-  opacity: 0.76;
-  background: var(--bg-panel);
-}
-
 /* Bento 3: Interactive 3D Teacher Approval Card Stack */
 .approval-stack-stage {
   position: relative;

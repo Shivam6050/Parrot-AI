@@ -4,7 +4,7 @@
 
 import { TIER_TO_COUNT } from "../data/competencies.js";
 import { SAMPLE_REPORTS } from "../data/studio-samples.js";
-import { animatePanel, syncSlidingSegment, showToast, downloadFile } from "./motion.js";
+import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js";
 
 export function initRolesAndPilot() {
 const roleBtns = Array.from(document.querySelectorAll("[data-role]"));
@@ -343,8 +343,13 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
 
 function openSampleReportModal(gradeKey = "middle", triggerEl = null) {
   if (!reportModal) return;
+  const cmdModal = document.getElementById("cmdModal");
+  if (cmdModal && !cmdModal.hidden) {
+    cmdModal.hidden = true;
+  }
   lastReportTrigger = triggerEl || document.activeElement;
   reportModal.hidden = false;
+  syncModalScrollLock();
   renderSampleReport(gradeKey, false);
   window.requestAnimationFrame(() => {
     if (reportGradeTabs[0]) {
@@ -357,6 +362,7 @@ function openSampleReportModal(gradeKey = "middle", triggerEl = null) {
 function closeSampleReportModal({ restoreFocus = true } = {}) {
   if (!reportModal || reportModal.hidden) return;
   reportModal.hidden = true;
+  syncModalScrollLock();
   if (restoreFocus && lastReportTrigger && typeof lastReportTrigger.focus === "function") {
     lastReportTrigger.focus();
   }
@@ -427,5 +433,5 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-return { openSampleReportModal };
+return { openSampleReportModal, closeSampleReportModal };
 }

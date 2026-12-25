@@ -25,6 +25,7 @@ const nav = initNavigation({
   selectStudioTab: studio.selectStudioTab,
   focusSandboxInput: studio.focusSandboxInput,
   openSampleReportModal: rolesPilot.openSampleReportModal,
+  closeSampleReportModal: rolesPilot.closeSampleReportModal,
 });
 
 initGlobalScrollAndSpotlight({

@@ -326,59 +326,6 @@
   white-space: nowrap;
 }
 
-/* Custom Input Mode */
-.studio-presets-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.38rem;
-}
-
-.preset-chip {
-  background: var(--bg-subtle);
-  border: 1px solid var(--line-card);
-  border-radius: 999px;
-  padding: 0.24rem 0.62rem;
-  font-size: 0.73rem;
-  font-weight: 550;
-  color: var(--ink-700);
-  cursor: pointer;
-  transition: all 0.16s var(--ease-snappy);
-}
-
-.preset-chip:hover {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-  color: var(--brand);
-}
-
-.sandbox-textarea {
-  width: 100%;
-  min-height: 108px;
-  padding: 0.75rem 0.88rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-md);
-  font-size: 0.88rem;
-  line-height: 1.55;
-  resize: vertical;
-  background: var(--bg-panel);
-  transition: border-color 0.16s, box-shadow 0.16s;
-}
-
-.sandbox-textarea:focus {
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(125, 29, 50, 0.12);
-  outline: none;
-}
-
-.studio-custom-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-}
-
 /* Center Bridge Node */
 .studio-bridge {
   display: flex;
@@ -455,73 +402,6 @@
   display: grid;
   gap: 0.7rem;
   flex: 1;
-}
-
-.studio-insight-item {
-  padding: 0.8rem 0.95rem;
-  background: var(--bg-panel);
-  border: 1px solid var(--line-grid);
-  border-radius: var(--r-md);
-}
-
-.studio-insight-item--plan {
-  background: rgba(244, 228, 231, 0.65);
-  border-color: var(--brand-border);
-}
-
-.studio-insight-item strong {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-400);
-  margin-bottom: 0.22rem;
-}
-
-.studio-insight-item--plan strong {
-  color: var(--brand);
-}
-
-/* Live Custom Evaluator Highlighted Spans & 4-Dimension Discourse Sub-Meters */
-.studio-custom-diagnostics {
-  display: grid;
-  gap: 0.65rem;
-}
-
-.studio-highlighted-box {
-  padding: 0.72rem 0.9rem;
-  background: var(--bg-panel);
-  border: 1px solid var(--line-grid);
-  border-left: 2.5px solid var(--brand);
-  border-radius: var(--r-md);
-}
-
-.studio-highlighted-box strong {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--brand);
-  margin-bottom: 0.24rem;
-}
-
-.studio-highlighted-preview {
-  font-size: 0.82rem;
-  line-height: 1.54;
-  color: var(--ink-700);
-  max-height: 82px;
-  overflow-y: auto;
-}
-
-.studio-highlighted-preview mark {
-  background: var(--brand-soft);
-  color: #5E1424;
-  padding: 0.04rem 0.26rem;
-  border-radius: 4px;
-  border-bottom: 1.5px solid var(--brand);
-  font-weight: 550;
 }
 
 .studio-submeters {
@@ -668,13 +548,6 @@
   font-size: 0.67rem;
   font-weight: 700;
   color: var(--brand);
-}
-
-.studio-insight-item p {
-  margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.54;
-  color: var(--ink-700);
 }
 
 .studio-signoff-bar {

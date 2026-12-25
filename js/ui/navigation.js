@@ -2,7 +2,14 @@
    PARROT AI — Sticky Capsule Navigation, Scroll-Spy, Mobile Drawer & Ctrl+K
    ========================================================================== */
 
-export function initNavigation({ selectStudioTab, focusSandboxInput, openSampleReportModal }) {
+import { syncModalScrollLock } from "./motion.js";
+
+export function initNavigation({
+  selectStudioTab,
+  focusSandboxInput,
+  openSampleReportModal,
+  closeSampleReportModal,
+}) {
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileMenuLabel = document.getElementById("mobileMenuLabel");
   const primaryNav = document.getElementById("primaryNav");
@@ -18,6 +25,7 @@ export function initNavigation({ selectStudioTab, focusSandboxInput, openSampleR
     mobileMenuBtn.setAttribute("aria-expanded", String(open));
     if (mobileMenuLabel) mobileMenuLabel.textContent = open ? "Close" : "Menu";
     if (navScrim) navScrim.hidden = !open;
+    syncModalScrollLock();
   }
 
   if (mobileMenuBtn && primaryNav) {
@@ -148,7 +156,12 @@ export function initNavigation({ selectStudioTab, focusSandboxInput, openSampleR
 
   function openCmdModal() {
     if (!cmdModal || !cmdInput) return;
+    if (closeSampleReportModal) closeSampleReportModal({ restoreFocus: false });
+    if (primaryNav && primaryNav.classList.contains("is-open")) {
+      setDrawerOpen(false);
+    }
     cmdModal.hidden = false;
+    syncModalScrollLock();
     cmdInput.value = "";
     renderCmdList("");
     cmdInput.focus();
@@ -157,6 +170,7 @@ export function initNavigation({ selectStudioTab, focusSandboxInput, openSampleR
   function closeCmdModal({ restoreFocus = true } = {}) {
     if (!cmdModal || cmdModal.hidden) return;
     cmdModal.hidden = true;
+    syncModalScrollLock();
     if (restoreFocus && openCmdBtn) {
       openCmdBtn.focus();
     }

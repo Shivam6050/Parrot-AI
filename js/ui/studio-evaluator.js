@@ -294,6 +294,8 @@ export function initStudioEvaluator() {
 
       syncApproveBar(overrideKey);
 
+      const activeComp = sample.focusedComp || compMeta;
+
       try {
         await fetch("/api/overrides", {
           method: "POST",
@@ -302,8 +304,8 @@ export function initStudioEvaluator() {
             "X-Parrot-Client": "web-v1",
           },
           body: JSON.stringify({
-            studentKey: "mid-1-0",
-            competency: "Verbal Expression",
+            studentKey: overrideKey,
+            competency: activeComp.name,
             level: currentLevel,
             verified: nextVerified,
           }),

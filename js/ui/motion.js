@@ -24,6 +24,27 @@ export function syncAllSlidingSegments() {
   document.querySelectorAll("[data-sliding-seg]").forEach(syncSlidingSegment);
 }
 
+export function syncModalScrollLock() {
+  const cmd = document.getElementById("cmdModal");
+  const rep = document.getElementById("sampleReportModal");
+  const nav = document.getElementById("primaryNav");
+  const anyOpen =
+    Boolean(cmd && !cmd.hidden) ||
+    Boolean(rep && !rep.hidden) ||
+    Boolean(nav && nav.classList.contains("is-open"));
+
+  if (anyOpen) {
+    const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    if (sbw > 0 && document.body.style.overflow !== "hidden") {
+      document.body.style.paddingRight = `${sbw}px`;
+    }
+    document.body.style.overflow = "hidden";
+  } else {
+    document.body.style.overflow = "";
+    document.body.style.paddingRight = "";
+  }
+}
+
 const toastViewport = document.getElementById("toastViewport");
 export function showToast(title, subtext) {
   if (!toastViewport) return;
