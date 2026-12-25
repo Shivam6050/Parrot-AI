@@ -1,58 +1,59 @@
 /* ==========================================================================
-   PARROT AI — Platform Capabilities Bento Data (#capabilities)
+   PARROT AI — Solution Bento Interactive Data (#solution)
+   Simple, visual, zero-jargon school examples.
    ========================================================================== */
 
 export const SPARK_MILESTONES = [
   {
-    label: "<strong>Year 6 Summer</strong> · Baseline story sequence with 'and then' chaining",
+    label: "<strong>Term 1</strong> · Hesitates when speaking on unseen topics",
     tier: "Emerging",
   },
   {
-    label: "<strong>Year 7 Winter</strong> · Adopts clear opening claims &amp; causal connectors",
+    label: "<strong>Term 2</strong> · Organizes main point and reason clearly",
     tier: "Developing",
   },
   {
-    label: "<strong>Year 8 Spring</strong> · Connects 2 independent reasons with evidence",
+    label: "<strong>Term 3</strong> · Answers 1-on-1 interview questions smoothly",
     tier: "Proficient",
   },
   {
-    label: "<strong>Year 9 Autumn</strong> · Synthesizes counter-arguments in live seminar",
+    label: "<strong>Term 4</strong> · Leads group discussion with clear examples",
     tier: "Advanced",
   },
 ];
 
 export const DRAFT_QUEUE = [
   {
-    student: "Year 8 · Learner #14",
+    student: "Grade 8 · Aarav M. (Topic Speaking)",
     tier: "Developing",
-    note: "“Clear thesis stated at 00:04; needs transition before counter-example.”",
+    note: "“Confident voice & fluency — needs clearer 3-step idea order.”",
   },
   {
-    student: "Year 8 · Learner #22",
+    student: "Grade 7 · Maya L. (1-on-1 Interview)",
     tier: "Proficient",
-    note: "“Synthesizes both listening perspectives and cites concrete survey figure.”",
+    note: "“Listens carefully and supports every answer with a clear example.”",
   },
   {
-    student: "Year 8 · Learner #07",
+    student: "Grade 10 · Kabir S. (Group Discussion)",
     tier: "Advanced",
-    note: "“Addresses strongest objection charitably and adapts tone for lay panel.”",
+    note: "“Builds respectfully on peers’ points and summarizes group consensus.”",
   },
 ];
 
 export const BRANCH_PLANS = {
   sequence: {
-    heading: "Personalized Roadmap · Idea Sequencing",
-    w1: "Targeted Practice: 15-second pre-speech outline (Opening Claim → Mechanism → Outcome) + causal connector drills replacing “and then”.",
-    w2: "Loop Reassessment: Comparable 60-second explanation on an unseen topic to verify transfer and calibrate the next roadmap milestone.",
+    heading: "Personal Plan · Freezes in Interviews",
+    w1: "1. Practice: Calm 30-second thinking prompt + friendly 1-on-1 guided Q&A warmups.",
+    w2: "2. Next Check: Short 3-question mock interview to measure confidence & fluency gain.",
   },
   counter: {
-    heading: "Personalized Roadmap · Counter-Perspective Framing",
-    w1: "Targeted Practice: Identify one reasonable objection to your own claim before concluding + guided rebuttal framing (“Although critics note X, evidence shows Y”).",
-    w2: "Loop Reassessment: Comparable persuasive response assessed for balanced counterpoint integration before advancing the roadmap.",
+    heading: "Personal Plan · Ideas Jump Out of Order",
+    w1: "1. Practice: Simple 3-box speaking frame (Main Point → Because → Real Example).",
+    w2: "2. Next Check: 60-second topic talk on a fresh prompt to verify clear structure.",
   },
   register: {
-    heading: "Personalized Roadmap · Audience Register Calibration",
-    w1: "Targeted Practice: Replace casual spoken intensifiers ('tons of', 'super') with precise quantities across dual-audience rewrites (peer vs. Head of School).",
-    w2: "Loop Reassessment: Formal summary task evaluated in the loop to confirm register adaptability and set the next goal.",
+    heading: "Personal Plan · Quiet in Group Discussions",
+    w1: "1. Practice: Easy turn-entry starters (“Building on that…”, “One example is…”) in small groups.",
+    w2: "2. Next Check: 4-student group discussion tracking constructive participation.",
   },
 };

@@ -1,5 +1,6 @@
 /* ==========================================================================
-   PARROT AI — 5-Process Continuous Loop Definitions (#how-it-works)
+   PARROT AI — 5-Step Continuous Loop (#how-it-works)
+   Short, visual, zero-jargon steps any school leader scans in 3 seconds.
    ========================================================================== */
 
 export const ICONS = {
@@ -12,49 +13,49 @@ export const ICONS = {
 
 export const PHASES = [
   {
-    label: "Assess",
+    label: "Activities",
     icon: "assess",
-    time: "20 min baseline",
-    diagramTag: "Live Task Capture",
-    title: "Assess — Multimodal Baseline Tasks",
-    desc: "Students complete short, low-anxiety speaking, writing, listening, and reasoning prompts matched to their year group.",
-    example: "“Explain in 60 seconds why our school could start a community garden—state your view and how it would work.”",
+    time: "Multi-format input",
+    diagramTag: "Reading · Speaking · Interviews · GD",
+    title: "01 · Capture Real Activities",
+    desc: "Students take short reading, topic speaking, 1-on-1 interview, and group discussion tasks.",
+    example: "“60-second topic talk + 2-minute guided interview + short group discussion.”",
   },
   {
-    label: "Understand",
+    label: "Analyse",
     icon: "understand",
-    time: "Quoted rubric spans",
-    diagramTag: "Rubric Evidence Mapping",
-    title: "Understand — Evidence-Linked Profile",
-    desc: "Responses map to a four-tier rubric quoting the exact student phrases behind every placement—withholding scores when samples are too brief.",
-    example: "“Clear opening opinion captured, but causal justification is missing—quoted sentence flagged for teacher review.”",
+    time: "Core skill check",
+    diagramTag: "8 Core Skill Parameters",
+    title: "02 · Analyse Core Skills",
+    desc: "Parrot AI evaluates confidence, fluency, thinking, expression, articulation, and listening.",
+    example: "“Strong fluency & expression spotted — idea ordering flagged as focus area.”",
   },
   {
-    label: "Personalize",
+    label: "Report",
     icon: "personalize",
-    time: "Adaptive student roadmap",
-    diagramTag: "Individualized Pathway",
-    title: "Personalize — Tailored Student Roadmap",
-    desc: "Parrot AI generates a personalized roadmap around each learner’s specific improvement needs, reviewed and approved by their teacher.",
-    example: "“Active roadmap milestone: support an opening claim with a causal reason and one concrete example.”",
+    time: "Teacher-reviewed",
+    diagramTag: "Personalised Skill Profile",
+    title: "03 · Personalised Student Report",
+    desc: "Each student gets a clear visual skill profile showing strengths and gaps, reviewed by teachers.",
+    example: "“Visual report ready for teacher sign-off in under 45 seconds.”",
   },
   {
-    label: "Practice",
+    label: "Improve",
     icon: "practice",
-    time: "Targeted skill practice",
-    diagramTag: "Guided Turn-Taking Practice",
-    title: "Practice — Structured Skill Activities",
-    desc: "Focused, calm dialogue and explanation scaffolds build the exact skill in the student’s roadmap without noisy gamification or public rankings.",
-    example: "“Apply your 3-step roadmap scaffold (Claim → Causal Reason → Concrete Example) to an unseen topic.”",
+    time: "Custom action plan",
+    diagramTag: "Targeted Practice Plan",
+    title: "04 · Personal Improvement Plan",
+    desc: "Students receive short, guided practice activities matched specifically to where they struggle.",
+    example: "“Custom plan: 3-point idea organizer + calm mock interview practice.”",
   },
   {
-    label: "Reassess",
+    label: "Track",
     icon: "reassess",
-    time: "Continuous loop",
-    diagramTag: "Longitudinal Loop Transfer",
-    title: "Reassess — Measure Growth & Evolve",
-    desc: "Comparable assessments verify skill transfer on fresh topics, updating the student’s longitudinal record and setting the next loop goal.",
-    example: "“Explain why the school could launch a library club—verifying whether causal reasons now anchor the claim.”",
+    time: "Visible growth",
+    diagramTag: "Term-Over-Term Growth",
+    title: "05 · Track Visible Progress",
+    desc: "Follow-up activities measure real improvement over time for teachers, principals, and parents.",
+    example: "“Confidence & structure improved from Developing → Proficient this term.”",
   },
 ];
 

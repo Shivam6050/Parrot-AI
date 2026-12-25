@@ -1,16 +1,16 @@
-# Parrot AI — Institutional K–12 Communication Assessment & Development Website
+# Parrot AI — K–12 School Communication Assessment, Reports & Personal Improvement Plans
 
 > **Discover. Develop. Demonstrate.**  
-> *“Parrot AI helps schools assess, develop, and track student communication skills through evidence-based activities and teacher-reviewed personalized learning plans.”*
+> *“Parrot AI assesses students through topic speaking, 1-on-1 interviews, group discussions, and reading—creating a personalised skill report and improvement plan.”*
 
 **Live Deployment:** https://parrot-ai-mu.vercel.app/  
-**Target Segment:** K–12 Schools — Primary (*Years 1–6 / Grades K–5*), Middle (*Years 7–9 / Grades 6–8*), and Senior (*Years 10–13 / Grades 9–12*)
+**Target Segment:** K–12 Schools — Primary (*Grades 1–5*), Middle (*Grades 6–8*), and Senior (*Grades 9–12*)
 
 ---
 
 ## 1. Overview
 
-This repository contains the **public institutional landing page and interactive rubric showcase** for **Parrot AI**. Unlike generic ESL or pronunciation apps, Parrot AI is designed as a school-wide communication assessment and personalized development system evaluating how individual learners **speak, write, listen, and reason**—while keeping classroom teachers in full pedagogical control.
+This repository contains the **institutional B2B landing page and interactive visual product showcase** for **Parrot AI**. Structured around school buyer psychology (**WHY → WHAT → HOW → 8 CORE SKILLS → WHY SCHOOLS BUY → BOOK A SCHOOL DEMO**), the website explains visually—with simple, jargon-free school language—how Parrot AI turns real student communication activities into teacher-reviewed skill profiles and personalised improvement plans.
 
 ### Core Engineering Principles
 - **Zero external npm dependencies:** Built with native HTML5, modular CSS, browser-native ES Modules (`<script type="module">`), and Node.js built-ins (`node:http`, `node:sqlite`). No `node_modules` bloat, no build step required, and instant page loads.
@@ -19,32 +19,33 @@ This repository contains the **public institutional landing page and interactive
 
 ---
 
-## 2. Website Sections & Interactive Functionality
+## 2. Buyer-Psychology Website Flow & Interactive Sections
 
-| Section | ID | Interactive Functionality |
+| Section | ID | Interactive Visual Functionality |
 | --- | --- | --- |
-| **Precision Sticky Header** | `#siteHeader` | Collision-proof 3-slot layout, gliding capsule navigation dock with magnetic hover & active scroll-spy pill, `Ctrl K` / `⌘ K` quick-jump command palette, **Book a Demo Session** CTA, and an animated 3-line mobile menu drawer (`≤ 1060px`). |
-| **Hero & Communicating Profiles Duet** | `#top` | Two open-profile continuous-line human illustrations positioned on each side across all screen sizes, taking alternating `8.6s` speaking (6 cascading burgundy voice waves + articulated jaw) and listening (concentric ear reception pulse rings) turns. |
-| **Two-Step Interactive Process Studio** | `#workspace` | **Step 01 (`Student Response`) → Step 02 (`Rubric & Student Roadmap`)**: switch between Primary (Year 5), Middle (Year 8), and Senior (Year 12) illustrative samples with interactive speech-trace playback, or open **✦ Try Your Own** to evaluate custom text live via `POST /api/evaluate` and test 1-click **✓ Teacher Approve** (`POST /api/overrides` + `localStorage` persistence). |
-| **Platform Capabilities Bento** | `#capabilities` | 4-card architectural bento grid: *(1)* interactive 4-term longitudinal growth sparkline, *(2)* quiet-thinker scored-discourse vs. `0%` bias exclusion lanes, *(3)* cycling 45-second educator approval queue, and *(4)* divergent personalized roadmap bottleneck switcher. |
-| **How It Works — 5-Process Loop** | `#how-it-works` | Right-side 5-node circular orbital loop (**Assess → Understand → Personalize → Practice → Reassess**, always starting deterministically at **01 · Assess** with optional **Auto-Flow**) synced 1:1 with a left-side 5-card 3D stacked physical designer card deck featuring bespoke animated human line-art diagrams, swipe gestures, and arrow-key navigation. |
-| **What We Develop — 8 Core Competencies** | `#competencies` | Left-side interactive list of all 8 communication competencies (2-column grid on tablets, `<select>` picker on phones) synced with a right-side 8-card 3D stacked designer card deck, bespoke animated SVG scenes per competency, K–12 division prompt calibration (`All K–12`, `Primary`, `Middle`, `Senior`), and `Inspect ↑` jump into the hero studio. |
-| **Assessment Integrity & Child Privacy** | `#safeguards` | Warm Espresso-Obsidian specification ledger contrasting **Evaluated Discourse Evidence** against **Hard-Excluded Non-Indicators (`0% Weight`)**, paired with UK GDPR / Children’s Code & India DPDP minor-privacy architecture commitments. |
-| **School Role Workflows** | `#roles` | Purpose-built workflow previews for **Teachers**, **Principals & Heads**, and **Students**, including 1-click downloadable illustrative K–12 cohort CSV export (`parrot-ai-k12-cohort-summary.csv`). |
-| **Institutional Comparison Matrix** | `#comparison` | 3-column comparison contrasting **ESL & Pronunciation Apps**, **Ad-Hoc Classroom Rubrics**, and **Parrot AI** across competency scope, accent/personality neutrality, student roadmaps, educator review speed, and Y1–Y13 continuity. |
-| **Institutional FAQ** | `#faq` | Native accessible `<details>` accordion answering academic leadership, curriculum alignment, teacher oversight, privacy, and demo session questions. |
-| **Book a Demo Session** | `#pilot` | Validated school inquiry form (`POST /api/pilots` with honeypot spam filtering, optional `LEAD_WEBHOOK_URL` forwarding, and offline fallback) generating an instant reference code (`PAI-YYYY-XXXX`), copyable session agenda brief, downloadable `.txt` summary, and 1-click email client launcher. |
+| **Precision Sticky Header** | `#siteHeader` | Collision-proof 3-slot layout, gliding capsule navigation dock (`The Problem` → `What It Does` → `How It Works` → `Core Skills` → `Why Schools Buy`), `Ctrl K` / `⌘ K` quick-jump palette, **Book a School Demo** CTA, and an animated 3-line mobile menu drawer (`≤ 1060px`). |
+| **Hero & Communicating Profiles Duet** | `#top` | Two continuous-line human profiles on each side across all devices, taking alternating `8.6s` speaking (6 cascading burgundy voice waves + articulated jaw) and listening (concentric ear reception rings) turns. |
+| **Visual 4-Activity Studio** | `#workspace` | Switch across **Topic Speaking**, **1-on-1 Interview**, **Group Discussion**, and **Reading & Retell** to inspect **Step 01 (`Student Activity`) → Step 02 (`Personal Report & Plan`)**: 6 animated core skill bars, strength/focus badges, a 3-step personalised improvement plan, voice sample trace, and 1-click **✓ Teacher Approve**. |
+| **The Problem (`WHY`)** | `#why-parrot` | 3 bespoke SVG buyer-pain cards illustrating *(1) High marks, hesitant speakers*, *(2) 1 teacher, 40+ students, no time*, and *(3) No clear proof or action plan for parents*. |
+| **What Parrot AI Does (`WHAT`)** | `#solution` | 4-card interactive bento grid: *(1)* 2×2 real student activity formats, *(2)* interactive personal plan switcher (*Freezes in Interviews*, *Ideas Jump Out of Order*, *Quiet in Group Discussions*), *(3)* 45-second teacher review queue, and *(4)* interactive 4-term growth curve (`Term 1` → `Term 4`). |
+| **How It Works (`HOW`)** | `#how-it-works` | Right-side 5-node circular orbital loop (**01 Activities → 02 Analyse → 03 Report → 04 Improve → 05 Track**, starting deterministically at Step 01 with optional **Auto-Flow**) synced 1:1 with a left-side 5-card 3D stacked designer card deck and animated human line-art diagrams. |
+| **8 Core Skill Parameters** | `#competencies` | Left-side list of all 8 communication skills (**Confidence & Poise, Fluency & Natural Flow, Thinking & Idea Structure, Expression & Tone, Articulation & Clarity, Listening & Interviews, Group Discussion Skills, Writing & Situation Fit**) synced with an 8-card 3D stacked designer deck, grade filters (`All Grades`, `Primary`, `Middle`, `Senior`), and `Preview ↑` studio jump. |
+| **Why Schools Buy (`Buyer ROI`)** | `#roles` | Stakeholder value views defaulting to **Principals & Owners** (with 1-click downloadable sample school CSV report), **Teachers** (class focus groups), and **Students & Parents** (calm private 3-step speaking helper). |
+| **Visual Comparison Matrix** | `#comparison` | Scannable `✓` / `✕` table comparing **English / Grammar Apps**, **Occasional Class Speeches**, and **Parrot AI** across real activities, 8 skills, personalised plans, 45s teacher review, and Grades 1–12 tracking. |
+| **Fairness, Privacy & Quick FAQ** | `#safeguards` / `#faq` | Dark specification ledger (`✓ What We Measure` vs. `× Never Penalised: Regional Accent, Shyness, Camera Face Tracking`), UK GDPR & India DPDP minor-privacy cards, and 4 concise plain-English leadership FAQs. |
+| **Book a School Demo** | `#pilot` | Hardened school demo booking form (`POST /api/pilots` with honeypot filtering, Google Sheets + Gmail Apps Script webhook forwarding, and offline fallback) generating an instant reference (`PAI-YYYY-XXXX`), copyable summary, `.txt` download, and email share link. |
 
 ---
 
-## 3. Pedagogical Rubric & Responsible AI Safeguards
+## 3. Core Communication Skills & Responsible AI Safeguards
 
-- **Eight Core Competencies:** Verbal Expression, Written Communication, Listening & Comprehension, Presentation Skills, Conversational Ability, Critical Thinking & Articulation, Interpersonal Communication, and Communication Adaptability.
-- **Four-Tier Criterion Placement:** `Emerging` → `Developing` → `Proficient` → `Advanced` (never opaque percentage scores without rubric justification).
-- **12-Word Epistemic Sufficiency Guardrail:** Responses under 12 words automatically return `Insufficient Evidence` rather than guessing, prompting a calm student retry.
-- **Personalized Roadmaps (No Rigid Fixed-Week Templates):** Generates individualized improvement roadmaps around each student’s specific bottleneck (e.g., causal sequencing vs. counterpoint framing vs. audience register) and reassesses progress continuously in the loop.
-- **Zero Accent or Personality Bias:** Regional/native accent, voice loudness, speaking speed alone, introversion/extroversion, eye contact, posture, and facial expressions carry **0% scoring weight**. No facial or emotion biometrics are used.
-- **Mandatory Educator Oversight & Synthetic Samples:** All AI assessments remain drafts until teacher-reviewed; all learner records displayed on this public website are clearly labeled synthetic illustrative examples.
+- **Four Multi-Format Student Activities:** Topic Speaking, Guided 1-on-1 Interviews, Collaborative Group Discussions, and Reading & Short Writing.
+- **Eight Core Skill Parameters:** Confidence & Poise, Fluency & Natural Flow, Thinking & Idea Structure, Expression & Tone, Articulation & Clarity, Listening & Interviews, Group Discussion Skills, and Writing & Situation Fit.
+- **Four Clear Growth Levels:** `Emerging` → `Developing` → `Proficient` → `Advanced`.
+- **Short-Sample Retry Protection:** Brief or incomplete recordings withhold unfair low scores and schedule a calm student retry.
+- **Personalised Improvement Plans:** Generates targeted practice steps around each student’s specific gap and tracks progress across follow-up activities in the loop.
+- **Zero Accent or Personality Bias:** Regional/native accent, shyness, voice loudness alone, eye contact, and camera facial expressions carry **0% scoring weight**.
+- **Teacher Oversight & Illustrative Samples:** Teachers review and can edit every report in ~45 seconds; all student profiles shown on the landing page are illustrative synthetic examples.
 
 ---
 

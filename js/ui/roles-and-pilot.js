@@ -61,15 +61,15 @@ function setErr(fieldId, msg) {
 function formatPilotBrief(p) {
   const divs = Array.isArray(p.divisions) ? p.divisions.join("; ") : p.divisions;
   return [
-    `PARROT AI — SCHOOL DEMO SESSION REQUEST (${p.refCode})`,
+    `PARROT AI — SCHOOL DEMO REQUEST (${p.refCode})`,
     "==========================================================",
     `Timestamp:   ${p.createdAt}`,
     `School:      ${p.schoolName} (${p.location})`,
     `Contact:     ${p.contactName} <${p.contactEmail}>`,
-    `Divisions:   ${divs}`,
+    `Grades:      ${divs}`,
     `Curriculum:  ${p.curriculum}`,
-    `Cohort Size: ${p.cohortSize}`,
-    `Objectives:  ${p.objectives || "K-12 communication assessment, personalized student roadmaps & continuous reassessment loop walkthrough."}`,
+    `Students:    ${p.cohortSize}`,
+    `Goals:       ${p.objectives || "Assess student communication (speaking, interviews, group discussions, reading) & generate personalised reports and improvement plans."}`,
   ].join("\n");
 }
 

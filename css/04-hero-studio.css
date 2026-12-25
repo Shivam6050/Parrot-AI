@@ -540,6 +540,115 @@
   transition: width 0.36s var(--ease-spring);
 }
 
+.studio-submeter.is-focus-skill .studio-submeter__meta span:first-child {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.studio-submeter.is-focus-skill .studio-submeter__fill {
+  background: linear-gradient(90deg, #B85D1A 0%, #D4842A 100%);
+}
+
+/* Visual 4-Mode Input Pill Strip inside Step 01 */
+.studio-mode-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.studio-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line-card);
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.studio-mode-chip svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+/* Visual Strength & Focus Summary Pills */
+.studio-summary-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.studio-pill {
+  padding: 0.46rem 0.68rem;
+  border-radius: var(--r-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  border: 1px solid var(--line-card);
+  background: var(--bg-panel);
+  color: var(--ink-900);
+}
+
+.studio-pill--strength {
+  background: rgba(250, 245, 238, 0.92);
+  border-color: rgba(125, 29, 50, 0.22);
+  color: var(--ink-900);
+}
+
+.studio-pill--gap {
+  background: var(--tier-em-bg);
+  border-color: var(--tier-em-bd);
+  color: var(--tier-em-fg);
+}
+
+/* Numbered 3-Step Personal Improvement Plan */
+.studio-plan-box {
+  padding: 0.75rem 0.88rem;
+  background: rgba(244, 228, 231, 0.65);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--r-md);
+}
+
+.studio-plan-box__title {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--brand);
+  margin-bottom: 0.42rem;
+}
+
+.studio-plan-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.34rem;
+}
+
+.studio-plan-step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.42rem;
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: var(--ink-900);
+  line-height: 1.4;
+}
+
+.studio-plan-step__num {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
 .studio-insight-item p {
   margin: 0;
   font-size: 0.86rem;

@@ -401,6 +401,29 @@
   font-weight: 650;
 }
 
+.cmp-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-right: 0.38rem;
+  vertical-align: text-bottom;
+}
+
+.cmp-mark--no {
+  background: var(--bg-well);
+  color: var(--ink-500);
+}
+
+.cmp-mark--yes {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
 /* ==========================================================================
    SECTION 7: FAQ ACCORDION
    ========================================================================== */

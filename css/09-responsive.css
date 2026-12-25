@@ -20,6 +20,9 @@
 
 @media (max-width: 1080px) {
   .bento-7, .bento-5 { grid-column: span 6; }
+  .problem-grid {
+    grid-template-columns: 1fr;
+  }
   .section-head-split,
   .orbital-split,
   .deck-library,
@@ -417,7 +420,9 @@
   #roles .filter-toolbar .sliding-seg {
     grid-template-columns: 1fr;
   }
-  .studio-submeters {
+  .studio-submeters,
+  .studio-summary-pills,
+  .activity-visual-grid {
     grid-template-columns: 1fr;
   }
 }
