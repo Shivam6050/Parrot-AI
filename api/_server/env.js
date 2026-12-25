@@ -8,7 +8,7 @@ const path = require("node:path");
 
 function loadDotEnv() {
   if (process.env.VERCEL) return;
-  const envPath = path.resolve(__dirname, "..", ".env");
+  const envPath = path.resolve(__dirname, "..", "..", ".env");
   if (!fs.existsSync(envPath)) return;
   try {
     const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);

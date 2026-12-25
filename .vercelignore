@@ -6,6 +6,7 @@ parrot.db
 .env
 .env.*
 leads-export.csv
+server.js
 scripts
 .git
 .gitignore

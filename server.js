@@ -4,11 +4,11 @@
    Vercel API:   api/index.js -> exports requestHandler
    ========================================================================== */
 
-require("./server/env");
+require("./api/_server/env");
 const http = require("node:http");
 const { execFile } = require("node:child_process");
-const { requestHandler } = require("./server/router");
-const { evaluateStudentResponse } = require("./server/rubric-engine");
+const { requestHandler } = require("./api/_server/router");
+const { evaluateStudentResponse } = require("./api/_server/rubric-engine");
 
 const DEFAULT_PORT = Number(process.env.PORT) || 4173;
 const HOST = process.env.HOST || "127.0.0.1";

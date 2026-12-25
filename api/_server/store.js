@@ -19,7 +19,7 @@ process.emitWarning = function (warning, ...args) {
   return originalEmitWarning.call(this, warning, ...args);
 };
 
-const ROOT = path.resolve(__dirname, "..");
+const ROOT = path.resolve(__dirname, "..", "..");
 const IS_VERCEL = Boolean(process.env.VERCEL);
 const DB_PATH =
   process.env.DB_PATH ||

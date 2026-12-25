@@ -86,7 +86,7 @@ Shared between `node server.js` (local) and `api/index.js` (Vercel Serverless):
 | `GET` | `/api/pilots` | Lists up to 25 recent demo session inquiries *(fail-closed: requires `Authorization: Bearer <ADMIN_TOKEN>`, minimum 16 chars, constant-time SHA-256 comparison)*. |
 
 ### Security Architecture Summary
-- **Explicit Public Asset Allowlist:** Both `server/router.js` and `vercel.json` enforce a strict allowlist of public frontend assets—requests for `/server.js`, `/server/*`, `/package.json`, `/vercel.json`, `/*.db*`, `/.env*`, or `/.git/*` are hard-blocked (`404`).
+- **Explicit Public Asset Allowlist & Private Serverless Bundling:** Backend modules live inside Vercel’s private `api/_server/` directory (never exposed as static files or public endpoints by Vercel), `server.js` and `scripts/` are excluded via `.vercelignore`, and `api/_server/router.js` enforces an explicit 29-file public frontend allowlist (`404` on all internal files).
 - **Fail-Closed Zero-Trust Data Access:** Every data-reading API endpoint (`GET /api/pilots`, `GET /api/evaluations/recent`, `GET /api/overrides`, and `/api/health` telemetry) denies access (`401`) unless a strong `ADMIN_TOKEN` (`>= 16` chars) is configured and supplied via `Authorization: Bearer <ADMIN_TOKEN>`.
 - **CSRF, XSS & Injection Defense:** Mutating `POST` routes enforce `Content-Type: application/json` plus `Origin` and `Sec-Fetch-Site` validation; JSON parsing strips `__proto__` / `constructor` / `prototype`; dynamic UI outputs (`showToast`, discourse highlights, sub-meters) use pure DOM text nodes (`.textContent`); and SQLite runs with `PRAGMA trusted_schema = OFF`, `PRAGMA secure_delete = ON`, `0600` file permissions, and parameterized statements exclusively.
 - **Strict Browser Isolation Headers:** Serves `Content-Security-Policy` (`default-src 'none'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'`), `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, and locked-down `Permissions-Policy`.
@@ -157,19 +157,19 @@ Parrot AI/
 │       ├── competency-deck.js        # 8-competency 3D card deck, division filter & Inspect jump
 │       └── roles-and-pilot.js        # Role tabs, cohort CSV export & Book-a-Demo-Session form
 │
-├── server/                           # Shared Node.js backend modules
-│   ├── env.js                        # Zero-dependency local .env loader
-│   ├── store.js                      # Built-in node:sqlite (parrot.db locally, /tmp on Vercel) + fallback
-│   ├── rubric-engine.js              # Criterion-referenced discourse marker evaluator
-│   └── router.js                     # Zero-trust /api/* JSON endpoints + allowlisted static server
+├── api/                              # Vercel Serverless Entry & Private Backend Modules
+│   ├── index.js                      # 3-line Vercel serverless function entry point
+│   └── _server/                      # Private backend modules (never exposed publicly by Vercel CDN)
+│       ├── env.js                    # Zero-dependency local .env loader
+│       ├── store.js                  # Built-in node:sqlite (parrot.db locally, /tmp on Vercel) + fallback
+│       ├── rubric-engine.js          # Criterion-referenced discourse marker evaluator
+│       └── router.js                 # Zero-trust /api/* JSON endpoints + allowlisted static server
 │
 ├── scripts/                          # Admin-only utilities (excluded from Vercel CDN via .vercelignore)
 │   ├── check-leads.js                # Method 2 Admin CLI lead inspector & CSV exporter
 │   └── google-sheets-webhook.gs      # Method 1 Google Sheets + Gmail Apps Script webhook
 │
-├── server.js                         # Local HTTP server entry point (port 4173)
-└── api/
-    └── index.js                      # Vercel serverless function entry point
+└── server.js                         # Local HTTP server entry point (excluded from Vercel CDN)
 ```
 
 ### Quick Lookup: Where to Make Common Edits
@@ -184,8 +184,8 @@ Parrot AI/
 | Edit the 5 "How It Works" loop cards | `js/data/process-phases.js` |
 | Update animated SVG diagrams inside the process or competency cards | `js/diagrams/card-diagrams.js` |
 | Adjust tablet or mobile responsive rules | `css/09-responsive.css` |
-| Modify live rubric evaluation scoring markers | `server/rubric-engine.js` |
-| Modify `/api/*` validation or add database integrations | `server/router.js` + `server/store.js` |
+| Modify live rubric evaluation scoring markers | `api/_server/rubric-engine.js` |
+| Modify `/api/*` validation or add database integrations | `api/_server/router.js` + `api/_server/store.js` |
 
 ---
 

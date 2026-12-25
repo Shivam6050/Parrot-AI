@@ -7,7 +7,7 @@
    Reads ADMIN_TOKEN and PARROT_LIVE_URL automatically from `.env` or environment.
    ========================================================================== */
 
-require("../server/env");
+require("../api/_server/env");
 const fs = require("node:fs");
 const path = require("node:path");
 
