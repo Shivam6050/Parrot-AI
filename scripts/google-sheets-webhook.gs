@@ -1,26 +1,29 @@
 /**
  * ============================================================================
  * PARROT AI — Secure Google Sheets + Instant Gmail Notification Webhook
+ * Spreadsheet: Parrot AI — Demo Session Leads
+ * Spreadsheet URL: https://docs.google.com/spreadsheets/d/18hP3-QDjguuoU8WhgE8LqS_Fcq2InFU7nJ0CnP-PJq8/edit
  * ============================================================================
  * HOW TO DEPLOY (100% Free):
- * 1. Create a private Google Sheet in your Google Drive.
- * 2. Open Extensions -> Apps Script, paste this entire file, and update:
- *      - NOTIFY_EMAIL (your email address)
- *      - WEBHOOK_SECRET (must match LEAD_WEBHOOK_SECRET in Vercel / .env)
- * 3. Click Deploy -> New deployment -> Select type: "Web app":
+ * 1. Open the Google Sheet above -> Extensions -> Apps Script.
+ * 2. Paste this entire file into Code.gs and click Save.
+ * 3. (Recommended) Set your shared webhook secret in Apps Script:
+ *      Project Settings (gear icon) -> Script Properties -> Add script property:
+ *      Property: WEBHOOK_SECRET   |   Value: <same as LEAD_WEBHOOK_SECRET in .env & Vercel>
+ * 4. Click Deploy -> New deployment -> Select type: "Web app":
  *      - Execute as: "Me"
  *      - Who has access: "Anyone"
- * 4. Copy the https://script.google.com/macros/s/.../exec URL and add it as
- *    LEAD_WEBHOOK_URL in Vercel (Settings -> Environment Variables) and `.env`.
+ * 5. Copy the https://script.google.com/macros/s/.../exec URL and paste it as
+ *    LEAD_WEBHOOK_URL in `.env` and Vercel (Settings -> Environment Variables).
  * ============================================================================
  */
 
-const NOTIFY_EMAIL = "YOUR_EMAIL@gmail.com";
-const WEBHOOK_SECRET = "Replace_With_A_Strong_Webhook_Secret_2026!";
+const SPREADSHEET_ID = "18hP3-QDjguuoU8WhgE8LqS_Fcq2InFU7nJ0CnP-PJq8";
+const NOTIFY_EMAIL = "60shivam50@gmail.com";
+const FALLBACK_WEBHOOK_SECRET = "";
 
 function sanitizeSheetCell(val) {
   const s = String(val === undefined || val === null ? "" : val).trim();
-  // Neutralize spreadsheet formula execution if any value begins with =, +, -, @
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
@@ -36,16 +39,20 @@ function doPost(e) {
     }
 
     const data = JSON.parse(e.postData.contents);
+    const configuredSecret =
+      PropertiesService.getScriptProperties().getProperty("WEBHOOK_SECRET") ||
+      FALLBACK_WEBHOOK_SECRET;
 
-    // Verify shared secret so unauthorized callers cannot write fake rows or trigger emails
-    if (WEBHOOK_SECRET && data.secret !== WEBHOOK_SECRET) {
+    if (configuredSecret && data.secret !== configuredSecret) {
       return jsonResponse({ ok: false, error: "Unauthorized" });
     }
 
     const p = data.pilot || {};
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const ss = SPREADSHEET_ID
+      ? SpreadsheetApp.openById(SPREADSHEET_ID)
+      : SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheets()[0];
 
-    // Auto-create header row on first submission if sheet is blank
     if (sheet.getLastRow() === 0) {
       sheet.appendRow([
         "Timestamp (UTC)",
@@ -79,7 +86,7 @@ function doPost(e) {
       sanitizeSheetCell(p.objectives),
     ]);
 
-    if (NOTIFY_EMAIL && NOTIFY_EMAIL !== "YOUR_EMAIL@gmail.com") {
+    if (NOTIFY_EMAIL) {
       const emailBody = [
         "New Parrot AI Institutional Demo Session Request",
         "================================================",
@@ -93,6 +100,8 @@ function doPost(e) {
         "Curriculum:  " + (p.curriculum || ""),
         "Cohort Size: " + (p.cohortSize || ""),
         "Objectives:  " + (p.objectives || "(None specified)"),
+        "",
+        "Google Sheet: https://docs.google.com/spreadsheets/d/" + SPREADSHEET_ID + "/edit",
       ].join("\n");
 
       MailApp.sendEmail({
