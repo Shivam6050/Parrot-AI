@@ -265,7 +265,10 @@ if (studioApproveBtn) {
     try {
       await fetch("/api/overrides", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Parrot-Client": "web-v1",
+        },
         body: JSON.stringify({
           studentKey: overrideKey,
           competency: compName,
@@ -459,7 +462,10 @@ async function runLiveEvaluation(notify = true) {
   try {
     const res = await fetch("/api/evaluate", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Parrot-Client": "web-v1",
+      },
       body: JSON.stringify({
         division: state.division,
         promptTitle: "Student Explanation Sample",

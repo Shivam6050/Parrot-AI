@@ -261,7 +261,7 @@ function renderCmdList(q = "") {
     (c) => !query || c.label.toLowerCase().includes(query) || c.tag.toLowerCase().includes(query)
   );
   activeCmdIdx = 0;
-  cmdResults.innerHTML = "";
+  cmdResults.textContent = "";
 
   if (filteredCmds.length === 0) {
     const emptyLi = document.createElement("li");
@@ -277,7 +277,15 @@ function renderCmdList(q = "") {
     btn.type = "button";
     btn.className = `cmd-btn${idx === 0 ? " is-active" : ""}`;
     btn.setAttribute("aria-selected", String(idx === 0));
-    btn.innerHTML = `<span>${item.label}</span><span class="cmd-btn__tag">${item.tag}</span>`;
+
+    const labelSpan = document.createElement("span");
+    labelSpan.textContent = item.label;
+    const tagSpan = document.createElement("span");
+    tagSpan.className = "cmd-btn__tag";
+    tagSpan.textContent = item.tag;
+    btn.appendChild(labelSpan);
+    btn.appendChild(tagSpan);
+
     btn.addEventListener("pointerenter", () => {
       activeCmdIdx = idx;
       syncActiveCmdHighlight();

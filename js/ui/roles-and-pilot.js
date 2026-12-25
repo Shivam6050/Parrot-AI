@@ -143,7 +143,10 @@ if (pilotForm) {
     try {
       const res = await fetch("/api/pilots", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Parrot-Client": "web-v1",
+        },
         body: JSON.stringify({
           schoolName,
           schoolLocation,

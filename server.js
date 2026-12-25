@@ -15,6 +15,12 @@ const HOST = process.env.HOST || "127.0.0.1";
 
 const server = http.createServer(requestHandler);
 
+// Hardened HTTP socket & header timeouts against Slowloris / connection exhaustion
+server.headersTimeout = 12_000;
+server.requestTimeout = 15_000;
+server.keepAliveTimeout = 5_000;
+server.maxHeadersCount = 64;
+
 function startServer(port, attemptsLeft = 5) {
   const onError = (err) => {
     if (err && err.code === "EADDRINUSE") {

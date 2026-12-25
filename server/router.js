@@ -11,9 +11,10 @@
    ========================================================================== */
 
 const fs = require("node:fs");
+const net = require("node:net");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { store, ROOT } = require("./store");
+const { store, ROOT, IS_VERCEL } = require("./store");
 const { evaluateStudentResponse } = require("./rubric-engine");
 
 const MIME_TYPES = {
@@ -111,11 +112,21 @@ const RATE_HMAC_SECRET = crypto.randomBytes(32);
 const rateBuckets = new Map();
 
 function getHashedClientKey(req, bucketName) {
-  const xff = req.headers && req.headers["x-forwarded-for"];
-  const rawIp =
-    typeof xff === "string" && xff.trim()
-      ? xff.split(",")[0].trim()
-      : (req.socket && req.socket.remoteAddress) || "127.0.0.1";
+  let rawIp = (req.socket && req.socket.remoteAddress) || "127.0.0.1";
+  // Only trust proxy-injected IP headers on Vercel's edge or when TRUST_PROXY=1 is explicitly configured
+  if (IS_VERCEL) {
+    const vercelIp =
+      (req.headers && req.headers["x-real-ip"]) ||
+      (req.headers && req.headers["x-vercel-forwarded-for"]);
+    if (typeof vercelIp === "string" && vercelIp.trim()) {
+      rawIp = vercelIp.split(",")[0].trim();
+    }
+  } else if (process.env.TRUST_PROXY === "1") {
+    const xff = req.headers && req.headers["x-forwarded-for"];
+    if (typeof xff === "string" && xff.trim()) {
+      rawIp = xff.split(",")[0].trim();
+    }
+  }
   const digest = crypto.createHmac("sha256", RATE_HMAC_SECRET).update(`${bucketName}:${rawIp}`).digest("hex");
   return digest.slice(0, 32);
 }
@@ -166,20 +177,38 @@ function verifySameOriginJsonPost(req) {
   if (!ct.includes("application/json")) {
     return { ok: false, status: 415, error: "Content-Type must be application/json." };
   }
+  // Custom header requirement forces browsers into CORS preflight, blocking cross-origin POSTs before transmission
+  const clientHeader = String((req.headers && req.headers["x-parrot-client"]) || "").trim();
+  if (clientHeader !== "web-v1") {
+    return { ok: false, status: 403, error: "Missing required client verification header." };
+  }
   const secFetchSite = String((req.headers && req.headers["sec-fetch-site"]) || "").toLowerCase();
   if (secFetchSite && secFetchSite !== "same-origin" && secFetchSite !== "none") {
     return { ok: false, status: 403, error: "Cross-site requests are not permitted." };
   }
+  const rawHost = String((req.headers && req.headers.host) || "").trim().toLowerCase();
+  if (rawHost && !/^[a-z0-9.-]+(?::\d{1,5})?$/.test(rawHost)) {
+    return { ok: false, status: 400, error: "Malformed Host header." };
+  }
   const origin = req.headers && req.headers.origin;
-  const host = req.headers && req.headers.host;
-  if (origin && host) {
+  const referer = req.headers && req.headers.referer;
+  if (origin && rawHost) {
     try {
       const originHost = new URL(origin).host.toLowerCase();
-      if (originHost !== String(host).toLowerCase()) {
+      if (originHost !== rawHost) {
         return { ok: false, status: 403, error: "Origin mismatch." };
       }
     } catch (_e) {
       return { ok: false, status: 403, error: "Invalid Origin header." };
+    }
+  } else if (referer && rawHost) {
+    try {
+      const refererHost = new URL(referer).host.toLowerCase();
+      if (refererHost !== rawHost) {
+        return { ok: false, status: 403, error: "Referer origin mismatch." };
+      }
+    } catch (_e) {
+      return { ok: false, status: 403, error: "Invalid Referer header." };
     }
   }
   return { ok: true };
@@ -261,18 +290,28 @@ function readJsonBody(req, maxBytes = 16384) {
   });
 }
 
-/* SSRF-Safe HTTPS-Only Outbound Lead Webhook */
+/* SSRF-Safe HTTPS-Only Outbound Lead Webhook (Public DNS Domains on Port 443 Exclusively) */
 function isSafeHttpsWebhook(rawUrl) {
   try {
     const u = new URL(rawUrl);
     if (u.protocol !== "https:") return false;
+    if (u.username || u.password) return false;
+    if (u.port && u.port !== "443") return false;
     const h = u.hostname.toLowerCase();
     if (
+      !h ||
+      !h.includes(".") ||
+      h.startsWith("[") ||
+      net.isIP(h) !== 0 ||
+      /^[0-9.]+$/.test(h) ||
+      /^0x[0-9a-f]+$/i.test(h) ||
       h === "localhost" ||
+      h.endsWith(".localhost") ||
       h.endsWith(".local") ||
       h.endsWith(".internal") ||
-      /^(?:127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(h) ||
-      h === "[::1]"
+      h.endsWith(".lan") ||
+      h.endsWith(".home") ||
+      h.endsWith(".corp")
     ) {
       return false;
     }
@@ -326,7 +365,7 @@ function serve404(res, asHtml = false) {
   res.end("Not found");
 }
 
-async function requestHandler(req, res) {
+async function requestHandlerInner(req, res) {
   const rawUrl = String(req.url || "/");
   if (rawUrl.length > 1024) {
     return sendJson(res, 414, { ok: false, error: "Request URI too long." });
@@ -334,7 +373,8 @@ async function requestHandler(req, res) {
 
   let parsedUrl;
   try {
-    parsedUrl = new URL(rawUrl, `http://${(req.headers && req.headers.host) || "127.0.0.1"}`);
+    // Fixed constant authority prevents Host header injection from influencing URL parsing
+    parsedUrl = new URL(rawUrl, "http://parrot.internal");
   } catch (_e) {
     return sendJson(res, 400, { ok: false, error: "Malformed request URL." });
   }
@@ -596,6 +636,18 @@ async function requestHandler(req, res) {
       res.end(method === "HEAD" ? undefined : data);
     });
   });
+}
+
+async function requestHandler(req, res) {
+  try {
+    await requestHandlerInner(req, res);
+  } catch (_unexpected) {
+    if (!res.headersSent) {
+      sendJson(res, 500, { ok: false, error: "Internal server error." });
+    } else if (!res.writableEnded) {
+      res.end();
+    }
+  }
 }
 
 module.exports = {
