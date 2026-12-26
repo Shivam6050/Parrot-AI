@@ -84,7 +84,7 @@ export const ACTIVITY_MODES = {
     spokenPlain:
       "Building on Kabir's point about teamwork, projects teach real planning. However, keeping twenty minutes of quiet individual practice ensures core basics stay strong.",
     quoteHtml:
-      "<span class=\"quote-ts\">[00:19]</span> “<mark>Building on Kabir’s teamwork point,</mark> projects build planning—<span class=\"quote-ts\">[00:44]</span> <mark>however, 20 minutes of quiet practice</mark> keeps core basics strong.”",
+      "<span class=\"quote-ts\">[00:19]</span> “<mark>Building on Kabir’s teamwork point,</mark> projects build planning — <span class=\"quote-ts\">[00:44]</span> <mark>however, 20 minutes of quiet practice</mark> keeps core basics strong.”",
     duration: "1:12",
     seconds: 72,
     compIndex: 6,
@@ -127,8 +127,8 @@ export const ACTIVITY_MODES = {
       { name: "Confidence", pct: 78, tier: "Proficient" },
       { name: "Fluency", pct: 84, tier: "Proficient" },
       { name: "Thinking", pct: 56, tier: "Developing", focus: true },
-      { name: "Expression", pct: 76, tier: "Proficient" },
-      { name: "Articulation", pct: 80, tier: "Proficient" },
+      { name: "Expression", pct: 64, tier: "Developing" },
+      { name: "Articulation", pct: 62, tier: "Developing" },
       { name: "Listening", pct: 78, tier: "Proficient" },
     ],
     planSteps: [

@@ -215,11 +215,11 @@
 
 .bento-tile {
   border-radius: 20px;
-  padding: 1.75rem;
+  padding: 1.55rem 1.65rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.4rem;
+  justify-content: flex-start;
+  gap: 1.05rem;
 }
 
 .bento-7 { grid-column: span 7; }

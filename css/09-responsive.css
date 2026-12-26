@@ -60,6 +60,8 @@
     top: calc(100% + 0.55rem);
     left: var(--gutter);
     right: var(--gutter);
+    width: calc(100% - (2 * var(--gutter)));
+    justify-self: stretch;
     max-height: calc(100dvh - 5.3rem);
     overflow-y: auto;
     background: rgba(248, 241, 232, 0.98);
@@ -208,6 +210,22 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
+  .report-modal-topbar {
+    padding: 0.72rem 0.95rem;
+    gap: 0.55rem;
+  }
+  .report-modal-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    min-width: 0;
+    flex: 1;
+  }
+  #closeSampleReportBtn {
+    margin-left: auto;
+    flex-shrink: 0;
+    padding: 0.34rem 0.66rem;
+    font-size: 0.75rem;
+  }
   #roles .filter-toolbar .sliding-seg,
   .report-modal-topbar .sliding-seg {
     display: grid;
@@ -216,6 +234,7 @@
   }
   .report-modal-topbar .sliding-seg {
     order: 3;
+    flex: 1 0 100%;
   }
   .role-lbl-full {
     display: none;
@@ -332,18 +351,19 @@
     bottom: 0.85rem;
     max-width: none;
   }
-  /* Keep both communicating faces on each side on phones, scaled down cleanly */
+  /* Keep both communicating faces on each side on phones, flanking the narrower top H1 */
   .hero__container {
     padding-inline: 0.65rem;
   }
   .hero__stage-duet {
-    grid-template-columns: clamp(54px, 15.5vw, 82px) minmax(0, 1fr) clamp(54px, 15.5vw, 82px);
-    align-items: center;
-    gap: 0.3rem;
+    grid-template-columns: clamp(50px, 14.5vw, 76px) minmax(0, 1fr) clamp(50px, 14.5vw, 76px);
+    align-items: start;
+    gap: 0.35rem;
     margin-bottom: 1.75rem;
   }
   .comm-figure {
-    padding-top: 0;
+    padding-top: 1.75rem;
+    opacity: 0.88;
   }
   .comm-line--profile {
     stroke-width: 1.35px;

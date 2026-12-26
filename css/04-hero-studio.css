@@ -230,8 +230,8 @@
 .studio-card__body {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: flex-start;
+  gap: 1.05rem;
   flex: 1;
 }
 
@@ -264,12 +264,12 @@
 
 .studio-quote {
   margin: 0;
-  padding: 0.15rem 0 0.15rem 1rem;
-  background: transparent;
-  border: none;
-  border-left: 2px solid var(--brand);
-  border-radius: 0;
-  font-size: 0.95rem;
+  padding: 0.88rem 1rem;
+  background: rgba(244, 235, 224, 0.5);
+  border: 1px solid rgba(28, 20, 12, 0.05);
+  border-left: 2.5px solid var(--brand);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.94rem;
   line-height: 1.65;
   color: var(--ink-700);
 }
@@ -294,6 +294,7 @@
 
 /* Compact Voice Trace Bar */
 .studio-audio-strip {
+  margin-top: auto;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -416,6 +417,8 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 0.24rem;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .studio-meter {
@@ -431,6 +434,7 @@
   font-weight: 600;
   color: var(--ink-400);
   letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .studio-meter__dot {
@@ -486,8 +490,14 @@
   color: var(--ink-500);
 }
 
-.studio-submeter.is-focus-skill .studio-submeter__meta span:last-child {
+.studio-submeter.is-focus-skill .studio-submeter__meta span:last-child,
+.studio-submeter[data-skill-tier="Developing"] .studio-submeter__meta span:last-child,
+.studio-submeter[data-skill-tier="Emerging"] .studio-submeter__meta span:last-child {
   color: var(--tier-em-fg);
+}
+
+.studio-submeter[data-skill-tier="Advanced"] .studio-submeter__meta span:last-child {
+  color: var(--tier-adv-fg);
 }
 
 .studio-submeter__track {
@@ -510,8 +520,14 @@
   font-weight: 700;
 }
 
-.studio-submeter.is-focus-skill .studio-submeter__fill {
+.studio-submeter.is-focus-skill .studio-submeter__fill,
+.studio-submeter[data-skill-tier="Developing"] .studio-submeter__fill,
+.studio-submeter[data-skill-tier="Emerging"] .studio-submeter__fill {
   background: linear-gradient(90deg, #B85D1A 0%, #D4842A 100%);
+}
+
+.studio-submeter[data-skill-tier="Advanced"] .studio-submeter__fill {
+  background: linear-gradient(90deg, #58122E 0%, #871F3A 100%);
 }
 
 /* Dynamic Skill Focus Badge When Jumping From 8 Core Skills Deck */

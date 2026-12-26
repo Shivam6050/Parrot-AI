@@ -256,6 +256,7 @@ export function initStudioEvaluator() {
         const tierText = sk.tier || pctToTierLabel(pct);
         const row = document.createElement("div");
         row.className = `studio-submeter${sk.focus ? " is-focus-skill" : ""}`;
+        row.setAttribute("data-skill-tier", tierText);
 
         const meta = document.createElement("div");
         meta.className = "studio-submeter__meta";
@@ -286,6 +287,7 @@ export function initStudioEvaluator() {
       const tierText = sk.tier || pctToTierLabel(pct);
       const el = skillRowEls[idx];
       el.row.classList.toggle("is-focus-skill", Boolean(sk.focus));
+      el.row.setAttribute("data-skill-tier", tierText);
       el.nameSpan.textContent = sk.name;
       el.pctSpan.textContent = tierText;
       el.fill.style.width = `${pct}%`;

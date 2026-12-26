@@ -275,7 +275,11 @@
   color: var(--ink-900);
 }
 
-.kpi-tile__lbl { font-size: 0.73rem; color: var(--ink-500); }
+.kpi-tile__lbl {
+  font-size: 0.71rem;
+  color: var(--ink-500);
+  white-space: nowrap;
+}
 
 .cohort-bars { display: grid; gap: 0.72rem; }
 
@@ -372,6 +376,27 @@
 .comparison-shell {
   padding: 0;
   border-radius: 20px;
+}
+
+.comparison-swipe-hint {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.52rem 1rem;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--line-grid);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+@media (max-width: 760px) {
+  .comparison-swipe-hint {
+    display: flex;
+  }
 }
 
 .comparison-scroll {
@@ -567,7 +592,7 @@
 .pilot-steps {
   position: relative;
   list-style: none;
-  padding: 0 0 0 1.15rem;
+  padding: 0 0 0 1.25rem;
   margin: 1.65rem 0;
   display: grid;
   gap: 0.85rem;
@@ -584,7 +609,7 @@
 .pilot-step-card::after {
   content: "";
   position: absolute;
-  left: -1.46rem;
+  left: calc(-1.25rem - 6px);
   top: 1.38rem;
   width: 9px;
   height: 9px;
@@ -867,8 +892,9 @@
   width: 100%;
   max-width: 780px;
   max-height: 92dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--bg-card);
   border: 1px solid var(--line-card);
   border-radius: 22px;
@@ -877,16 +903,13 @@
 }
 
 .report-modal-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 4;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.85rem 1.35rem;
-  background: rgba(248, 241, 232, 0.95);
-  backdrop-filter: blur(14px);
+  background: rgba(248, 241, 232, 0.96);
   border-bottom: 1px solid var(--line-grid);
   flex-wrap: wrap;
 }
@@ -907,6 +930,10 @@
   padding: clamp(1.15rem, 2.5vw, 1.65rem);
   display: grid;
   gap: 1.05rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .report-header-box {
@@ -1040,6 +1067,7 @@
 }
 
 .report-modal-footer {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1087,6 +1115,9 @@
     max-width: 100% !important;
     box-shadow: none !important;
     border: 1px solid #D8C7B2 !important;
+  }
+  #sampleReportModal:not([hidden]) .report-sheet {
+    overflow: visible !important;
   }
   #sampleReportModal:not([hidden]) .report-modal-topbar,
   #sampleReportModal:not([hidden]) .report-modal-footer {

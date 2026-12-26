@@ -115,7 +115,11 @@ export function initNavigation({
     })
     .filter(Boolean);
 
+  const safeguardsSec = document.getElementById("safeguards");
+  const pilotSec = document.getElementById("pilot");
   let isDesktopNav = window.innerWidth > 1060;
+  let desktopSpyEndTop = Infinity;
+  let mobileSpyEndTop = Infinity;
 
   function refreshScrollSpyMetrics() {
     const scrollY = window.scrollY || 0;
@@ -123,15 +127,24 @@ export function initNavigation({
     for (const item of spyTargets) {
       item.top = item.sec.getBoundingClientRect().top + scrollY;
     }
+    desktopSpyEndTop = safeguardsSec
+      ? safeguardsSec.getBoundingClientRect().top + scrollY
+      : Infinity;
+    mobileSpyEndTop = pilotSec
+      ? pilotSec.getBoundingClientRect().top + scrollY
+      : Infinity;
   }
 
   function updateScrollSpy(scrollY = window.scrollY || 0) {
     const triggerLine = scrollY + 165;
+    const endBoundary = isDesktopNav ? desktopSpyEndTop : mobileSpyEndTop;
     let activeItem = null;
-    for (const item of spyTargets) {
-      if (isDesktopNav && item.link.classList.contains("site-nav__link--drawer-only")) continue;
-      if (item.top <= triggerLine) {
-        activeItem = item;
+    if (triggerLine < endBoundary) {
+      for (const item of spyTargets) {
+        if (isDesktopNav && item.link.classList.contains("site-nav__link--drawer-only")) continue;
+        if (item.top <= triggerLine) {
+          activeItem = item;
+        }
       }
     }
     let changed = false;

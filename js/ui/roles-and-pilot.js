@@ -302,14 +302,16 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
       reportSkillsGrid.textContent = "";
       reportSkillEls.length = 0;
       r.skills.forEach((sk) => {
+        const tierText = sk.tier || pctToTierLabel(sk.pct);
         const row = document.createElement("div");
         row.className = `studio-submeter${sk.focus ? " is-focus-skill" : ""}`;
+        row.setAttribute("data-skill-tier", tierText);
         const meta = document.createElement("div");
         meta.className = "studio-submeter__meta";
         const nSpan = document.createElement("span");
         nSpan.textContent = sk.name;
         const pSpan = document.createElement("span");
-        pSpan.textContent = sk.tier || pctToTierLabel(sk.pct);
+        pSpan.textContent = tierText;
         meta.appendChild(nSpan);
         meta.appendChild(pSpan);
 
@@ -327,10 +329,12 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
       });
     } else {
       r.skills.forEach((sk, i) => {
+        const tierText = sk.tier || pctToTierLabel(sk.pct);
         const el = reportSkillEls[i];
         el.row.classList.toggle("is-focus-skill", Boolean(sk.focus));
+        el.row.setAttribute("data-skill-tier", tierText);
         el.nSpan.textContent = sk.name;
-        el.pSpan.textContent = sk.tier || pctToTierLabel(sk.pct);
+        el.pSpan.textContent = tierText;
         el.fill.style.width = `${sk.pct}%`;
       });
     }

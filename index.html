@@ -472,8 +472,8 @@
                   </blockquote>
 
                   <div class="studio-audio-strip">
-                    <button type="button" class="studio-play-btn" id="studioTraceBtn" aria-label="Play simulated student activity sample">
-                      <span id="studioTraceIcon">▶</span>
+                    <button type="button" class="studio-play-btn" id="studioTraceBtn">
+                      <span id="studioTraceIcon" aria-hidden="true">▶</span>
                       <span id="studioTraceLabel">Play Sample</span>
                     </button>
                     <div class="studio-mini-wave" id="studioMiniWave" aria-hidden="true"></div>
@@ -509,7 +509,7 @@
                     <span class="studio-focus-tag" id="studioFocusSkillBadge" hidden></span>
                   </div>
                   <div class="studio-meter-wrap">
-                    <div class="studio-meter" id="studioTierDots" aria-label="4-level skill meter">
+                    <div class="studio-meter" id="studioTierDots" aria-hidden="true">
                       <span class="studio-meter__dot is-on"></span>
                       <span class="studio-meter__dot is-on"></span>
                       <span class="studio-meter__dot is-on"></span>
@@ -522,27 +522,27 @@
                 <div class="studio-insight-list">
                   <!-- 6 Visual Core Skill Parameter Bars (SSR Pre-Rendered to Prevent Above-the-Fold CLS) -->
                   <div class="studio-submeters" id="studioSkillsBars" aria-label="Core communication skill parameters">
-                    <div class="studio-submeter">
+                    <div class="studio-submeter" data-skill-tier="Proficient">
                       <div class="studio-submeter__meta"><span>Confidence</span><span>Proficient</span></div>
                       <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 84%;"></span></div>
                     </div>
-                    <div class="studio-submeter">
+                    <div class="studio-submeter" data-skill-tier="Proficient">
                       <div class="studio-submeter__meta"><span>Fluency</span><span>Proficient</span></div>
                       <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 82%;"></span></div>
                     </div>
-                    <div class="studio-submeter is-focus-skill">
+                    <div class="studio-submeter is-focus-skill" data-skill-tier="Developing">
                       <div class="studio-submeter__meta"><span>Thinking</span><span>Developing</span></div>
                       <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 58%;"></span></div>
                     </div>
-                    <div class="studio-submeter">
+                    <div class="studio-submeter" data-skill-tier="Advanced">
                       <div class="studio-submeter__meta"><span>Expression</span><span>Advanced</span></div>
                       <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 90%;"></span></div>
                     </div>
-                    <div class="studio-submeter">
+                    <div class="studio-submeter" data-skill-tier="Proficient">
                       <div class="studio-submeter__meta"><span>Articulation</span><span>Proficient</span></div>
                       <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 78%;"></span></div>
                     </div>
-                    <div class="studio-submeter">
+                    <div class="studio-submeter" data-skill-tier="Proficient">
                       <div class="studio-submeter__meta"><span>Listening</span><span>Proficient</span></div>
                       <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 80%;"></span></div>
                     </div>
@@ -1116,7 +1116,7 @@
                     <span class="btn__icon-shift" aria-hidden="true">→</span>
                   </a>
                   <button type="button" class="btn btn--light btn--sm" id="openSampleReportLeaderBtn">
-                    View Sample Student Report
+                    Sample Report ↗
                   </button>
                   <button type="button" class="btn btn--light btn--sm" id="downloadCohortCsvBtn">
                     School CSV
@@ -1127,15 +1127,15 @@
                 <div class="kpi-strip">
                   <div class="kpi-tile">
                     <span class="kpi-tile__num">4 Formats</span>
-                    <span class="kpi-tile__lbl">Speak · Interview · GD · Read</span>
+                    <span class="kpi-tile__lbl">Speak · Interview · GD · Text</span>
                   </div>
                   <div class="kpi-tile">
                     <span class="kpi-tile__num">8 Skills</span>
-                    <span class="kpi-tile__lbl">Core Parameters Checked</span>
+                    <span class="kpi-tile__lbl">Core Skill Parameters</span>
                   </div>
                   <div class="kpi-tile">
                     <span class="kpi-tile__num">~45 sec</span>
-                    <span class="kpi-tile__lbl">Teacher Review &amp; Sign-Off</span>
+                    <span class="kpi-tile__lbl">Teacher Review Time</span>
                   </div>
                 </div>
                 <div class="workflow-mock-head" style="margin-bottom: 0.55rem;">
@@ -1290,6 +1290,10 @@
         </div>
 
         <div class="elevated-card comparison-shell" data-reveal style="--delay: 60ms;">
+          <div class="comparison-swipe-hint" aria-hidden="true">
+            <span>Swipe table to compare Parrot AI</span>
+            <span>→</span>
+          </div>
           <div class="comparison-scroll" tabindex="0" role="region" aria-label="Comparison of Parrot AI against English apps and occasional class speeches">
             <table class="comparison-table">
               <thead>
@@ -1543,15 +1547,15 @@
                 <div class="check-group" role="group" aria-labelledby="divGroupLabel">
                   <label class="check-chip">
                     <input type="checkbox" name="divisions" value="Primary (Grades 1–5)" />
-                    <span>Primary (Grades 1–5)</span>
+                    <span>Primary (1–5)</span>
                   </label>
                   <label class="check-chip">
                     <input type="checkbox" name="divisions" value="Middle (Grades 6–8)" checked />
-                    <span>Middle (Grades 6–8)</span>
+                    <span>Middle (6–8)</span>
                   </label>
                   <label class="check-chip">
                     <input type="checkbox" name="divisions" value="Senior (Grades 9–12)" />
-                    <span>Senior (Grades 9–12)</span>
+                    <span>Senior (9–12)</span>
                   </label>
                 </div>
                 <span class="field-err" id="err-divisions" aria-live="polite"></span>
@@ -1625,8 +1629,11 @@
   <div class="modal-backdrop" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="Quick navigation">
     <div class="modal-card">
       <div class="cmd-header">
-        <span style="color: var(--ink-400); font-family: var(--font-mono);">⌘</span>
-        <input type="text" class="cmd-input" id="cmdInput" placeholder="Preview speaking, interviews, GD, 8 core skills, or book a school demo..." autocomplete="off" />
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-400)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to activities, 8 skills, sample report, or demo..." autocomplete="off" />
         <button type="button" class="btn btn--light btn--sm" id="closeCmdBtn">Esc</button>
       </div>
       <ul class="cmd-results" id="cmdResults"></ul>

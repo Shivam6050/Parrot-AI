@@ -32,7 +32,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   gap: clamp(1.6rem, 3.8vw, 4rem);
-  align-items: center;
+  align-items: start;
   max-width: 1140px;
   margin-inline: auto;
 }
@@ -69,13 +69,12 @@
 
 .deck-heading-btn[aria-selected="true"] {
   background: linear-gradient(180deg, #25201D 0%, #151311 100%);
-  border-color: #0D0B0A;
+  border-color: #2B1A1F;
   color: #FAF5EE;
   box-shadow:
-    inset 3px 0 0 var(--brand-bright),
     inset 0 1px 0 rgba(255, 248, 240, 0.16),
     0 12px 26px -8px rgba(22, 17, 13, 0.32);
-  transform: translateX(5px);
+  transform: translateX(4px);
 }
 
 .deck-heading-icon {
@@ -257,11 +256,11 @@
 /* Embossed Editorial Instrument-Serif Italic Card Watermark Numeral */
 .dcard-watermark {
   position: absolute;
-  top: 0.35rem;
-  right: 4.35rem;
+  top: 0.4rem;
+  right: 5.2rem;
   font-family: var(--font-serif-accent);
   font-style: italic;
-  font-size: 4.4rem;
+  font-size: 4.1rem;
   line-height: 1;
   color: var(--ink-900);
   opacity: 0.038;
