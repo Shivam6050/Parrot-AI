@@ -60,16 +60,14 @@
 
 .studio-shell {
   position: relative;
-  padding: clamp(0.8rem, 2vw, 1.2rem);
-  background: linear-gradient(180deg, rgba(239, 227, 212, 0.94) 0%, rgba(227, 212, 193, 0.92) 100%);
-  border: 1px solid rgba(28, 20, 12, 0.12);
-  border-radius: 26px;
-  box-shadow:
-    0 0 0 5px rgba(250, 245, 238, 0.56),
-    0 0 0 6px rgba(195, 175, 151, 0.34),
-    inset 0 1px 0 rgba(255, 252, 247, 0.88),
-    var(--shadow-window);
-  transform: rotateX(var(--hero-tilt, 1.8deg)) translateY(var(--hero-lift, 5px));
+  padding: clamp(0.85rem, 2.2vw, 1.3rem);
+  background: rgba(248, 241, 232, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(28, 20, 12, 0.085);
+  border-radius: 24px;
+  box-shadow: var(--shadow-window);
+  transform: rotateX(var(--hero-tilt, 1.4deg)) translateY(var(--hero-lift, 4px));
   transform-origin: center top;
   transition: transform 0.25s var(--ease-out-expo);
   will-change: transform;
@@ -155,20 +153,20 @@
 
 .studio-card {
   background: var(--bg-card);
-  border: 1px solid var(--line-card);
+  border: 1px solid rgba(28, 20, 12, 0.075);
   border-radius: 18px;
-  padding: clamp(1.2rem, 2.5vw, 1.65rem);
-  box-shadow: inset 0 1px 0 rgba(255, 253, 249, 0.92), 0 6px 18px -6px rgba(28, 20, 12, 0.07);
+  padding: clamp(1.35rem, 2.7vw, 1.85rem);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 249, 0.95), 0 8px 24px -10px rgba(28, 20, 12, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.1rem;
+  gap: 1.15rem;
   min-width: 0;
 }
 
 .studio-card--outcome {
-  background: linear-gradient(165deg, #F6E8EB 0%, var(--bg-card) 48%);
-  border-color: var(--brand-border);
+  background: var(--bg-card);
+  border-color: rgba(125, 29, 50, 0.18);
   transition: box-shadow 0.35s var(--ease-spring), border-color 0.35s ease;
 }
 
@@ -238,49 +236,51 @@
 }
 
 .studio-prompt {
-  padding: 0.78rem 0.92rem;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line-grid);
-  border-radius: var(--r-md);
+  padding: 0 0 0.9rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-grid);
+  border-radius: 0;
 }
 
 .studio-prompt__label {
   display: block;
-  font-size: 0.69rem;
-  font-weight: 650;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.055em;
-  color: var(--brand);
-  margin-bottom: 0.22rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-400);
+  margin-bottom: 0.28rem;
 }
 
 .studio-prompt__text {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: 0.88rem;
   font-weight: 550;
   color: var(--ink-900);
-  line-height: 1.48;
+  line-height: 1.5;
 }
 
 .studio-quote {
   margin: 0;
-  padding: 1rem 1.1rem;
-  background: var(--bg-panel);
-  border: 1px solid var(--line-card);
-  border-left: 3px solid var(--brand);
-  border-radius: var(--r-md);
-  font-size: 0.96rem;
-  line-height: 1.62;
-  color: var(--ink-900);
+  padding: 0.15rem 0 0.15rem 1rem;
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--brand);
+  border-radius: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-700);
 }
 
 .studio-quote mark {
-  background: var(--brand-soft);
-  color: #5E1424;
-  padding: 0.06rem 0.3rem;
+  background: rgba(125, 29, 50, 0.08);
+  color: var(--ink-900);
+  padding: 0.05rem 0.28rem;
   border-radius: 4px;
-  border-bottom: 1.5px solid var(--brand);
-  font-weight: 500;
+  border-bottom: none;
+  font-weight: 550;
 }
 
 /* Compact Voice Trace Bar */
@@ -446,11 +446,12 @@
 .studio-submeters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem 0.75rem;
-  padding: 0.68rem 0.85rem;
-  background: var(--bg-panel);
-  border: 1px solid var(--line-grid);
-  border-radius: var(--r-md);
+  gap: 0.6rem 1.15rem;
+  padding: 0.2rem 0 0.8rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-grid);
+  border-radius: 0;
 }
 
 .studio-submeter {
@@ -476,9 +477,9 @@
 }
 
 .studio-submeter__track {
-  height: 5.5px;
+  height: 4px;
   border-radius: 99px;
-  background: var(--bg-well);
+  background: rgba(28, 20, 12, 0.075);
   overflow: hidden;
 }
 
@@ -545,12 +546,12 @@
   color: var(--tier-em-fg);
 }
 
-/* Numbered 3-Step Personal Improvement Plan */
+/* Numbered 3-Step Personal Improvement Plan (Quiet Minimalist Layout) */
 .studio-plan-box {
-  padding: 0.75rem 0.88rem;
-  background: rgba(244, 228, 231, 0.65);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--r-md);
+  padding: 0.72rem 0.9rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--line-grid);
+  border-radius: 11px;
 }
 
 .studio-plan-box__title {

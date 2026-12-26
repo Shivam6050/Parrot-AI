@@ -2,7 +2,7 @@
    NEW SECTION: 4-CARD INTERACTIVE ARCHITECTURAL BENTO SHOWCASE
    ========================================================================== */
 .section {
-  padding-block: clamp(4.25rem, 7.2vw, 6.5rem);
+  padding-block: clamp(5rem, 8.4vw, 7.6rem);
 }
 
 .section--tint {
@@ -18,10 +18,10 @@
 
 .section-head-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 2.25rem;
   align-items: end;
-  margin-bottom: 2.75rem;
+  margin-bottom: clamp(2.85rem, 4.6vw, 3.75rem);
 }
 
 /* ==========================================================================
@@ -30,26 +30,26 @@
 .problem-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
+  gap: 1.35rem;
 }
 
 .problem-card {
   border-radius: 20px;
-  padding: 1.35rem 1.4rem 1.45rem;
+  padding: 1.55rem 1.6rem 1.7rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .problem-svg-stage {
-  background: var(--bg-subtle);
-  border: 1px solid var(--line-grid);
-  border-radius: 12px;
-  box-shadow: inset 0 1px 2px rgba(28, 20, 12, 0.035);
-  padding: 0.85rem 0.95rem;
+  background: #F4EBE0;
+  border: 1px solid rgba(28, 20, 12, 0.055);
+  border-radius: 13px;
+  box-shadow: none;
+  padding: 1rem 1.05rem;
   display: grid;
   place-items: center;
-  min-height: 138px;
+  min-height: 142px;
 }
 
 .problem-svg {
@@ -93,31 +93,12 @@
   75%, 100% { transform: scale(1.42); opacity: 0; }
 }
 
-.problem-card__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.problem-card__plate {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: var(--ink-400);
-  padding: 0.12rem 0.44rem;
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line-grid);
-}
-
 .problem-card__num {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--brand);
 }
 
@@ -222,16 +203,16 @@
 .bento-showcase {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.2rem;
+  gap: 1.35rem;
 }
 
 .bento-tile {
   border-radius: 20px;
-  padding: 1.55rem;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.4rem;
 }
 
 .bento-7 { grid-column: span 7; }

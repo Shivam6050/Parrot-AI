@@ -389,12 +389,9 @@
   .hero__intro .subcopy {
     font-size: 0.88rem;
   }
-  .hero-meaning-arrow {
-    display: none;
-  }
-  .hero-meaning-chip {
-    font-size: 0.7rem;
-    padding: 0.22rem 0.54rem 0.22rem 0.3rem;
+  .hero-meaning-flow {
+    font-size: 0.67rem;
+    gap: 0.25rem 0.45rem;
   }
 }
 
