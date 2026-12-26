@@ -235,6 +235,19 @@ export function initStudioEvaluator() {
   function renderSkillBars(skills) {
     if (!studioSkillsBars || !Array.isArray(skills)) return;
 
+    if (skillRowEls.length === 0) {
+      const ssrRows = Array.from(studioSkillsBars.querySelectorAll(".studio-submeter"));
+      if (ssrRows.length === skills.length) {
+        ssrRows.forEach((row) => {
+          const spans = row.querySelectorAll(".studio-submeter__meta span");
+          const fill = row.querySelector(".studio-submeter__fill");
+          if (spans.length >= 2 && fill) {
+            skillRowEls.push({ row, nameSpan: spans[0], pctSpan: spans[1], fill });
+          }
+        });
+      }
+    }
+
     if (skillRowEls.length !== skills.length) {
       studioSkillsBars.textContent = "";
       skillRowEls.length = 0;
@@ -422,7 +435,7 @@ export function initStudioEvaluator() {
       showToast(
         nextVerified ? `Report Approved · ${currentLevel}` : "Returned to Draft",
         nextVerified
-          ? `${compMeta.short} improvement plan unlocked for student practice.`
+          ? `${activeComp.short} improvement plan unlocked for student practice.`
           : "Teacher approval cleared."
       );
     });

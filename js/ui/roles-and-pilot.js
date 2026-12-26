@@ -453,5 +453,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-return { openSampleReportModal, closeSampleReportModal };
+  renderSampleReport("middle", false);
+  return { openSampleReportModal, closeSampleReportModal };
 }

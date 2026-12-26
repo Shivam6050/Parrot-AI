@@ -143,15 +143,6 @@ body::after {
   }
 }
 
-/* Defer Offscreen Layout & Paint Work on Deep Below-the-Fold Sections */
-#comparison,
-#safeguards,
-#faq,
-#pilot {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
-}
-
 button,
 input,
 select,

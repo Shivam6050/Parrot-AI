@@ -57,6 +57,11 @@ function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
 
+function hasWholePhrase(textLower, phrase) {
+  const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`\\b${escaped}\\b`, "i").test(textLower);
+}
+
 function evaluateStudentResponse({ division = "middle", promptTitle = "Structured Explanation", text = "" }) {
   const clean = String(text || "").trim().replace(/\s+/g, " ");
   const words = clean ? clean.split(" ") : [];
@@ -71,9 +76,9 @@ function evaluateStudentResponse({ division = "middle", promptTitle = "Structure
   const minWordsByDivision = { primary: 16, middle: 24, senior: 32 };
   const minWords = minWordsByDivision[division] || 22;
 
-  const foundCausal = CAUSAL_MARKERS.filter((m) => lower.includes(m));
-  const foundStructure = STRUCTURE_MARKERS.filter((m) => lower.includes(m));
-  const foundCounter = COUNTERPOINT_MARKERS.filter((m) => lower.includes(m));
+  const foundCausal = CAUSAL_MARKERS.filter((m) => hasWholePhrase(lower, m));
+  const foundStructure = STRUCTURE_MARKERS.filter((m) => hasWholePhrase(lower, m));
+  const foundCounter = COUNTERPOINT_MARKERS.filter((m) => hasWholePhrase(lower, m));
   const andThenCount = (lower.match(/\band then\b/g) || []).length;
   const casualFillers = (lower.match(/\b(super great|tons of|stuff|kinda|sorta|whatever)\b/g) || []).length;
 

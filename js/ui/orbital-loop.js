@@ -121,7 +121,11 @@ function showPhase(next) {
     pulse.classList.add("is-tracing");
   }
 
-  orbitNodes.forEach((b, i) => b.setAttribute("aria-selected", String(i === target)));
+  orbitNodes.forEach((b, i) => {
+    const active = i === target;
+    b.setAttribute("aria-selected", String(active));
+    b.tabIndex = active ? 0 : -1;
+  });
   layoutOrbitalDeck(target, dir);
 
   const set = (id, v) => {
@@ -205,11 +209,16 @@ document.querySelectorAll('a[href="#how-it-works"]').forEach((link) => {
 
   if (orbStage) {
     orbStage.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") {
+      const inNodes = Boolean(orbitNodesBox && e.target && orbitNodesBox.contains(e.target));
+      if (e.key === "ArrowRight" || (inNodes && e.key === "ArrowDown")) {
+        if (inNodes) e.preventDefault();
         showPhase(orbit.current + 1);
+        if (inNodes && orbitNodes[orbit.current]) orbitNodes[orbit.current].focus();
         restartAuto();
-      } else if (e.key === "ArrowLeft") {
+      } else if (e.key === "ArrowLeft" || (inNodes && e.key === "ArrowUp")) {
+        if (inNodes) e.preventDefault();
         showPhase(orbit.current - 1);
+        if (inNodes && orbitNodes[orbit.current]) orbitNodes[orbit.current].focus();
         restartAuto();
       }
     });

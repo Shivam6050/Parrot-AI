@@ -247,8 +247,9 @@ function safeJsonParse(rawStr) {
   });
 }
 
-function sendJson(res, status, payload, extraHeaders = {}) {
+function sendJson(res, status, payload, extraHeaders = {}, omitBody = false) {
   const body = JSON.stringify(payload);
+  const shouldOmit = omitBody || Boolean(res.req && String(res.req.method || "").toUpperCase() === "HEAD");
   res.writeHead(status, {
     ...BASE_SECURITY_HEADERS,
     "Content-Type": "application/json; charset=utf-8",
@@ -257,7 +258,7 @@ function sendJson(res, status, payload, extraHeaders = {}) {
     "X-Robots-Tag": "noindex, nofollow",
     ...extraHeaders,
   });
-  res.end(body);
+  res.end(shouldOmit ? undefined : body);
 }
 
 function readJsonBody(req, maxBytes = 16384) {
@@ -369,7 +370,7 @@ async function forwardLeadWebhook(pilot) {
   }
 }
 
-function serve404(res, asHtml = false) {
+function serve404(res, asHtml = false, omitBody = false) {
   if (asHtml) {
     fs.readFile(path.join(ROOT, "404.html"), (err, html404) => {
       if (!err && html404) {
@@ -378,22 +379,24 @@ function serve404(res, asHtml = false) {
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "no-store",
         });
-        res.end(html404);
+        res.end(omitBody ? undefined : html404);
         return;
       }
       res.writeHead(404, { ...BASE_SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Not found");
+      res.end(omitBody ? undefined : "Not found");
     });
     return;
   }
   res.writeHead(404, { ...BASE_SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
-  res.end("Not found");
+  res.end(omitBody ? undefined : "Not found");
 }
 
 async function requestHandlerInner(req, res) {
+  const method = String(req.method || "GET").toUpperCase();
+  const isHead = method === "HEAD";
   const rawUrl = String(req.url || "/");
   if (rawUrl.length > 1024) {
-    return sendJson(res, 414, { ok: false, error: "Request URI too long." });
+    return sendJson(res, 414, { ok: false, error: "Request URI too long." }, {}, isHead);
   }
 
   let parsedUrl;
@@ -401,22 +404,22 @@ async function requestHandlerInner(req, res) {
     // Fixed constant authority prevents Host header injection from influencing URL parsing
     parsedUrl = new URL(rawUrl, "http://parrot.internal");
   } catch (_e) {
-    return sendJson(res, 400, { ok: false, error: "Malformed request URL." });
+    return sendJson(res, 400, { ok: false, error: "Malformed request URL." }, {}, isHead);
   }
 
   if (parsedUrl.searchParams.get("__blocked") === "1") {
-    return serve404(res, false);
+    return serve404(res, false, isHead);
   }
 
   let pathname;
   try {
     pathname = decodeURIComponent(parsedUrl.pathname);
   } catch (_e) {
-    return sendJson(res, 400, { ok: false, error: "Invalid URL encoding." });
+    return sendJson(res, 400, { ok: false, error: "Invalid URL encoding." }, {}, isHead);
   }
 
   if (pathname.includes("\0")) {
-    return serve404(res, false);
+    return serve404(res, false, isHead);
   }
   if (pathname.length > 1) pathname = pathname.replace(/\/+$/, "");
 
@@ -425,28 +428,35 @@ async function requestHandlerInner(req, res) {
     pathname = `/api/${routedSubpath.replace(/^\/+/, "").replace(/\/+$/, "")}`;
   }
 
-  const method = String(req.method || "GET").toUpperCase();
   if (!["GET", "HEAD", "POST"].includes(method)) {
-    return sendJson(res, 405, { ok: false, error: "Method not allowed." }, { Allow: "GET, HEAD, POST" });
+    return sendJson(res, 405, { ok: false, error: "Method not allowed." }, { Allow: "GET, HEAD, POST" }, isHead);
   }
 
   /* ------------------------------ API ROUTES ------------------------------ */
   if (pathname === "/api/health") {
-    if (method !== "GET") return sendJson(res, 405, { ok: false, error: "Method not allowed." }, { Allow: "GET" });
+    if (method !== "GET" && method !== "HEAD") {
+      return sendJson(res, 405, { ok: false, error: "Method not allowed." }, { Allow: "GET, HEAD" }, isHead);
+    }
     // Zero telemetry or record-count disclosure to unauthenticated callers
     if (isAdminAuthorized(req)) {
-      return sendJson(res, 200, {
-        ok: true,
-        status: "healthy",
-        engine: store.engineName,
-        stats: store.getStats(),
-      });
+      return sendJson(
+        res,
+        200,
+        {
+          ok: true,
+          status: "healthy",
+          engine: store.engineName,
+          stats: store.getStats(),
+        },
+        {},
+        isHead
+      );
     }
-    return sendJson(res, 200, { ok: true, status: "healthy" });
+    return sendJson(res, 200, { ok: true, status: "healthy" }, {}, isHead);
   }
 
   if (pathname === "/api/evaluate") {
-    if (method !== "POST") return sendJson(res, 405, { ok: false, error: "Method not allowed." }, { Allow: "POST" });
+    if (method !== "POST") return sendJson(res, 405, { ok: false, error: "Method not allowed." }, { Allow: "POST" }, isHead);
     const csrf = verifySameOriginJsonPost(req);
     if (!csrf.ok) return sendJson(res, csrf.status, { ok: false, error: csrf.error });
     if (!checkRateLimit(req, "evaluate", 40, 60_000)) {
@@ -625,28 +635,28 @@ async function requestHandlerInner(req, res) {
   }
 
   if (pathname === "/api" || pathname.startsWith("/api/")) {
-    return sendJson(res, 404, { ok: false, error: "API route not found." });
+    return sendJson(res, 404, { ok: false, error: "API route not found." }, {}, isHead);
   }
 
   /* ------------------- STRICT ALLOWLISTED STATIC SERVER ------------------- */
   if (method !== "GET" && method !== "HEAD") {
-    return sendJson(res, 405, { ok: false, error: "Method not allowed." }, { Allow: "GET, HEAD" });
+    return sendJson(res, 405, { ok: false, error: "Method not allowed." }, { Allow: "GET, HEAD" }, isHead);
   }
 
   const normalizedRel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
   if (!ALLOWED_PUBLIC_ASSETS.has(normalizedRel)) {
     const ext = path.extname(normalizedRel).toLowerCase();
-    return serve404(res, !ext || ext === ".html");
+    return serve404(res, !ext || ext === ".html", isHead);
   }
 
   const target = path.resolve(ROOT, normalizedRel);
   if (!target.startsWith(ROOT + path.sep)) {
-    return serve404(res, false);
+    return serve404(res, false, isHead);
   }
 
   fs.lstat(target, (statErr, stats) => {
     if (statErr || !stats.isFile() || stats.isSymbolicLink()) {
-      return serve404(res, false);
+      return serve404(res, false, isHead);
     }
     const ext = path.extname(target).toLowerCase();
     const etag = `"${stats.size.toString(16)}-${Math.trunc(stats.mtimeMs).toString(16)}"`;
@@ -667,7 +677,7 @@ async function requestHandlerInner(req, res) {
 
     fs.readFile(target, (err, data) => {
       if (err) {
-        return serve404(res, false);
+        return serve404(res, false, isHead);
       }
       const compressible =
         data.length > 512 &&

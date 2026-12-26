@@ -13,6 +13,28 @@ export function animatePanel(el) {
 
 export function syncSlidingSegment(container) {
   if (!container) return;
+  const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
+  tabs.forEach((t) => {
+    t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1;
+  });
+  if (!container.dataset.tablistKeys && container.getAttribute("role") === "tablist") {
+    container.dataset.tablistKeys = "1";
+    container.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+      const items = Array.from(container.querySelectorAll('[role="tab"]'));
+      const curIdx = items.indexOf(document.activeElement);
+      if (curIdx === -1 || items.length < 2) return;
+      e.preventDefault();
+      e.stopPropagation();
+      let nextIdx = curIdx;
+      if (e.key === "ArrowRight") nextIdx = (curIdx + 1) % items.length;
+      else if (e.key === "ArrowLeft") nextIdx = (curIdx - 1 + items.length) % items.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = items.length - 1;
+      items[nextIdx].focus();
+      items[nextIdx].click();
+    });
+  }
   const pill = container.querySelector(".sliding-pill-bg");
   const activeBtn = container.querySelector('[aria-selected="true"]');
   if (!pill || !activeBtn) return;
@@ -46,8 +68,13 @@ export function syncModalScrollLock() {
 }
 
 const toastViewport = document.getElementById("toastViewport");
+const MAX_VISIBLE_TOASTS = 3;
+
 export function showToast(title, subtext) {
   if (!toastViewport) return;
+  while (toastViewport.children.length >= MAX_VISIBLE_TOASTS) {
+    toastViewport.removeChild(toastViewport.firstElementChild);
+  }
   const item = document.createElement("div");
   item.className = "toast-item";
 
@@ -233,6 +260,21 @@ export function initGlobalScrollAndSpotlight({ onScroll, onResize } = {}) {
       if (onResize) onResize();
     });
   });
+
+  if ("ResizeObserver" in window && document.body) {
+    let roRaf = false;
+    const bodyRo = new ResizeObserver(() => {
+      if (roRaf) return;
+      roRaf = true;
+      window.requestAnimationFrame(() => {
+        recomputeScrollBounds();
+        if (onResize) onResize();
+        applyScrollFrame();
+        roRaf = false;
+      });
+    });
+    bodyRo.observe(document.body);
+  }
 
   let resizeRaf = false;
   window.addEventListener("resize", () => {

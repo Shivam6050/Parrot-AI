@@ -63,11 +63,14 @@ sparkTermBtns.forEach((btn) => {
 });
 
 let draftIdx = 0;
+let isCyclingDraft = false;
 const cycleDraftBtn = document.getElementById("cycleDraftStackBtn");
 const bentoDraftCard = document.getElementById("bentoDraftCard");
 
 if (cycleDraftBtn && bentoDraftCard) {
   cycleDraftBtn.addEventListener("click", () => {
+    if (isCyclingDraft) return;
+    isCyclingDraft = true;
     bentoDraftCard.classList.add("is-cycling");
     setTimeout(() => {
       draftIdx = (draftIdx + 1) % DRAFT_QUEUE.length;
@@ -79,6 +82,7 @@ if (cycleDraftBtn && bentoDraftCard) {
       document.getElementById("bentoDraftNote").textContent = d.note;
       document.getElementById("bentoDraftCounter").textContent = `Queue ${draftIdx + 1} of ${DRAFT_QUEUE.length}`;
       bentoDraftCard.classList.remove("is-cycling");
+      isCyclingDraft = false;
     }, 170);
     showToast("Report Approved ✓", "Personalised improvement plan unlocked.");
   });

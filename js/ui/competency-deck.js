@@ -106,7 +106,11 @@ export function initCompetencyDeck({ selectStudioTab }) {
         card.classList.add("is-dealing");
       }
     });
-    deckHeads.forEach((b, i) => b.setAttribute("aria-selected", String(i === deck.active)));
+    deckHeads.forEach((b, i) => {
+      const active = i === deck.active;
+      b.setAttribute("aria-selected", String(active));
+      b.tabIndex = active ? 0 : -1;
+    });
     const counter = document.getElementById("deckIndexCounter");
     if (counter) counter.textContent = `0${deck.active + 1} of 0${n}`;
     if (deckSelect) deckSelect.value = String(deck.active);
@@ -134,9 +138,20 @@ export function initCompetencyDeck({ selectStudioTab }) {
   const compSection = document.getElementById("competencies");
   if (compSection) {
     compSection.addEventListener("keydown", (e) => {
-      if (e.target && e.target.tagName === "SELECT") return;
-      if (e.key === "ArrowRight") selectDeckCard(deck.active + 1);
-      else if (e.key === "ArrowLeft") selectDeckCard(deck.active - 1);
+      if (!e.target) return;
+      if (e.target.tagName === "SELECT" || (e.target.closest && e.target.closest("[data-sliding-seg]"))) {
+        return;
+      }
+      const inHeadList = Boolean(deckHeadList && deckHeadList.contains(e.target));
+      if (e.key === "ArrowRight" || (inHeadList && e.key === "ArrowDown")) {
+        e.preventDefault();
+        selectDeckCard(deck.active + 1);
+        if (inHeadList && deckHeads[deck.active]) deckHeads[deck.active].focus();
+      } else if (e.key === "ArrowLeft" || (inHeadList && e.key === "ArrowUp")) {
+        e.preventDefault();
+        selectDeckCard(deck.active - 1);
+        if (inHeadList && deckHeads[deck.active]) deckHeads[deck.active].focus();
+      }
     });
   }
 

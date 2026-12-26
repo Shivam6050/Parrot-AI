@@ -69,8 +69,8 @@
 }
 
 .section-orbital .section-tag {
-  background: rgba(223, 134, 153, 0.14);
-  border-color: rgba(236, 168, 183, 0.32);
+  background: transparent;
+  border: none;
   color: #F2B8C6;
 }
 

@@ -1063,28 +1063,33 @@
 }
 
 @media print {
-  body > *:not(#sampleReportModal) {
+  .site-header,
+  .toast-viewport,
+  #cmdModal {
     display: none !important;
   }
-  #sampleReportModal,
-  #sampleReportModal * {
+  body:has(#sampleReportModal:not([hidden])) > *:not(#sampleReportModal) {
+    display: none !important;
+  }
+  #sampleReportModal:not([hidden]),
+  #sampleReportModal:not([hidden]) * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  #sampleReportModal {
+  #sampleReportModal:not([hidden]) {
     position: static !important;
     display: block !important;
     background: #FFFFFF !important;
     padding: 0 !important;
   }
-  .report-modal-card {
+  #sampleReportModal:not([hidden]) .report-modal-card {
     max-height: none !important;
     max-width: 100% !important;
     box-shadow: none !important;
     border: 1px solid #D8C7B2 !important;
   }
-  .report-modal-topbar,
-  .report-modal-footer {
+  #sampleReportModal:not([hidden]) .report-modal-topbar,
+  #sampleReportModal:not([hidden]) .report-modal-footer {
     display: none !important;
   }
 }

@@ -194,12 +194,15 @@ export function renderProcessDiagramSvg(stepIdx) {
           <circle cx="258" cy="27" r="5.2" fill="#7D1D32" stroke="#FAF5EE" stroke-width="1.8" />
           <text x="206" y="26" fill="#7D1D32" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700">GROWTH ↑</text>
 
-          <circle cx="318" cy="59" r="24" fill="#F4E4E7" stroke="#DFBAC1" stroke-width="1.15" />
-          <g class="pcard-loop-rotor">
-            <path d="M 318 43 A 16 16 0 1 1 303 53" stroke="#7D1D32" stroke-width="2" stroke-linecap="round" />
-            <path d="M 299 56 l 4 -5 l 5 4" stroke="#7D1D32" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(318, 59)">
+            <circle cx="0" cy="0" r="24.5" fill="#F4E4E7" stroke="#DFBAC1" stroke-width="1.15" />
+            <g class="pcard-loop-rotor">
+              <circle cx="0" cy="0" r="19" fill="none" stroke="none" />
+              <path d="M 0 -18.5 A 18.5 18.5 0 1 1 -16.8 -7.8" stroke="#7D1D32" stroke-width="1.95" stroke-linecap="round" />
+              <path d="M -20.2 -11.8 L -16.8 -7.4 L -12.4 -10.5" stroke="#7D1D32" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <text x="0" y="2.4" text-anchor="middle" fill="#5E1424" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700">GROW</text>
           </g>
-          <text x="318" y="62" text-anchor="middle" fill="#5E1424" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700">GROW</text>
         </svg>
       `;
   }
