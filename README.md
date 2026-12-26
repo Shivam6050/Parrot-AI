@@ -13,7 +13,7 @@
 This repository contains the **institutional B2B landing page and interactive visual product showcase** for **Parrot AI**. Structured around school buyer psychology (**WHY → WHAT → HOW → 8 CORE SKILLS → WHY SCHOOLS BUY → BOOK A SCHOOL DEMO**), the website explains visually—with simple, jargon-free school language—how Parrot AI turns real student communication activities into teacher-reviewed skill profiles and personalised improvement plans.
 
 ### Core Engineering Principles
-- **Zero external npm dependencies:** Built with native HTML5, modular CSS, browser-native ES Modules (`<script type="module">`), and Node.js built-ins (`node:http`, `node:sqlite`). No `node_modules` bloat, no build step required, and instant page loads.
+- **Zero external npm dependencies & instant load speed:** Built with native HTML5, modular CSS, `<link rel="modulepreload">` parallel ES Modules (`<script type="module">`), single-`rAF` zero-reflow scroll tracking, and Node.js built-ins (`node:http`, `node:zlib` `gzip` compression, `ETag` `304 Not Modified`, `node:sqlite`). No `node_modules` bloat and no build step required.
 - **Dual-mode backend (`Local Node + Vercel Serverless`):** Runs locally via `node server.js` with persistent `parrot.db` SQLite storage, and deploys seamlessly to Vercel where static assets serve from the global edge CDN and `/api/*` endpoints execute via `api/index.js`.
 - **Every-device responsive (`320px` → `2560px`):** Warm editorial Cashmere-Beige (`#F4EBE0`) & Heritage Royal Burgundy (`#7D1D32`) design system engineered for desktop monitors, iPads/tablets, and narrow mobile viewports, with full keyboard navigation and `prefers-reduced-motion` support.
 
@@ -25,7 +25,7 @@ This repository contains the **institutional B2B landing page and interactive vi
 | --- | --- | --- |
 | **Precision Sticky Header** | `#siteHeader` | Collision-proof 3-slot layout, gliding capsule navigation dock (`The Problem` → `What It Does` → `How It Works` → `Core Skills` → `Why Schools Buy`), `Ctrl K` / `⌘ K` quick-jump palette, **Book a School Demo** CTA, and an animated 3-line mobile menu drawer (`≤ 1060px`). |
 | **Hero & Communicating Profiles Duet** | `#top` | Two continuous-line human profiles on each side across all devices, taking alternating `8.6s` speaking (6 cascading burgundy voice waves + articulated jaw) and listening (concentric ear reception rings) turns. |
-| **Visual 4-Activity Studio** | `#workspace` | Switch across **Topic Speaking**, **1-on-1 Interview**, **Group Discussion**, and **Reading & Writing** to inspect **Step 01 (`Student Activity`) → Step 02 (`Personal Report & Plan`)**: 6 spring-morphing core skill bars, strength/focus badges, a 3-step personalised improvement plan, voice sample trace, **Sample Report ↗** modal trigger, and 1-click **✓ Teacher Approve**. |
+| **Visual 4-Activity Studio** | `#workspace` | Switch across **Topic Speaking**, **1-on-1 Interview**, **Group Discussion**, and **Reading & Writing** to inspect **Step 01 (`Student Activity`) → Step 02 (`Personal Report & Plan`)**: 6 spring-morphing core skill bars with 4-tier rubric readouts (`Emerging`–`Advanced`), timestamped transcript cues, live browser `speechSynthesis` voice playback (**`▶ Play Sample`**), a 3-step personalised improvement plan, **Sample Report ↗** modal trigger, and 1-click **✓ Teacher Approve**. |
 | **Sample Student Report Modal** | `#sampleReportModal` | Interactive 3-grade student communication report card (**Primary G5**, **Middle G8**, **Senior G11**) displaying all 4 completed activities, all 8 core skill meters, Term 1 → Term 2 growth badge, strengths vs. focus area, 3-step improvement plan, teacher sign-off, and 1-page **`Print / Save PDF`** support (`@media print` with exact color preservation). |
 | **The Problem (`WHY`)** | `#why-parrot` | 3 bespoke SVG buyer-pain cards illustrating *(1) High marks, hesitant speakers*, *(2) 1 teacher, 40+ students (true 8×5 40-desk matrix: 3 speak, 37 unheard)*, and *(3) No clear proof or action plan for parents*. |
 | **What Parrot AI Does (`WHAT`)** | `#solution` | 4-card interactive bento grid: *(1)* 2×2 real student activity formats, *(2)* interactive personal plan switcher (*Freezes in Interviews*, *Ideas Jump Out of Order*, *Quiet in Group Discussions*), *(3)* 45-second teacher review queue, and *(4)* interactive 4-term growth curve (`Term 1` → `Term 4`). |
@@ -79,8 +79,8 @@ Shared between `node server.js` (local) and `api/index.js` (Vercel Serverless):
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/health` | Publicly returns `{ ok: true, status: "healthy" }` only (zero telemetry or record counts exposed without `ADMIN_TOKEN`). |
-| `POST` | `/api/evaluate` | Same-origin JSON endpoint evaluating `{ division, promptTitle, text }` with 12-word guardrail; redacts accidental email/phone PII before storing truncated snippets. |
+| `GET` / `HEAD` | `/api/health` | Publicly returns `{ ok: true, status: "healthy" }` (`200 OK`, zero-body on `HEAD` for uptime monitors; zero telemetry or record counts exposed without `ADMIN_TOKEN`). |
+| `POST` | `/api/evaluate` | Same-origin JSON endpoint evaluating `{ division, promptTitle, text }` with division-calibrated minimum word guardrails (`16 / 24 / 32` words) and whole-word discourse boundary matching; redacts accidental email/phone PII before storing truncated snippets. |
 | `GET` | `/api/evaluations/recent` | Lists the 6 most recent redacted evaluation snippets *(fail-closed: requires `Authorization: Bearer <ADMIN_TOKEN>` in all environments)*. |
 | `GET` | `/api/overrides` | Returns stored educator approvals *(fail-closed: requires `Authorization: Bearer <ADMIN_TOKEN>` in all environments; visitors never see each other’s state)*. |
 | `POST` | `/api/overrides` | Validates allowlisted `studentKey`, `competency`, and `level` (`Emerging`..`Advanced`) with CSRF & per-IP rate limiting. |
@@ -153,11 +153,11 @@ Parrot AI/
 │   └── ui/                           # Single-responsibility UI controllers
 │       ├── motion.js                 # Scroll reveals, sliding pills, touch swipes, CSV download & toasts
 │       ├── navigation.js             # Capsule nav pill, desktop-safe scroll-spy, drawer & Ctrl+K search
-│       ├── studio-evaluator.js       # Hero rubric demo, speech trace & teacher approval persistence
-│       ├── bento-widgets.js          # Interactive sparkline, draft approval stack & roadmap switcher
+│       ├── studio-evaluator.js       # Hero rubric demo, live voice sample playback & teacher approval
+│       ├── bento-widgets.js          # Interactive sparkline, draft approval stack & plan switcher
 │       ├── orbital-loop.js           # 5-node orbital loop synced 1:1 with 3D process card deck
-│       ├── competency-deck.js        # 8-competency 3D card deck, division filter & Inspect jump
-│       └── roles-and-pilot.js        # Role tabs, cohort CSV export & Book-a-Demo-Session form
+│       ├── competency-deck.js        # 8-skill 3D card deck, grade filter & Preview jump
+│       └── roles-and-pilot.js        # Stakeholder tabs, sample report modal, school CSV & Book-a-School-Demo form
 │
 ├── api/                              # Vercel Serverless Entry & Private Backend Modules
 │   ├── index.js                      # 3-line Vercel serverless function entry point
