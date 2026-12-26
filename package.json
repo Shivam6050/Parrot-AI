@@ -2,7 +2,7 @@
   "name": "parrot-ai",
   "version": "1.0.0",
   "private": true,
-  "description": "Parrot AI — K-12 Student Communication Assessment & Personalized Development Platform",
+  "description": "Parrot AI — K-12 School Communication Assessment, Reports & Personal Improvement Plans",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

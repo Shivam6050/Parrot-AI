@@ -25,8 +25,9 @@ This repository contains the **institutional B2B landing page and interactive vi
 | --- | --- | --- |
 | **Precision Sticky Header** | `#siteHeader` | Collision-proof 3-slot layout, gliding capsule navigation dock (`The Problem` → `What It Does` → `How It Works` → `Core Skills` → `Why Schools Buy`), `Ctrl K` / `⌘ K` quick-jump palette, **Book a School Demo** CTA, and an animated 3-line mobile menu drawer (`≤ 1060px`). |
 | **Hero & Communicating Profiles Duet** | `#top` | Two continuous-line human profiles on each side across all devices, taking alternating `8.6s` speaking (6 cascading burgundy voice waves + articulated jaw) and listening (concentric ear reception rings) turns. |
-| **Visual 4-Activity Studio** | `#workspace` | Switch across **Topic Speaking**, **1-on-1 Interview**, **Group Discussion**, and **Reading & Retell** to inspect **Step 01 (`Student Activity`) → Step 02 (`Personal Report & Plan`)**: 6 animated core skill bars, strength/focus badges, a 3-step personalised improvement plan, voice sample trace, and 1-click **✓ Teacher Approve**. |
-| **The Problem (`WHY`)** | `#why-parrot` | 3 bespoke SVG buyer-pain cards illustrating *(1) High marks, hesitant speakers*, *(2) 1 teacher, 40+ students, no time*, and *(3) No clear proof or action plan for parents*. |
+| **Visual 4-Activity Studio** | `#workspace` | Switch across **Topic Speaking**, **1-on-1 Interview**, **Group Discussion**, and **Reading & Writing** to inspect **Step 01 (`Student Activity`) → Step 02 (`Personal Report & Plan`)**: 6 spring-morphing core skill bars, strength/focus badges, a 3-step personalised improvement plan, voice sample trace, **Sample Report ↗** modal trigger, and 1-click **✓ Teacher Approve**. |
+| **Sample Student Report Modal** | `#sampleReportModal` | Interactive 3-grade student communication report card (**Primary G5**, **Middle G8**, **Senior G11**) displaying all 4 completed activities, all 8 core skill meters, Term 1 → Term 2 growth badge, strengths vs. focus area, 3-step improvement plan, teacher sign-off, and 1-page **`Print / Save PDF`** support (`@media print` with exact color preservation). |
+| **The Problem (`WHY`)** | `#why-parrot` | 3 bespoke SVG buyer-pain cards illustrating *(1) High marks, hesitant speakers*, *(2) 1 teacher, 40+ students (true 8×5 40-desk matrix: 3 speak, 37 unheard)*, and *(3) No clear proof or action plan for parents*. |
 | **What Parrot AI Does (`WHAT`)** | `#solution` | 4-card interactive bento grid: *(1)* 2×2 real student activity formats, *(2)* interactive personal plan switcher (*Freezes in Interviews*, *Ideas Jump Out of Order*, *Quiet in Group Discussions*), *(3)* 45-second teacher review queue, and *(4)* interactive 4-term growth curve (`Term 1` → `Term 4`). |
 | **How It Works (`HOW`)** | `#how-it-works` | Right-side 5-node circular orbital loop (**01 Activities → 02 Analyse → 03 Report → 04 Improve → 05 Track**, starting deterministically at Step 01 with optional **Auto-Flow**) synced 1:1 with a left-side 5-card 3D stacked designer card deck and animated human line-art diagrams. |
 | **8 Core Skill Parameters** | `#competencies` | Left-side list of all 8 communication skills (**Confidence & Poise, Fluency & Natural Flow, Thinking & Idea Structure, Expression & Tone, Articulation & Clarity, Listening & Interviews, Group Discussion Skills, Writing & Situation Fit**) synced with an 8-card 3D stacked designer deck, grade filters (`All Grades`, `Primary`, `Middle`, `Senior`), and `Preview ↑` studio jump. |
@@ -65,7 +66,7 @@ The website is configured for search-engine crawlability, rich SERP snippets, an
    - [robots.txt](robots.txt): Allows full indexing of the landing page while disallowing `/api/` JSON routes, and points crawlers to `sitemap.xml`.
    - [sitemap.xml](sitemap.xml): Standards-compliant XML 1.0 sitemap.
    - [site.webmanifest](site.webmanifest) & [favicon.svg](favicon.svg): Vector brand icon and theme colors (`#F4EBE0` / `#7D1D32`).
-   - **API `noindex` Protection:** Both [server/router.js](server/router.js) and [vercel.json](vercel.json) send `X-Robots-Tag: noindex, nofollow` on `/api/*` endpoints so raw JSON routes never pollute search results.
+   - **API `noindex` Protection:** Both [api/_server/router.js](api/_server/router.js) and [vercel.json](vercel.json) send `X-Robots-Tag: noindex, nofollow` on `/api/*` endpoints so raw JSON routes never pollute search results.
 4. **Semantic Landmarks & Core Web Vitals:**
    - Single `<h1>` (`#heroHeading`), logical `<h2>` → `<h3>` hierarchy, and explicit `aria-labelledby` attributes on all 8 primary `<section>` landmarks.
    - Zero third-party JS framework bundle overhead (`0 KB` React/Vue runtime), ensuring rapid First Contentful Paint (FCP) and zero Cumulative Layout Shift (CLS).
@@ -99,7 +100,7 @@ Copy `.env.example` to `.env` locally (never committed to Git) and add the same 
 - `LEAD_WEBHOOK_SECRET` — Shared secret verified inside `scripts/google-sheets-webhook.gs` so unauthorized callers cannot write fake rows or trigger email alerts.
 
 ### Accessing Submitted School Leads (Admin Only)
-1. **Automatic Google Sheets + Email (`scripts/google-sheets-webhook.gs`):** Paste `scripts/google-sheets-webhook.gs` into **Extensions → Apps Script** inside a private Google Sheet, deploy as a Web App, and set `LEAD_WEBHOOK_URL` + `LEAD_WEBHOOK_SECRET` in Vercel.
+1. **Automatic Google Sheets + Email (`scripts/google-sheets-webhook.gs`):** Paste `scripts/google-sheets-webhook.gs` into **Extensions → Apps Script** inside a private Google Sheet, add `WEBHOOK_SECRET` (plus optional `SPREADSHEET_ID` / `NOTIFY_EMAIL`) in **Apps Script → Project Settings → Script Properties** so zero personal email or Sheet IDs live in Git, deploy as a Web App, and set `LEAD_WEBHOOK_URL` + `LEAD_WEBHOOK_SECRET` in Vercel.
 2. **Admin CLI Inspector (`scripts/check-leads.js`):**
    ```bash
    # Inspect leads stored in your local parrot.db
