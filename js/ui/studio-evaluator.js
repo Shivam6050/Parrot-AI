@@ -5,7 +5,7 @@
    ========================================================================== */
 
 import { TIER_TO_COUNT, COMPETENCIES } from "../data/competencies.js";
-import { ACTIVITY_MODES, COMP_TO_MODE } from "../data/studio-samples.js";
+import { ACTIVITY_MODES, COMP_TO_MODE, pctToTierLabel } from "../data/studio-samples.js";
 import { animatePanel, syncSlidingSegment, showToast } from "./motion.js";
 
 const SAFE_OVERRIDE_KEY_RE = /^(?:act-(?:speaking|interview|gd|reading)(?:-[0-7])?)$/;
@@ -56,13 +56,57 @@ export function initStudioEvaluator() {
     }, 520);
   }
 
+  function stopBrowserVoice() {
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (_e) {
+      // Ignore if speechSynthesis is restricted
+    }
+  }
+
+  function speakSampleAloud(text) {
+    try {
+      if (!("speechSynthesis" in window) || !text) return false;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.rate = 0.98;
+      utter.pitch = 1.02;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const preferred =
+        voices.find((v) => /en-(GB|IN)/i.test(v.lang) && /natural|female|google|microsoft/i.test(v.name)) ||
+        voices.find((v) => /^en/i.test(v.lang));
+      if (preferred) utter.voice = preferred;
+      utter.onend = () => {
+        if (state.audioPlaying) stopAudioScrubber();
+      };
+      utter.onerror = () => {
+        // Keep visual waveform trace running cleanly if audio device is muted/unavailable
+      };
+      window.speechSynthesis.speak(utter);
+      return true;
+    } catch (_e) {
+      return false;
+    }
+  }
+
   function startAudioFromTick(initialTick = 0) {
     if (state.audioTimer) clearInterval(state.audioTimer);
     const sample = getActiveModeData();
     state.audioPlaying = true;
     state.audioTick = initialTick;
     if (studioTraceIcon) studioTraceIcon.textContent = "■";
-    if (studioTraceLabel) studioTraceLabel.textContent = "Stop";
+    if (studioTraceLabel) studioTraceLabel.textContent = "Stop Sample";
+
+    if (initialTick === 0) {
+      speakSampleAloud(sample.spokenPlain);
+    } else {
+      const words = String(sample.spokenPlain || "").split(/\s+/).filter(Boolean);
+      const startWord = Math.floor((initialTick / Math.max(1, waveSticks.length)) * words.length);
+      speakSampleAloud(words.slice(startWord).join(" "));
+    }
 
     const updateWaveFrame = () => {
       const progress = state.audioTick / Math.max(1, waveSticks.length);
@@ -86,7 +130,7 @@ export function initStudioEvaluator() {
       if (state.audioTick >= waveSticks.length) {
         stopAudioScrubber();
       }
-    }, 110);
+    }, 310);
   }
 
   // Populate compact interactive waveform bars (click any bar to scrub & listen)
@@ -123,8 +167,9 @@ export function initStudioEvaluator() {
     if (state.audioTimer) clearInterval(state.audioTimer);
     state.audioTimer = null;
     state.audioTick = 0;
+    stopBrowserVoice();
     if (studioTraceIcon) studioTraceIcon.textContent = "▶";
-    if (studioTraceLabel) studioTraceLabel.textContent = "Listen Sample";
+    if (studioTraceLabel) studioTraceLabel.textContent = "Play Sample";
     waveSticks.forEach((s) => s.classList.remove("is-played"));
     if (studioDuration) {
       studioDuration.textContent = getActiveModeData().duration;
@@ -164,6 +209,7 @@ export function initStudioEvaluator() {
       skillRowEls.length = 0;
       skills.forEach((sk) => {
         const pct = Math.max(0, Math.min(100, Math.round(Number(sk.pct) || 0)));
+        const tierText = sk.tier || pctToTierLabel(pct);
         const row = document.createElement("div");
         row.className = `studio-submeter${sk.focus ? " is-focus-skill" : ""}`;
 
@@ -172,7 +218,7 @@ export function initStudioEvaluator() {
         const nameSpan = document.createElement("span");
         nameSpan.textContent = sk.name;
         const pctSpan = document.createElement("span");
-        pctSpan.textContent = `${pct}%`;
+        pctSpan.textContent = tierText;
         meta.appendChild(nameSpan);
         meta.appendChild(pctSpan);
 
@@ -193,10 +239,11 @@ export function initStudioEvaluator() {
 
     skills.forEach((sk, idx) => {
       const pct = Math.max(0, Math.min(100, Math.round(Number(sk.pct) || 0)));
+      const tierText = sk.tier || pctToTierLabel(pct);
       const el = skillRowEls[idx];
       el.row.classList.toggle("is-focus-skill", Boolean(sk.focus));
       el.nameSpan.textContent = sk.name;
-      el.pctSpan.textContent = `${pct}%`;
+      el.pctSpan.textContent = tierText;
       el.fill.style.width = `${pct}%`;
     });
   }

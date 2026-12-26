@@ -283,6 +283,15 @@
   font-weight: 550;
 }
 
+.quote-ts {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-400);
+  margin-right: 0.22rem;
+}
+
 /* Compact Voice Trace Bar */
 .studio-audio-strip {
   display: flex;
@@ -471,9 +480,14 @@
 
 .studio-submeter__meta span:last-child {
   font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.67rem;
-  color: var(--brand);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-500);
+}
+
+.studio-submeter.is-focus-skill .studio-submeter__meta span:last-child {
+  color: var(--tier-em-fg);
 }
 
 .studio-submeter__track {

@@ -3,7 +3,7 @@
    ========================================================================== */
 
 import { TIER_TO_COUNT } from "../data/competencies.js";
-import { SAMPLE_REPORTS } from "../data/studio-samples.js";
+import { SAMPLE_REPORTS, pctToTierLabel } from "../data/studio-samples.js";
 import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js";
 
 export function initRolesAndPilot() {
@@ -289,7 +289,7 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
         const nSpan = document.createElement("span");
         nSpan.textContent = sk.name;
         const pSpan = document.createElement("span");
-        pSpan.textContent = `${sk.pct}%`;
+        pSpan.textContent = sk.tier || pctToTierLabel(sk.pct);
         meta.appendChild(nSpan);
         meta.appendChild(pSpan);
 
@@ -310,7 +310,7 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
         const el = reportSkillEls[i];
         el.row.classList.toggle("is-focus-skill", Boolean(sk.focus));
         el.nSpan.textContent = sk.name;
-        el.pSpan.textContent = `${sk.pct}%`;
+        el.pSpan.textContent = sk.tier || pctToTierLabel(sk.pct);
         el.fill.style.width = `${sk.pct}%`;
       });
     }

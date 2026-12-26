@@ -524,6 +524,14 @@
   text-wrap: balance;
 }
 
+.h-section--serif {
+  font-family: var(--font-serif-accent);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 3.8vw, 3.22rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
 .text-muted {
   color: var(--ink-400);
   font-weight: 550;

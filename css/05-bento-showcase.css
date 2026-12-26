@@ -21,7 +21,14 @@
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: 2.25rem;
   align-items: end;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(28, 20, 12, 0.085);
   margin-bottom: clamp(2.85rem, 4.6vw, 3.75rem);
+}
+
+.section-dark .section-head-split,
+.section-orbital .section-head-split {
+  border-top-color: rgba(255, 248, 240, 0.11);
 }
 
 /* ==========================================================================

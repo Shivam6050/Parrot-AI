@@ -269,8 +269,8 @@
 .kpi-tile__num {
   display: block;
   font-variant-numeric: tabular-nums;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.32rem;
+  font-weight: 680;
   letter-spacing: -0.03em;
   color: var(--ink-900);
 }
@@ -565,20 +565,46 @@
 }
 
 .pilot-steps {
+  position: relative;
   list-style: none;
-  padding: 0;
-  margin: 1.5rem 0;
+  padding: 0 0 0 1.15rem;
+  margin: 1.65rem 0;
   display: grid;
   gap: 0.85rem;
+  border-left: 1px solid rgba(125, 29, 50, 0.24);
 }
 
 .pilot-step-card {
-  padding: 1.05rem 1.2rem;
+  position: relative;
+  padding: 1.05rem 1.22rem;
   border-radius: var(--r-md);
+  overflow: visible;
 }
 
-.pilot-step-card__wk { font-size: 0.73rem; font-weight: 600; color: var(--brand); }
-.pilot-step-card h3 { margin: 0.18rem 0 0.26rem; font-size: 0.96rem; }
+.pilot-step-card::after {
+  content: "";
+  position: absolute;
+  left: -1.46rem;
+  top: 1.38rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--brand);
+  box-shadow: 0 0 0 3px var(--bg-subtle);
+}
+
+.pilot-step-card__wk {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.69rem;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.pilot-step-card h3 { margin: 0.22rem 0 0.24rem; font-size: 0.96rem; }
 .pilot-step-card p { margin: 0; font-size: 0.84rem; color: var(--ink-500); }
 
 .form-shell {
