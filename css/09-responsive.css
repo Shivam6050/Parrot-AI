@@ -387,7 +387,14 @@
     font-size: clamp(1.68rem, 6.2vw, 2.15rem);
   }
   .hero__intro .subcopy {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
+  }
+  .hero-meaning-arrow {
+    display: none;
+  }
+  .hero-meaning-chip {
+    font-size: 0.7rem;
+    padding: 0.22rem 0.54rem 0.22rem 0.3rem;
   }
 }
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    PARROT AI — 5-Step Continuous Loop (#how-it-works)
-   Short, visual, zero-jargon steps any school leader scans in 3 seconds.
+   Instant-scan visual loop cards: 1 crisp line + 1 short example.
    ========================================================================== */
 
 export const ICONS = {
@@ -16,46 +16,46 @@ export const PHASES = [
     label: "Activities",
     icon: "assess",
     time: "Multi-format input",
-    diagramTag: "Reading · Speaking · Interviews · GD",
+    diagramTag: "Speaking · Interview · GD · Reading",
     title: "01 · Capture Real Activities",
-    desc: "Students take short reading, topic speaking, 1-on-1 interview, and group discussion tasks.",
-    example: "“60-second topic talk + 2-minute guided interview + short group discussion.”",
+    desc: "Students do short topic speaking, 1-on-1 interviews, group discussions, and reading.",
+    example: "“60s topic talk + 2-min interview + group discussion.”",
   },
   {
     label: "Analyse",
     icon: "understand",
-    time: "Core skill check",
+    time: "8 core skills",
     diagramTag: "8 Core Skill Parameters",
     title: "02 · Analyse Core Skills",
-    desc: "Parrot AI evaluates confidence, fluency, thinking, expression, articulation, and listening.",
-    example: "“Strong fluency & expression spotted — idea ordering flagged as focus area.”",
+    desc: "Checks confidence, fluency, thinking, expression, articulation, and listening.",
+    example: "“Strong fluency — idea ordering flagged for focus.”",
   },
   {
     label: "Report",
     icon: "personalize",
-    time: "Teacher-reviewed",
+    time: "45s teacher check",
     diagramTag: "Personalised Skill Profile",
-    title: "03 · Personalised Student Report",
-    desc: "Each student gets a clear visual skill profile showing strengths and gaps, reviewed by teachers.",
-    example: "“Visual report ready for teacher sign-off in under 45 seconds.”",
+    title: "03 · Personal Skill Report",
+    desc: "Visual report showing strengths and gaps, reviewed by teachers in seconds.",
+    example: "“Quoted proof + skill bars ready for 1-click sign-off.”",
   },
   {
     label: "Improve",
     icon: "practice",
-    time: "Custom action plan",
-    diagramTag: "Targeted Practice Plan",
+    time: "Tailored practice",
+    diagramTag: "Personal Improvement Plan",
     title: "04 · Personal Improvement Plan",
-    desc: "Students receive short, guided practice activities matched specifically to where they struggle.",
-    example: "“Custom plan: 3-point idea organizer + calm mock interview practice.”",
+    desc: "Short, guided practice steps built around each student’s exact gap.",
+    example: "“3-step speaking frame + calm mock interview.”",
   },
   {
     label: "Track",
     icon: "reassess",
-    time: "Visible growth",
-    diagramTag: "Term-Over-Term Growth",
-    title: "05 · Track Visible Progress",
-    desc: "Follow-up activities measure real improvement over time for teachers, principals, and parents.",
-    example: "“Confidence & structure improved from Developing → Proficient this term.”",
+    time: "Term-by-term proof",
+    diagramTag: "Visible Growth Record",
+    title: "05 · Track Visible Growth",
+    desc: "Follow-up activities prove real progress to principals, teachers, and parents.",
+    example: "“Grew from Developing → Proficient this term.”",
   },
 ];
 

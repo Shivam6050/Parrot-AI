@@ -1,25 +1,24 @@
 /* ==========================================================================
-   PARROT AI — Visual Multimodal Activity Studio Data (#workspace)
-   Showcases real student activities (Topic Speaking, Interviews, Group
-   Discussions, Reading) -> Core Skill Parameters -> Personalised Report & Plan.
+   PARROT AI — Visual Multimodal Activity Studio & Sample Report Data
+   Concise, instant-scan activity records & 3-grade sample student reports.
    ========================================================================== */
 
 export const ACTIVITY_MODES = {
   speaking: {
     key: "act-speaking",
     modeLabel: "Speaking on a Topic",
-    studentBadge: "Grade 8 · Maya L. · 60s Topic Talk",
-    taskLabel: "Activity · Speaking on a Topic",
-    prompt: "“If you could redesign one space in your school, what would you change and why?”",
+    studentBadge: "Grade 8 · Maya L. · 60s Talk",
+    taskLabel: "Activity · 60s Topic Talk",
+    prompt: "“Redesign one space in your school—what would you change and why?”",
     quoteHtml:
-      "“I would turn our empty courtyard into an outdoor reading garden. <mark>First, fresh air helps students focus,</mark> and <mark>for example, two classes could use it every period</mark>—though I rushed my ending.”",
+      "“I’d turn our courtyard into a reading garden. <mark>First, fresh air helps focus,</mark> and <mark>two classes could use it daily</mark>—though I rushed my ending.”",
     duration: "0:54",
     seconds: 54,
     compIndex: 0,
     overallTier: "Proficient",
     headlineSkill: "Topic Speaking Profile",
-    strengthTag: "✓ Strong Confidence & Expression",
-    gapTag: "⚡ Focus: Conclusion & Idea Pacing",
+    strengthTag: "✓ Confident & Expressive",
+    gapTag: "⚡ Focus: Closing Pace",
     skills: [
       { name: "Confidence", pct: 86 },
       { name: "Fluency", pct: 84 },
@@ -29,26 +28,26 @@ export const ACTIVITY_MODES = {
       { name: "Listening", pct: 82 },
     ],
     planSteps: [
-      "3-step topic frame (Opening → Reason → Wrap-up)",
-      "60-second paced speaking drill without rushing",
-      "Follow-up topic talk to verify structure",
+      "3-step frame (Opening → Reason → Wrap-up)",
+      "60-second paced speaking drill",
+      "Follow-up topic talk check",
     ],
   },
   interview: {
     key: "act-interview",
     modeLabel: "1-on-1 Interview",
-    studentBadge: "Grade 9 · Rohan K. · 2-Min Interview",
+    studentBadge: "Grade 9 · Rohan K. · 2m Q&A",
     taskLabel: "Activity · Guided 1-on-1 Interview",
-    prompt: "“Interviewer: Tell me about a team challenge you faced and how you helped solve it.”",
+    prompt: "“Tell me about a team problem you faced and how you helped solve it.”",
     quoteHtml:
-      "“During our science model build, our motor stopped working… <mark>um, I listened to both teammates first</mark> and <mark>we split testing into two quick checks</mark> so we finished on time.”",
+      "“Our science motor failed… <mark>um, I listened to both teammates</mark> and <mark>split testing into two quick checks</mark> so we finished on time.”",
     duration: "1:18",
     seconds: 78,
     compIndex: 5,
     overallTier: "Developing",
     headlineSkill: "1-on-1 Interview Profile",
-    strengthTag: "✓ Strong Listening & Relevant Answer",
-    gapTag: "⚡ Focus: Hesitation Under Follow-Ups",
+    strengthTag: "✓ Attentive & On-Topic",
+    gapTag: "⚡ Focus: Follow-Up Poise",
     skills: [
       { name: "Confidence", pct: 58, focus: true },
       { name: "Fluency", pct: 66 },
@@ -58,26 +57,26 @@ export const ACTIVITY_MODES = {
       { name: "Listening", pct: 91 },
     ],
     planSteps: [
-      "10-second calm pause routine before answering",
-      "STAR interview story practice (Situation → Action → Result)",
-      "2-minute mock follow-up interview check",
+      "10-second calm pause before answering",
+      "Situation → Action → Result story drill",
+      "2-minute mock interview follow-up",
     ],
   },
   gd: {
     key: "act-gd",
     modeLabel: "Group Discussion",
-    studentBadge: "Grade 10 · Ananya & Peers · 4-Student GD",
-    taskLabel: "Activity · Collaborative Group Discussion",
-    prompt: "“Group Topic: Should schools replace written homework with weekly team projects?”",
+    studentBadge: "Grade 10 · Ananya · 4-Peer GD",
+    taskLabel: "Activity · 4-Student Group Discussion",
+    prompt: "“Should schools replace written homework with weekly team projects?”",
     quoteHtml:
-      "“<mark>Building on Kabir’s point about teamwork,</mark> projects teach real planning—<mark>however, keeping 20 minutes of quiet practice</mark> ensures nobody falls behind in basics.”",
+      "“<mark>Building on Kabir’s teamwork point,</mark> projects build planning—<mark>however, 20 minutes of quiet practice</mark> keeps core basics strong.”",
     duration: "1:12",
     seconds: 72,
     compIndex: 6,
     overallTier: "Advanced",
     headlineSkill: "Group Discussion Profile",
-    strengthTag: "✓ Connects Peers’ Ideas & Leads Calmly",
-    gapTag: "⚡ Focus: Keep Points Under 25 Seconds",
+    strengthTag: "✓ Connects Peers & Leads",
+    gapTag: "⚡ Focus: 20s Concise Turns",
     skills: [
       { name: "Confidence", pct: 90 },
       { name: "Fluency", pct: 87 },
@@ -88,25 +87,25 @@ export const ACTIVITY_MODES = {
     ],
     planSteps: [
       "Crisp 20-second point summary drill",
-      "Invite quieter teammates into the discussion",
+      "Invite quieter teammates into turns",
       "Next group discussion leadership check",
     ],
   },
   reading: {
     key: "act-reading",
     modeLabel: "Reading & Writing",
-    studentBadge: "Grade 7 · Aarav T. · Reading & Summary",
-    taskLabel: "Activity · Expressive Reading & Written Summary",
-    prompt: "“Read the short passage aloud clearly, then write a 3-sentence summary in your own words.”",
+    studentBadge: "Grade 7 · Aarav T. · Read & Write",
+    taskLabel: "Activity · Reading & 3-Line Summary",
+    prompt: "“Read the passage aloud smoothly, then write a 3-sentence summary.”",
     quoteHtml:
-      "“<mark>Read passage aloud smoothly at a natural pace.</mark> Written note: The inventor failed three times <mark>and then</mark> tried a lighter wing <mark>and then</mark> it finally flew.”",
+      "“<mark>Read aloud smoothly at natural pace.</mark> Summary: He failed thrice <mark>and then</mark> built a lighter wing <mark>and then</mark> flew.”",
     duration: "0:46",
     seconds: 46,
     compIndex: 1,
     overallTier: "Developing",
     headlineSkill: "Reading & Writing Profile",
-    strengthTag: "✓ Smooth Reading Fluency & Clear Words",
-    gapTag: "⚡ Focus: Written Sentence Links & Structure",
+    strengthTag: "✓ Smooth Reading Fluency",
+    gapTag: "⚡ Focus: Sentence Connectors",
     skills: [
       { name: "Confidence", pct: 79 },
       { name: "Fluency", pct: 85 },
@@ -116,9 +115,9 @@ export const ACTIVITY_MODES = {
       { name: "Listening", pct: 80 },
     ],
     planSteps: [
-      "Replace repeated 'and then' with 'First', 'Because', 'Finally'",
-      "3-sentence clear written summary frame",
-      "Fresh passage reading & short writing check",
+      "Use 'First', 'Because', 'Finally' instead of 'and then'",
+      "3-sentence structured summary frame",
+      "Fresh reading & short writing check",
     ],
   },
 };
@@ -138,14 +137,14 @@ export const SAMPLE_REPORTS = {
   middle: {
     student: "Maya L.",
     grade: "Grade 8 · Middle School",
-    term: "Term 2 Student Communication Report",
+    term: "Term 2 Communication Report",
     overallTier: "Proficient",
     growthNote: "Term 1: Developing → Term 2: Proficient ↑",
     activities: [
-      { name: "Topic Speaking", meta: "60s talk · Completed ✓" },
-      { name: "1-on-1 Interview", meta: "Guided Q&A · Completed ✓" },
-      { name: "Group Discussion", meta: "4-peer GD · Completed ✓" },
-      { name: "Reading & Writing", meta: "Passage & summary ✓" },
+      { name: "Topic Speaking", meta: "60s talk · Done ✓" },
+      { name: "1-on-1 Interview", meta: "Guided Q&A · Done ✓" },
+      { name: "Group Discussion", meta: "4-peer GD · Done ✓" },
+      { name: "Reading & Writing", meta: "Read & summary ✓" },
     ],
     skills: [
       { name: "01 · Confidence & Poise", pct: 86 },
@@ -157,29 +156,26 @@ export const SAMPLE_REPORTS = {
       { name: "07 · Group Discussion Skills", pct: 81 },
       { name: "08 · Writing & Situation Fit", pct: 77 },
     ],
-    strengths:
-      "Speaks comfortably with expressive tone, listens carefully to interview questions, and supports points with clear school examples.",
-    focusArea:
-      "Rushes the closing sentence in 60-second topic talks when ideas aren’t ordered before starting.",
-    teacherNote:
-      "Reviewed & Approved by Ms. R. Sharma (Communication Lead) — Visible jump in speaking confidence since Term 1.",
+    strengths: "Confident voice, expressive tone, and clear interview examples.",
+    focusArea: "Rushes closing points in 60s talks without a quick pre-outline.",
+    teacherNote: "Approved by Ms. R. Sharma — Clear jump in speaking poise since Term 1.",
     planSteps: [
-      "Use the 3-step speaking frame (Opening Point → Clear Reason → Calm Wrap-up)",
-      "Complete two 60-second paced topic talks without rushing the ending",
-      "Term 3 follow-up check across topic speaking and group discussion",
+      "3-step frame (Opening Point → Reason → Calm Wrap-up)",
+      "Two 60-second paced topic talks",
+      "Term 3 speaking & group discussion check",
     ],
   },
   primary: {
     student: "Aarav T.",
     grade: "Grade 5 · Primary School",
-    term: "Term 2 Student Communication Report",
+    term: "Term 2 Communication Report",
     overallTier: "Developing",
     growthNote: "Term 1: Emerging → Term 2: Developing ↑",
     activities: [
-      { name: "Topic Speaking", meta: "45s book talk · Completed ✓" },
-      { name: "1-on-1 Interview", meta: "Friendly Q&A · Completed ✓" },
-      { name: "Group Discussion", meta: "Story circle · Completed ✓" },
-      { name: "Reading & Writing", meta: "Story read & note ✓" },
+      { name: "Topic Speaking", meta: "45s book talk · Done ✓" },
+      { name: "1-on-1 Interview", meta: "Friendly Q&A · Done ✓" },
+      { name: "Group Discussion", meta: "Story circle · Done ✓" },
+      { name: "Reading & Writing", meta: "Story & note ✓" },
     ],
     skills: [
       { name: "01 · Confidence & Poise", pct: 74 },
@@ -191,29 +187,26 @@ export const SAMPLE_REPORTS = {
       { name: "07 · Group Discussion Skills", pct: 70 },
       { name: "08 · Writing & Situation Fit", pct: 68 },
     ],
-    strengths:
-      "Reads aloud smoothly with lively expression and recalls key listening story details accurately.",
-    focusArea:
-      "Links ideas with repeated 'and then' loops when retelling stories or writing short summaries.",
-    teacherNote:
-      "Reviewed & Approved by Mr. D. Thomas (Primary Coordinator) — Participating much more happily in group circles.",
+    strengths: "Smooth, expressive story reading and accurate listening recall.",
+    focusArea: "Uses repeated 'and then' loops when retelling or writing notes.",
+    teacherNote: "Approved by Mr. D. Thomas — Happier speaking up in small circles.",
     planSteps: [
-      "Practice retelling stories using 'First', 'Because', and 'Finally'",
-      "Complete two 4-picture story ordering activities",
-      "Next expressive reading and 3-sentence summary check",
+      "Retell stories with 'First', 'Because', 'Finally'",
+      "Two 4-picture story ordering tasks",
+      "Next reading & 3-sentence summary check",
     ],
   },
   senior: {
     student: "Ananya R.",
     grade: "Grade 11 · Senior School",
-    term: "Term 2 Student Communication Report",
+    term: "Term 2 Communication Report",
     overallTier: "Advanced",
     growthNote: "Term 1: Proficient → Term 2: Advanced ↑",
     activities: [
-      { name: "Topic Speaking", meta: "90s issue pitch · Completed ✓" },
-      { name: "1-on-1 Interview", meta: "Mock panel Q&A · Completed ✓" },
-      { name: "Group Discussion", meta: "5-peer consensus · Completed ✓" },
-      { name: "Reading & Writing", meta: "Formal proposal ✓" },
+      { name: "Topic Speaking", meta: "90s pitch · Done ✓" },
+      { name: "1-on-1 Interview", meta: "Mock panel · Done ✓" },
+      { name: "Group Discussion", meta: "5-peer GD · Done ✓" },
+      { name: "Reading & Writing", meta: "Proposal ✓" },
     ],
     skills: [
       { name: "01 · Confidence & Poise", pct: 91 },
@@ -225,16 +218,13 @@ export const SAMPLE_REPORTS = {
       { name: "07 · Group Discussion Skills", pct: 92 },
       { name: "08 · Writing & Situation Fit", pct: 89 },
     ],
-    strengths:
-      "Guides group discussions calmly, builds respectfully on classmates’ ideas, and answers unexpected interview follow-ups with poise.",
-    focusArea:
-      "Can keep individual turns under 25 seconds during fast multi-speaker discussions.",
-    teacherNote:
-      "Reviewed & Approved by Dr. K. Menon (Senior Academic Head) — Strong readiness for university and leadership interviews.",
+    strengths: "Guides group consensus calmly and handles surprise interview follow-ups.",
+    focusArea: "Keep individual points under 25 seconds in fast discussions.",
+    teacherNote: "Approved by Dr. K. Menon — Strong university interview readiness.",
     planSteps: [
-      "Crisp 20-second core-point summary drill",
-      "Draw quieter teammates into shared group consensus",
-      "Term 3 mock admission interview & discussion check",
+      "20-second crisp summary drill",
+      "Bring quieter teammates into group consensus",
+      "Term 3 mock panel interview check",
     ],
   },
 };

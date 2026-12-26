@@ -1,23 +1,23 @@
 /* ==========================================================================
    PARROT AI — Solution Bento Interactive Data (#solution)
-   Simple, visual, zero-jargon school examples.
+   Ultra-crisp, zero-jargon visual micro-copy.
    ========================================================================== */
 
 export const SPARK_MILESTONES = [
   {
-    label: "<strong>Term 1</strong> · Hesitates when speaking on unseen topics",
+    label: "<strong>Term 1</strong> · Hesitates on unseen topics",
     tier: "Emerging",
   },
   {
-    label: "<strong>Term 2</strong> · Organizes main point and reason clearly",
+    label: "<strong>Term 2</strong> · Clear main point &amp; reason",
     tier: "Developing",
   },
   {
-    label: "<strong>Term 3</strong> · Answers 1-on-1 interview questions smoothly",
+    label: "<strong>Term 3</strong> · Confident in 1-on-1 interviews",
     tier: "Proficient",
   },
   {
-    label: "<strong>Term 4</strong> · Leads group discussion with clear examples",
+    label: "<strong>Term 4</strong> · Leads group discussions calmly",
     tier: "Advanced",
   },
 ];
@@ -26,34 +26,34 @@ export const DRAFT_QUEUE = [
   {
     student: "Grade 8 · Aarav M. (Topic Speaking)",
     tier: "Developing",
-    note: "“Confident voice & fluency — needs clearer 3-step idea order.”",
+    note: "“Confident voice — needs 3-step idea order.”",
   },
   {
     student: "Grade 7 · Maya L. (1-on-1 Interview)",
     tier: "Proficient",
-    note: "“Listens carefully and supports every answer with a clear example.”",
+    note: "“Listens well and answers with clear examples.”",
   },
   {
     student: "Grade 10 · Kabir S. (Group Discussion)",
     tier: "Advanced",
-    note: "“Builds respectfully on peers’ points and summarizes group consensus.”",
+    note: "“Builds on peers and guides group summary.”",
   },
 ];
 
 export const BRANCH_PLANS = {
   sequence: {
-    heading: "Personal Plan · Freezes in Interviews",
-    w1: "1. Practice: Calm 30-second thinking prompt + friendly 1-on-1 guided Q&A warmups.",
-    w2: "2. Next Check: Short 3-question mock interview to measure confidence & fluency gain.",
+    heading: "Plan · Freezes in Interviews",
+    w1: "01 · Practice: 30s calm prep + guided 1-on-1 Q&A.",
+    w2: "02 · Next Check: 3-question mock interview.",
   },
   counter: {
-    heading: "Personal Plan · Ideas Jump Out of Order",
-    w1: "1. Practice: Simple 3-box speaking frame (Main Point → Because → Real Example).",
-    w2: "2. Next Check: 60-second topic talk on a fresh prompt to verify clear structure.",
+    heading: "Plan · Ideas Jump Out of Order",
+    w1: "01 · Practice: 3-step frame (Point → Reason → Example).",
+    w2: "02 · Next Check: 60s topic talk on a fresh prompt.",
   },
   register: {
-    heading: "Personal Plan · Quiet in Group Discussions",
-    w1: "1. Practice: Easy turn-entry starters (“Building on that…”, “One example is…”) in small groups.",
-    w2: "2. Next Check: 4-student group discussion tracking constructive participation.",
+    heading: "Plan · Quiet in Group Discussions",
+    w1: "01 · Practice: Simple turn-entry starters in small groups.",
+    w2: "02 · Next Check: 4-peer group discussion turn check.",
   },
 };
