@@ -136,6 +136,19 @@
   <link rel="stylesheet" href="css/07-competency-deck.css" />
   <link rel="stylesheet" href="css/08-sections-forms-modals.css" />
   <link rel="stylesheet" href="css/09-responsive.css" />
+  <link rel="modulepreload" href="js/main.js" />
+  <link rel="modulepreload" href="js/ui/motion.js" />
+  <link rel="modulepreload" href="js/ui/studio-evaluator.js" />
+  <link rel="modulepreload" href="js/ui/bento-widgets.js" />
+  <link rel="modulepreload" href="js/ui/orbital-loop.js" />
+  <link rel="modulepreload" href="js/ui/competency-deck.js" />
+  <link rel="modulepreload" href="js/ui/roles-and-pilot.js" />
+  <link rel="modulepreload" href="js/ui/navigation.js" />
+  <link rel="modulepreload" href="js/data/competencies.js" />
+  <link rel="modulepreload" href="js/data/studio-samples.js" />
+  <link rel="modulepreload" href="js/data/bento-data.js" />
+  <link rel="modulepreload" href="js/data/process-phases.js" />
+  <link rel="modulepreload" href="js/diagrams/card-diagrams.js" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -186,10 +199,10 @@
 
         <!-- Mobile Drawer Footer Actions -->
         <div class="nav-drawer-footer">
-          <button type="button" class="btn btn--light btn--sm" id="drawerSandboxBtn" style="width: 100%;">
+          <button type="button" class="btn btn--light btn--sm btn--block" id="drawerSandboxBtn">
             Visual Preview
           </button>
-          <a href="#pilot" class="btn btn--dark btn--sm" id="drawerPilotLink" style="width: 100%;">
+          <a href="#pilot" class="btn btn--dark btn--sm btn--block" id="drawerPilotLink">
             Book a School Demo →
           </a>
         </div>
@@ -898,7 +911,7 @@
           <div class="section-head-split orbital-head" data-reveal>
             <div>
               <span class="section-tag"><span class="section-tag__num">03</span><span>How It Works</span></span>
-              <h2 class="h-section" id="howItWorksHeading" style="margin-bottom: 0;">
+              <h2 class="h-section h-section--flush" id="howItWorksHeading">
                 Five simple steps, <span class="serif-italic-on-dark">one continuous</span> growth loop.
               </h2>
             </div>
@@ -975,7 +988,7 @@
         <div class="filter-toolbar" data-reveal>
           <div>
             <span class="section-tag"><span class="section-tag__num">04</span><span>8 Core Skill Parameters</span></span>
-            <h2 class="h-section" id="competenciesHeading" style="margin-bottom: 0.25rem;">
+            <h2 class="h-section h-section--flush" id="competenciesHeading">
               Eight clear skills behind every confident communicator.
             </h2>
           </div>
@@ -999,7 +1012,7 @@
           <div class="deck-stage-col">
             <div class="deck-mobile-picker">
               <label for="deckMobileSelect">Choose a core communication skill</label>
-              <select id="deckMobileSelect" class="select" style="width: 100%;"></select>
+              <select id="deckMobileSelect" class="select btn--block"></select>
             </div>
 
             <div class="designer-deck-stack" id="designerDeckStack" aria-live="polite" aria-atomic="true">
@@ -1035,7 +1048,7 @@
         <div class="filter-toolbar" data-reveal>
           <div>
             <span class="section-tag"><span class="section-tag__num">05</span><span>Why Schools Buy</span></span>
-            <h2 class="h-section" id="rolesHeading" style="margin-bottom: 0;">
+            <h2 class="h-section h-section--flush" id="rolesHeading">
               Clear value for principals, teachers, and parents.
             </h2>
           </div>
@@ -1059,8 +1072,8 @@
           <div class="role-panel" id="rpanel-leader" role="tabpanel" aria-labelledby="rtab-leader">
             <div class="role-grid">
               <div>
-                <h3 class="h-section" style="font-size: 1.5rem;">Visible communication growth across every grade.</h3>
-                <p class="subcopy" style="font-size: 0.94rem;">
+                <h3 class="h-section h-section--role">Visible communication growth across every grade.</h3>
+                <p class="subcopy subcopy--compact">
                   Measurable proof for parent meetings and school admissions.
                 </p>
                 <ul class="clean-list">
@@ -1145,8 +1158,8 @@
           <div class="role-panel" id="rpanel-teacher" role="tabpanel" aria-labelledby="rtab-teacher" hidden>
             <div class="role-grid">
               <div>
-                <h3 class="h-section" style="font-size: 1.5rem;">Review 40 students in 25 minutes—not 6 hours.</h3>
-                <p class="subcopy" style="font-size: 0.94rem;">
+                <h3 class="h-section h-section--role">Review 40 students in 25 minutes—not 6 hours.</h3>
+                <p class="subcopy subcopy--compact">
                   Teachers coach students instead of replaying raw audio files.
                 </p>
                 <ul class="clean-list">
@@ -1194,8 +1207,8 @@
           <div class="role-panel" id="rpanel-student" role="tabpanel" aria-labelledby="rtab-student" hidden>
             <div class="role-grid">
               <div>
-                <h3 class="h-section" style="font-size: 1.5rem;">Calm practice for students. Clear proof for parents.</h3>
-                <p class="subcopy" style="font-size: 0.94rem;">
+                <h3 class="h-section h-section--role">Calm practice for students. Clear proof for parents.</h3>
+                <p class="subcopy subcopy--compact">
                   Private, low-anxiety growth—with zero public leaderboards.
                 </p>
                 <ul class="clean-list">
@@ -1238,7 +1251,7 @@
         <div class="section-head-split" data-reveal>
           <div>
             <span class="section-tag"><span class="section-tag__num">06</span><span>Why Parrot AI Wins</span></span>
-            <h2 class="h-section" id="comparisonHeading" style="margin-bottom: 0;">
+            <h2 class="h-section h-section--flush" id="comparisonHeading">
               Why schools choose Parrot AI over partial tools.
             </h2>
           </div>
@@ -1546,12 +1559,12 @@
               </div>
             </div>
 
-            <div style="margin-top: 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div class="pilot-submit-row">
               <button type="submit" class="btn btn--dark" id="submitPilotBtn">
                 <span>Book a School Demo</span>
                 <span class="btn__icon-shift" aria-hidden="true">→</span>
               </button>
-              <span style="font-size: 0.76rem; color: var(--ink-400);" id="pilotSubmitStatus" aria-live="polite"></span>
+              <span class="pilot-submit-status" id="pilotSubmitStatus" aria-live="polite"></span>
             </div>
 
             <div class="demo-trust-strip" aria-label="Demo session assurances">
@@ -1563,12 +1576,12 @@
 
           <!-- Server-Persisted Confirmation Receipt -->
           <div class="receipt-card" id="pilotReceiptBox" hidden aria-live="polite">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+            <div class="receipt-head">
               <span class="tier-badge" data-tier="Proficient" id="receiptRefBadge">Confirmed · PAI-2026-0000</span>
-              <span style="font-family: var(--font-mono); font-size: 0.71rem; color: var(--ink-500);" id="receiptTime"></span>
+              <span class="receipt-time" id="receiptTime"></span>
             </div>
             <pre class="receipt-pre" id="receiptBriefText"></pre>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <div class="receipt-actions">
               <button type="button" class="btn btn--dark btn--sm" id="copyReceiptBtn">Copy Summary</button>
               <button type="button" class="btn btn--light btn--sm" id="downloadReceiptBtn">Download (.TXT)</button>
               <a href="mailto:" class="btn btn--light btn--sm" id="emailReceiptLink">Share via Email ↗</a>

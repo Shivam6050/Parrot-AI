@@ -746,6 +746,25 @@
   color: var(--ink-500);
 }
 
+.pilot-submit-row {
+  margin-top: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pilot-submit-status {
+  font-size: 0.76rem;
+  color: var(--ink-500);
+}
+
+.pilot-submit-status.is-error {
+  color: var(--danger-fg);
+  font-weight: 550;
+}
+
 .receipt-card {
   margin-top: 1.2rem;
   padding: 1.05rem;
@@ -753,6 +772,26 @@
   border: 1px solid var(--brand-border);
   border-radius: var(--r-md);
   animation: panelEnter 0.3s var(--ease-out-expo) both;
+}
+
+.receipt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.receipt-time {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-500);
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .receipt-pre {

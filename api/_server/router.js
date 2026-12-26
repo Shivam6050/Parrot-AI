@@ -13,6 +13,7 @@
 const fs = require("node:fs");
 const net = require("node:net");
 const path = require("node:path");
+const zlib = require("node:zlib");
 const crypto = require("node:crypto");
 const { store, ROOT, IS_VERCEL } = require("./store");
 const { evaluateStudentResponse } = require("./rubric-engine");
@@ -334,22 +335,37 @@ async function forwardLeadWebhook(pilot) {
   const webhookUrl = String(process.env.LEAD_WEBHOOK_URL || "").trim();
   if (!webhookUrl || !isSafeHttpsWebhook(webhookUrl)) return;
   const webhookSecret = String(process.env.LEAD_WEBHOOK_SECRET || "").trim();
-  try {
-    // redirect: "manual" prevents SSRF open-redirect abuse while cleanly handling Google Apps Script 302 responses
-    await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      redirect: "manual",
-      body: JSON.stringify({
-        source: "parrot-ai-landing-page",
-        secret: webhookSecret,
-        submittedAt: pilot.createdAt,
-        pilot,
-      }),
-      signal: AbortSignal.timeout(4500),
-    });
-  } catch (_err) {
-    // Non-blocking: never leak upstream webhook details to client
+  const payload = JSON.stringify({
+    source: "parrot-ai-landing-page",
+    secret: webhookSecret,
+    submittedAt: pilot.createdAt,
+    pilot,
+  });
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      // redirect: "manual" prevents SSRF open-redirect abuse while cleanly handling Google Apps Script 302 responses
+      const res = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        redirect: "manual",
+        body: payload,
+        signal: AbortSignal.timeout(4500),
+      });
+      if ((res.status >= 200 && res.status < 300) || res.status === 302 || res.status === 303) {
+        return;
+      }
+      if (res.status < 500 || attempt === 1) {
+        console.warn(`[webhook] Upstream returned HTTP ${res.status} for ref ${pilot.refCode}`);
+        return;
+      }
+    } catch (_err) {
+      if (attempt === 1) {
+        console.warn(`[webhook] Delivery failed after retry for ref ${pilot.refCode}`);
+        return;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 320));
   }
 }
 
@@ -632,17 +648,54 @@ async function requestHandlerInner(req, res) {
     if (statErr || !stats.isFile() || stats.isSymbolicLink()) {
       return serve404(res, false);
     }
+    const ext = path.extname(target).toLowerCase();
+    const etag = `"${stats.size.toString(16)}-${Math.trunc(stats.mtimeMs).toString(16)}"`;
+    const cacheHeader =
+      ext === ".html"
+        ? "no-cache"
+        : "public, max-age=3600, stale-while-revalidate=86400";
+
+    if (req.headers && req.headers["if-none-match"] === etag) {
+      res.writeHead(304, {
+        ...BASE_SECURITY_HEADERS,
+        ETag: etag,
+        "Cache-Control": cacheHeader,
+      });
+      res.end();
+      return;
+    }
+
     fs.readFile(target, (err, data) => {
       if (err) {
         return serve404(res, false);
       }
-      const ext = path.extname(target).toLowerCase();
-      res.writeHead(200, {
+      const compressible =
+        data.length > 512 &&
+        (ext === ".html" ||
+          ext === ".css" ||
+          ext === ".js" ||
+          ext === ".mjs" ||
+          ext === ".svg" ||
+          ext === ".json" ||
+          ext === ".webmanifest" ||
+          ext === ".xml" ||
+          ext === ".txt");
+      const acceptEnc = String((req.headers && req.headers["accept-encoding"]) || "");
+      const useGzip = compressible && /\bgzip\b/i.test(acceptEnc);
+      const outBuf = useGzip ? zlib.gzipSync(data, { level: 6 }) : data;
+
+      const headers = {
         ...BASE_SECURITY_HEADERS,
         "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
-        "Cache-Control": "no-cache",
-      });
-      res.end(method === "HEAD" ? undefined : data);
+        "Cache-Control": cacheHeader,
+        ETag: etag,
+        Vary: "Accept-Encoding",
+      };
+      if (useGzip) {
+        headers["Content-Encoding"] = "gzip";
+      }
+      res.writeHead(200, headers);
+      res.end(method === "HEAD" ? undefined : outBuf);
     });
   });
 }

@@ -124,22 +124,32 @@ body {
   position: relative;
 }
 
-/* Tactile Italian Cotton-Paper Micro-Grain Veil (Zero Network Cost, CSP-Safe Data SVG) */
+/* Tactile Cotton-Paper Micro-Grain Veil (Zero SVG Filter or Blend-Mode Paint Overhead) */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 250;
-  opacity: 0.022;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  transform: translateZ(0);
+  background-size: 24px 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='%23231A12'%3E%3Ccircle cx='3' cy='4' r='0.55'/%3E%3Ccircle cx='14' cy='2' r='0.45'/%3E%3Ccircle cx='21' cy='8' r='0.5'/%3E%3Ccircle cx='8' cy='11' r='0.45'/%3E%3Ccircle cx='18' cy='15' r='0.55'/%3E%3Ccircle cx='4' cy='19' r='0.5'/%3E%3Ccircle cx='12' cy='21' r='0.45'/%3E%3Ccircle cx='22' cy='22' r='0.4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-@media print {
+@media (pointer: coarse), print {
   body::after {
     display: none !important;
   }
+}
+
+/* Defer Offscreen Layout & Paint Work on Deep Below-the-Fold Sections */
+#comparison,
+#safeguards,
+#faq,
+#pilot {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 button,

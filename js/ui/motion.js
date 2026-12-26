@@ -128,7 +128,7 @@ export function bindDeckSwipeAndKeys(containerEl, onStep) {
   });
 }
 
-export function initGlobalScrollAndSpotlight({ onResize } = {}) {
+export function initGlobalScrollAndSpotlight({ onScroll, onResize } = {}) {
   let rafSpot = false;
   document.addEventListener(
     "pointermove",
@@ -183,37 +183,66 @@ export function initGlobalScrollAndSpotlight({ onResize } = {}) {
   const progressBar = document.getElementById("scrollProgressBar");
   const siteHeader = document.getElementById("siteHeader");
   const appBezel = document.getElementById("workspace");
+  let cachedMaxScroll = 1;
+  let cachedWideViewport = window.innerWidth > 840;
 
-  function handleScrollEffects() {
+  function recomputeScrollBounds() {
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    cachedWideViewport = window.innerWidth > 840;
+  }
+
+  function applyScrollFrame() {
     const y = window.scrollY || 0;
     if (siteHeader) {
       siteHeader.classList.toggle("is-scrolled", y > 14);
     }
-    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.max(0, Math.min(1, y / docHeight));
+    const ratio = Math.max(0, Math.min(1, y / cachedMaxScroll));
     if (progressBar) {
       progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
-    if (appBezel && !reducedMotion.matches && window.innerWidth > 840) {
+    if (appBezel && !reducedMotion.matches && cachedWideViewport && y <= 380) {
       const heroProgress = Math.max(0, Math.min(1, y / 340));
       const tilt = ((1 - heroProgress) * 2.2).toFixed(2);
       const lift = ((1 - heroProgress) * 6).toFixed(1);
       appBezel.style.setProperty("--hero-tilt", `${tilt}deg`);
       appBezel.style.setProperty("--hero-lift", `${lift}px`);
     }
+    if (onScroll) onScroll(y);
   }
 
-  window.addEventListener("scroll", handleScrollEffects, { passive: true });
-  handleScrollEffects();
+  let scrollRaf = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollRaf) return;
+      scrollRaf = true;
+      window.requestAnimationFrame(() => {
+        applyScrollFrame();
+        scrollRaf = false;
+      });
+    },
+    { passive: true }
+  );
+
+  recomputeScrollBounds();
+  applyScrollFrame();
+
+  document.querySelectorAll("details.faq-item").forEach((det) => {
+    det.addEventListener("toggle", () => {
+      recomputeScrollBounds();
+      if (onResize) onResize();
+    });
+  });
 
   let resizeRaf = false;
   window.addEventListener("resize", () => {
     if (resizeRaf) return;
     resizeRaf = true;
     window.requestAnimationFrame(() => {
+      recomputeScrollBounds();
       syncAllSlidingSegments();
       if (onResize) onResize();
-      handleScrollEffects();
+      applyScrollFrame();
       resizeRaf = false;
     });
   });

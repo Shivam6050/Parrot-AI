@@ -27,11 +27,11 @@ const csvBtn = document.getElementById("downloadCohortCsvBtn");
 if (csvBtn) {
   csvBtn.addEventListener("click", () => {
     const csv = [
-      "Notice,ILLUSTRATIVE SAMPLE SCHOOL REPORT - PARROT AI (GRADES 1-12)",
-      "Division,Grades,Activity_Completion_Pct,Emerging_Pct,Developing_Pct,Proficient_Pct,Advanced_Pct,Teacher_Approved_Pct",
-      "Primary,Grades 1-5,95%,20%,42%,30%,8%,100%",
-      "Middle,Grades 6-8,94%,14%,38%,36%,12%,100%",
-      "Senior,Grades 9-12,93%,9%,31%,42%,18%,100%",
+      "Notice,ILLUSTRATIVE SAMPLE SCHOOL PROGRESSION - PARROT AI (GRADES 1-12)",
+      "Division,Grades,Activity_Formats,Core_Skills_Checked,Emerging_Share,Developing_Share,Proficient_Share,Advanced_Share,Review_Workflow",
+      "Primary,Grades 1-5,Speaking / Interview / GD / Reading,8 Core Parameters,20%,42%,30%,8%,Teacher-Reviewed (~45s)",
+      "Middle,Grades 6-8,Speaking / Interview / GD / Reading,8 Core Parameters,14%,38%,36%,12%,Teacher-Reviewed (~45s)",
+      "Senior,Grades 9-12,Speaking / Interview / GD / Reading,8 Core Parameters,9%,31%,42%,18%,Teacher-Reviewed (~45s)",
     ].join("\n");
     downloadFile("parrot-ai-sample-school-report.csv", csv, "text/csv");
     showToast("Sample Report Exported", "Downloaded parrot-ai-sample-school-report.csv");
@@ -161,41 +161,61 @@ if (pilotForm) {
           website: websiteTrap,
         }),
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || "Submission error");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        const apiError = new Error(data.error || `Request failed (${res.status})`);
+        apiError.isServerReject = true;
+        apiError.field = data.field || null;
+        throw apiError;
+      }
 
       const briefText = formatPilotBrief(data.pilot);
-      document.getElementById("receiptRefBadge").textContent = `Confirmed · ${data.pilot.refCode}`;
+      const refBadge = document.getElementById("receiptRefBadge");
+      refBadge.textContent = `Confirmed · ${data.pilot.refCode}`;
+      refBadge.setAttribute("data-tier", "Proficient");
       document.getElementById("receiptTime").textContent = new Date(data.pilot.createdAt).toUTCString();
       receiptPre.textContent = briefText;
       syncEmailReceiptHref(briefText, schoolName, data.pilot.refCode);
       receiptBox.hidden = false;
       receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      statusSpan.classList.remove("is-error");
       statusSpan.textContent = "Demo request confirmed ✓";
 
       showToast(`Demo Request Confirmed · ${data.pilot.refCode}`, `Walkthrough brief prepared for ${schoolName}.`);
-    } catch (_err) {
-      const fallbackPilot = {
-        refCode: "PAI-SESSION-BRIEF",
-        createdAt: new Date().toISOString(),
-        schoolName,
-        location: schoolLocation,
-        contactName,
-        contactEmail,
-        divisions,
-        curriculum,
-        cohortSize,
-        objectives: pilotGoals,
-      };
-      const briefText = formatPilotBrief(fallbackPilot);
-      document.getElementById("receiptRefBadge").textContent = "Walkthrough Brief Ready";
-      document.getElementById("receiptTime").textContent = new Date(fallbackPilot.createdAt).toUTCString();
-      receiptPre.textContent = briefText;
-      syncEmailReceiptHref(briefText, schoolName, fallbackPilot.refCode);
-      receiptBox.hidden = false;
-      receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      statusSpan.textContent = "Agenda brief prepared ✓";
-      showToast("Demo Request Prepared", "Copy or download your session brief below.");
+    } catch (err) {
+      if (err && err.isServerReject) {
+        if (err.field) {
+          setErr(err.field, err.message);
+        }
+        statusSpan.classList.add("is-error");
+        statusSpan.textContent = err.message;
+        showToast("Unable to Submit Request", err.message);
+      } else {
+        const fallbackPilot = {
+          refCode: "LOCAL-DRAFT",
+          createdAt: new Date().toISOString(),
+          schoolName,
+          location: schoolLocation,
+          contactName,
+          contactEmail,
+          divisions,
+          curriculum,
+          cohortSize,
+          objectives: pilotGoals,
+        };
+        const briefText = formatPilotBrief(fallbackPilot);
+        const refBadge = document.getElementById("receiptRefBadge");
+        refBadge.textContent = "Offline Draft · Not Yet Sent";
+        refBadge.setAttribute("data-tier", "Developing");
+        document.getElementById("receiptTime").textContent = new Date(fallbackPilot.createdAt).toUTCString();
+        receiptPre.textContent = briefText;
+        syncEmailReceiptHref(briefText, schoolName, fallbackPilot.refCode);
+        receiptBox.hidden = false;
+        receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        statusSpan.classList.add("is-error");
+        statusSpan.textContent = "Network offline — share brief via email below or retry.";
+        showToast("Saved Local Draft Only", "Connection unavailable. Use Share via Email or retry.");
+      }
     } finally {
       submitBtn.disabled = false;
     }

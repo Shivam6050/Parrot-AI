@@ -106,23 +106,31 @@ export function initNavigation({
     });
   }
 
-  // Continuous Full-Document Scroll-Spy
+  // Zero-Reflow Cached Section Offsets for Continuous Scroll-Spy
   const spyTargets = navLinks
     .map((link) => {
       const id = link.getAttribute("data-nav-target");
       const sec = document.getElementById(id);
-      return sec ? { link, sec } : null;
+      return sec ? { link, sec, top: 0 } : null;
     })
     .filter(Boolean);
 
-  function updateScrollSpy() {
-    const threshold = 165;
-    const isDesktop = window.innerWidth > 1060;
+  let isDesktopNav = window.innerWidth > 1060;
+
+  function refreshScrollSpyMetrics() {
+    const scrollY = window.scrollY || 0;
+    isDesktopNav = window.innerWidth > 1060;
+    for (const item of spyTargets) {
+      item.top = item.sec.getBoundingClientRect().top + scrollY;
+    }
+  }
+
+  function updateScrollSpy(scrollY = window.scrollY || 0) {
+    const triggerLine = scrollY + 165;
     let activeItem = null;
     for (const item of spyTargets) {
-      if (isDesktop && item.link.classList.contains("site-nav__link--drawer-only")) continue;
-      const rect = item.sec.getBoundingClientRect();
-      if (rect.top <= threshold) {
+      if (isDesktopNav && item.link.classList.contains("site-nav__link--drawer-only")) continue;
+      if (item.top <= triggerLine) {
         activeItem = item;
       }
     }
@@ -141,7 +149,7 @@ export function initNavigation({
     if (changed || !activeItem) syncNavActivePill();
   }
 
-  window.addEventListener("scroll", updateScrollSpy, { passive: true });
+  refreshScrollSpyMetrics();
 
   const openCmdBtn = document.getElementById("openCmdBtn");
   const closeCmdBtn = document.getElementById("closeCmdBtn");
@@ -369,6 +377,27 @@ export function initNavigation({
           first.focus();
         }
       }
+    } else if (e.key === "Tab" && primaryNav && primaryNav.classList.contains("is-open")) {
+      const drawerNodes = [
+        ...Array.from(primaryNav.querySelectorAll('a[href], button:not([disabled])')).filter(
+          (el) => el.offsetParent !== null
+        ),
+        ...(mobileMenuBtn && mobileMenuBtn.offsetParent !== null ? [mobileMenuBtn] : []),
+      ];
+      if (drawerNodes.length > 0) {
+        const first = drawerNodes[0];
+        const last = drawerNodes[drawerNodes.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!primaryNav.contains(document.activeElement) && document.activeElement !== mobileMenuBtn) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     } else if (e.key === "Escape") {
       if (!cmdModal.hidden) {
         e.preventDefault();
@@ -380,5 +409,5 @@ export function initNavigation({
     }
   });
 
-  return { updateScrollSpy, syncNavActivePill };
+  return { updateScrollSpy, refreshScrollSpyMetrics, syncNavActivePill };
 }

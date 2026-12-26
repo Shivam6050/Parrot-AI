@@ -56,6 +56,27 @@ export function initStudioEvaluator() {
     }, 520);
   }
 
+  let cachedPreferredVoice = null;
+  function refreshPreferredVoice() {
+    try {
+      if (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || !voices.length) return;
+      cachedPreferredVoice =
+        voices.find((v) => /en-(GB|IN)/i.test(v.lang) && /natural|female|google|microsoft/i.test(v.name)) ||
+        voices.find((v) => /en-(GB|IN)/i.test(v.lang)) ||
+        voices.find((v) => /^en/i.test(v.lang)) ||
+        null;
+    } catch (_e) {
+      // Ignore restricted speech APIs
+    }
+  }
+
+  refreshPreferredVoice();
+  if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+    window.speechSynthesis.addEventListener("voiceschanged", refreshPreferredVoice);
+  }
+
   function stopBrowserVoice() {
     try {
       if ("speechSynthesis" in window) {
@@ -70,15 +91,12 @@ export function initStudioEvaluator() {
     try {
       if (!("speechSynthesis" in window) || !text) return false;
       window.speechSynthesis.cancel();
+      if (!cachedPreferredVoice) refreshPreferredVoice();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-GB";
       utter.rate = 0.98;
       utter.pitch = 1.02;
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const preferred =
-        voices.find((v) => /en-(GB|IN)/i.test(v.lang) && /natural|female|google|microsoft/i.test(v.name)) ||
-        voices.find((v) => /^en/i.test(v.lang));
-      if (preferred) utter.voice = preferred;
+      if (cachedPreferredVoice) utter.voice = cachedPreferredVoice;
       utter.onend = () => {
         if (state.audioPlaying) stopAudioScrubber();
       };
@@ -185,6 +203,19 @@ export function initStudioEvaluator() {
       startAudioFromTick(0);
     });
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state.audioPlaying) {
+      stopAudioScrubber();
+    }
+  });
+  window.addEventListener("pagehide", () => {
+    if (state.audioPlaying) {
+      stopAudioScrubber();
+    } else {
+      stopBrowserVoice();
+    }
+  });
 
   function setTierDots(level) {
     if (!studioTierDots) return;

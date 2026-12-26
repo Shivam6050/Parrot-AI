@@ -30,7 +30,7 @@
   background: linear-gradient(90deg, var(--brand) 0%, #B83B56 100%);
   transform-origin: left;
   transform: scaleX(0);
-  transition: transform 0.08s linear;
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -352,6 +352,10 @@
   font-size: 0.81rem;
 }
 
+.btn--block {
+  width: 100%;
+}
+
 .btn--dark {
   background: linear-gradient(180deg, #27211E 0%, #141210 100%);
   color: #FAF5EE;
@@ -532,6 +536,14 @@
   letter-spacing: -0.02em;
 }
 
+.h-section--flush {
+  margin-bottom: 0;
+}
+
+.h-section--role {
+  font-size: 1.5rem;
+}
+
 .text-muted {
   color: var(--ink-400);
   font-weight: 550;
@@ -546,6 +558,23 @@
   line-height: 1.62;
   max-width: 58ch;
   margin: 0;
+}
+
+.subcopy--compact {
+  font-size: 0.94rem;
+}
+
+.notfound-header-inner {
+  display: flex;
+  justify-content: space-between;
+}
+
+.notfound-title {
+  margin-bottom: 0.65rem;
+}
+
+.notfound-copy {
+  margin-inline: auto;
 }
 
 /* ==========================================================================

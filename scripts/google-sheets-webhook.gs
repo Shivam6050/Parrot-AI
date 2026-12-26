@@ -30,10 +30,14 @@ function sanitizeSheetCell(val) {
 function timingSafeStringEqual(a, b) {
   const strA = String(a || "");
   const strB = String(b || "");
-  if (!strA || strA.length !== strB.length) return false;
+  if (!strA || !strB) return false;
+  // Compare fixed 32-byte SHA-256 digests so secret length is never leaked via timing
+  const hashA = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, strA, Utilities.Charset.UTF_8);
+  const hashB = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, strB, Utilities.Charset.UTF_8);
+  if (hashA.length !== hashB.length) return false;
   let diff = 0;
-  for (let i = 0; i < strA.length; i++) {
-    diff |= strA.charCodeAt(i) ^ strB.charCodeAt(i);
+  for (let i = 0; i < hashA.length; i++) {
+    diff |= (hashA[i] & 0xff) ^ (hashB[i] & 0xff);
   }
   return diff === 0;
 }

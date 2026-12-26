@@ -29,23 +29,31 @@ const nav = initNavigation({
 });
 
 initGlobalScrollAndSpotlight({
+  onScroll: (y) => {
+    nav.updateScrollSpy(y);
+  },
   onResize: () => {
+    nav.refreshScrollSpyMetrics();
     nav.updateScrollSpy();
     nav.syncNavActivePill();
   },
 });
 
 studio.renderStudio(false);
+nav.refreshScrollSpyMetrics();
 nav.updateScrollSpy();
 
 window.requestAnimationFrame(() => {
   syncAllSlidingSegments();
+  nav.refreshScrollSpyMetrics();
   nav.syncNavActivePill();
 });
 
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     syncAllSlidingSegments();
+    nav.refreshScrollSpyMetrics();
+    nav.updateScrollSpy();
     nav.syncNavActivePill();
   });
 }
