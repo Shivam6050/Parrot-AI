@@ -44,8 +44,52 @@ export function initStudioEvaluator() {
   const studioPlanSteps = document.getElementById("studioPlanSteps");
   const studioApproveStatus = document.getElementById("studioApproveStatus");
   const studioApproveBtn = document.getElementById("studioApproveBtn");
+  const studioBridgeCircle = document.querySelector(".studio-bridge__circle");
 
-  // Populate compact waveform bars
+  function pulseBridge() {
+    if (!studioBridgeCircle) return;
+    studioBridgeCircle.classList.remove("is-pulsing");
+    void studioBridgeCircle.offsetWidth;
+    studioBridgeCircle.classList.add("is-pulsing");
+    setTimeout(() => {
+      studioBridgeCircle.classList.remove("is-pulsing");
+    }, 520);
+  }
+
+  function startAudioFromTick(initialTick = 0) {
+    if (state.audioTimer) clearInterval(state.audioTimer);
+    const sample = getActiveModeData();
+    state.audioPlaying = true;
+    state.audioTick = initialTick;
+    if (studioTraceIcon) studioTraceIcon.textContent = "■";
+    if (studioTraceLabel) studioTraceLabel.textContent = "Stop";
+
+    const updateWaveFrame = () => {
+      const progress = state.audioTick / Math.max(1, waveSticks.length);
+      waveSticks.forEach((s, idx) => {
+        s.classList.toggle("is-played", idx < state.audioTick);
+      });
+      const curSec = Math.min(sample.seconds, Math.round(progress * sample.seconds));
+      const mins = Math.floor(curSec / 60);
+      const secs = String(curSec % 60).padStart(2, "0");
+      if (studioDuration) {
+        studioDuration.textContent = `${mins}:${secs} / ${sample.duration}`;
+      }
+    };
+
+    updateWaveFrame();
+    pulseBridge();
+
+    state.audioTimer = setInterval(() => {
+      state.audioTick += 1;
+      updateWaveFrame();
+      if (state.audioTick >= waveSticks.length) {
+        stopAudioScrubber();
+      }
+    }, 110);
+  }
+
+  // Populate compact interactive waveform bars (click any bar to scrub & listen)
   const waveSticks = [];
   if (studioMiniWave) {
     for (let i = 0; i < 28; i++) {
@@ -53,6 +97,9 @@ export function initStudioEvaluator() {
       stick.className = "wave-stick";
       const h = 5 + ((i * 9 + (i % 4) * 4) % 13);
       stick.style.height = `${h}px`;
+      stick.addEventListener("click", () => {
+        startAudioFromTick(i + 1);
+      });
       studioMiniWave.appendChild(stick);
       waveSticks.push(stick);
     }
@@ -90,28 +137,7 @@ export function initStudioEvaluator() {
         stopAudioScrubber();
         return;
       }
-      const sample = getActiveModeData();
-      state.audioPlaying = true;
-      state.audioTick = 0;
-      if (studioTraceIcon) studioTraceIcon.textContent = "■";
-      if (studioTraceLabel) studioTraceLabel.textContent = "Stop";
-
-      state.audioTimer = setInterval(() => {
-        state.audioTick += 1;
-        const progress = state.audioTick / Math.max(1, waveSticks.length);
-        waveSticks.forEach((s, idx) => {
-          s.classList.toggle("is-played", idx < state.audioTick);
-        });
-        const curSec = Math.min(sample.seconds, Math.round(progress * sample.seconds));
-        const mins = Math.floor(curSec / 60);
-        const secs = String(curSec % 60).padStart(2, "0");
-        if (studioDuration) {
-          studioDuration.textContent = `${mins}:${secs} / ${sample.duration}`;
-        }
-        if (state.audioTick >= waveSticks.length) {
-          stopAudioScrubber();
-        }
-      }, 110);
+      startAudioFromTick(0);
     });
   }
 
@@ -251,6 +277,7 @@ export function initStudioEvaluator() {
 
     if (withTransition && studioFlowGrid) {
       animatePanel(studioFlowGrid);
+      pulseBridge();
     }
   }
 

@@ -21,6 +21,7 @@ export function initCompetencyDeck({ selectStudioTab }) {
     deckStack.innerHTML = COMPETENCIES.map(
       (c, i) => `
       <article class="designer-comp-card" data-tone="${i % 4}" data-stack-pos="rest" data-card="${i}" aria-hidden="true">
+        <span class="dcard-watermark" aria-hidden="true">${c.num}</span>
         <div class="dcard-top">
           <div>
             <span class="dcard-kicker">Core Skill ${c.num} / 08</span>

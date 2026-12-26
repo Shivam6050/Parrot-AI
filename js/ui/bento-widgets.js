@@ -5,7 +5,25 @@
 import { SPARK_MILESTONES, DRAFT_QUEUE, BRANCH_PLANS } from "../data/bento-data.js";
 import { animatePanel, showToast } from "./motion.js";
 
-export function initBentoWidgets() {
+export function initBentoWidgets({ selectStudioTab } = {}) {
+const activityJumpTiles = Array.from(document.querySelectorAll("[data-jump-activity]"));
+activityJumpTiles.forEach((tile) => {
+  tile.addEventListener("click", () => {
+    const mode = tile.getAttribute("data-jump-activity") || "speaking";
+    if (selectStudioTab) selectStudioTab(mode, true, null);
+    const ws = document.getElementById("workspace");
+    if (ws) ws.scrollIntoView({ behavior: "smooth" });
+    const outcomeCard = document.getElementById("studioOutcomeCard");
+    if (outcomeCard) {
+      outcomeCard.classList.remove("is-arrival-pulse");
+      setTimeout(() => {
+        outcomeCard.classList.add("is-arrival-pulse");
+        setTimeout(() => outcomeCard.classList.remove("is-arrival-pulse"), 1150);
+      }, 360);
+    }
+  });
+});
+
 const sparkNodes = Array.from(document.querySelectorAll(".spark-node"));
 const sparkTermBtns = Array.from(document.querySelectorAll("[data-spark-btn]"));
 const sparkBox = document.getElementById("sparklineDetailBox");

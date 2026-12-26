@@ -450,6 +450,13 @@
   .activity-visual-grid {
     grid-template-columns: 1fr;
   }
+  .footer-cta-band {
+    padding: 1.2rem;
+  }
+  .footer-cta-band__actions,
+  .footer-cta-band__actions .btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 360px) {

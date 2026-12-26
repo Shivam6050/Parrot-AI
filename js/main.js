@@ -13,7 +13,7 @@ import { initNavigation } from "./ui/navigation.js";
 document.documentElement.classList.add("js-ready");
 
 const studio = initStudioEvaluator();
-initBentoWidgets();
+initBentoWidgets({ selectStudioTab: studio.selectStudioTab });
 initOrbitalLoop();
 initCompetencyDeck({
   state: studio.state,

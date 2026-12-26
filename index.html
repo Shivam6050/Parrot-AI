@@ -308,7 +308,14 @@
             </div>
 
             <h1 class="h-hero" id="heroHeading">
-              Help every student speak, think, and <span class="serif-italic-accent">express</span> with confidence.
+              Help every student speak, think, and
+              <span class="hero-accent-word">
+                <span class="serif-italic-accent">express</span>
+                <svg class="hero-accent-underline" viewBox="0 0 140 16" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M 3 12 C 42 5, 98 4, 137 11" />
+                </svg>
+              </span>
+              with confidence.
             </h1>
 
             <p class="subcopy">
@@ -400,7 +407,10 @@
         <div class="hero-stage-perspective" data-reveal style="--delay: 90ms;">
           <div class="studio-shell" id="workspace" aria-label="Interactive Parrot AI Activity and Personal Report Preview">
             <div class="studio-toolbar">
-              <span class="studio-toolbar__label">Click an Activity to Inspect Report</span>
+              <span class="studio-toolbar__label">
+                <span class="studio-toolbar__dot" aria-hidden="true"></span>
+                <span>Click an Activity to Inspect Report</span>
+              </span>
 
               <div class="sliding-seg studio-tabs" role="tablist" aria-label="Select student communication activity format" data-sliding-seg>
                 <span class="sliding-pill-bg" aria-hidden="true"></span>
@@ -554,7 +564,7 @@
       <div class="container">
         <div class="section-head-split" data-reveal>
           <div>
-            <span class="section-tag"><span class="section-tag__dot"></span>Why Schools Need This</span>
+            <span class="section-tag"><span class="section-tag__num">01</span><span>Why Schools Need This</span></span>
             <h2 class="h-section" id="whyHeading">
               Marks show what students memorize. Nothing shows how well they <span class="serif-italic-accent">communicate.</span>
             </h2>
@@ -591,7 +601,10 @@
               </svg>
             </div>
             <div>
-              <span class="problem-card__num">Problem 01 · Hidden Gap</span>
+              <div class="problem-card__meta-row">
+                <span class="problem-card__num">Problem 01 · Hidden Gap</span>
+                <span class="problem-card__plate">01 / 03</span>
+              </div>
               <h3 class="problem-card__title">High marks, hesitant speakers</h3>
               <p class="problem-card__desc">
                 Even top academic scorers often freeze when asked to speak on an unseen topic or answer interview questions.
@@ -661,7 +674,10 @@
               </svg>
             </div>
             <div>
-              <span class="problem-card__num">Problem 02 · Classroom Reality</span>
+              <div class="problem-card__meta-row">
+                <span class="problem-card__num">Problem 02 · Classroom Reality</span>
+                <span class="problem-card__plate">02 / 03</span>
+              </div>
               <h3 class="problem-card__title">1 teacher, 40+ students, no time</h3>
               <p class="problem-card__desc">
                 In a busy period, the same three confident hands go up while quieter students stay invisible all year.
@@ -688,7 +704,10 @@
               </svg>
             </div>
             <div>
-              <span class="problem-card__num">Problem 03 · Parent Expectation</span>
+              <div class="problem-card__meta-row">
+                <span class="problem-card__num">Problem 03 · Parent Expectation</span>
+                <span class="problem-card__plate">03 / 03</span>
+              </div>
               <h3 class="problem-card__title">No clear proof or action plan</h3>
               <p class="problem-card__desc">
                 Parents invest in schools for confident communication, yet get vague one-line remarks instead of a clear growth plan.
@@ -709,7 +728,7 @@
       <div class="container">
         <div class="section-head-split" data-reveal>
           <div>
-            <span class="section-tag"><span class="section-tag__dot"></span>What Parrot AI Does</span>
+            <span class="section-tag"><span class="section-tag__num">02</span><span>What Parrot AI Does</span></span>
             <h2 class="h-section" id="solutionHeading">
               Real student activities in. Personal report and <span class="serif-italic-accent">improvement plan</span> out.
             </h2>
@@ -731,7 +750,7 @@
             </div>
             <div class="bento-well">
               <div class="activity-visual-grid">
-                <div class="activity-visual-tile">
+                <button type="button" class="activity-visual-tile" data-jump-activity="speaking">
                   <span class="activity-visual-tile__icon" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
                   </span>
@@ -739,9 +758,10 @@
                     <strong>Topic Speaking</strong>
                     <span>60s structured speech</span>
                   </div>
-                </div>
+                  <span class="activity-visual-tile__jump" aria-hidden="true">↑</span>
+                </button>
 
-                <div class="activity-visual-tile">
+                <button type="button" class="activity-visual-tile" data-jump-activity="interview">
                   <span class="activity-visual-tile__icon" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                   </span>
@@ -749,9 +769,10 @@
                     <strong>1-on-1 Interviews</strong>
                     <span>Guided Q&amp;A prompts</span>
                   </div>
-                </div>
+                  <span class="activity-visual-tile__jump" aria-hidden="true">↑</span>
+                </button>
 
-                <div class="activity-visual-tile">
+                <button type="button" class="activity-visual-tile" data-jump-activity="gd">
                   <span class="activity-visual-tile__icon" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                   </span>
@@ -759,9 +780,10 @@
                     <strong>Group Discussion</strong>
                     <span>3–5 peer turn-taking</span>
                   </div>
-                </div>
+                  <span class="activity-visual-tile__jump" aria-hidden="true">↑</span>
+                </button>
 
-                <div class="activity-visual-tile">
+                <button type="button" class="activity-visual-tile" data-jump-activity="reading">
                   <span class="activity-visual-tile__icon" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                   </span>
@@ -769,7 +791,8 @@
                     <strong>Reading &amp; Writing</strong>
                     <span>Fluency &amp; clear text</span>
                   </div>
-                </div>
+                  <span class="activity-visual-tile__jump" aria-hidden="true">↑</span>
+                </button>
               </div>
             </div>
           </article>
@@ -882,7 +905,7 @@
         <div class="container">
           <div class="section-head-split orbital-head" data-reveal>
             <div>
-              <span class="section-tag"><span class="section-tag__dot"></span>How It Works</span>
+              <span class="section-tag"><span class="section-tag__num">03</span><span>How It Works</span></span>
               <h2 class="h-section" id="howItWorksHeading" style="margin-bottom: 0;">
                 Five simple steps, <span class="serif-italic-on-dark">one continuous</span> growth loop.
               </h2>
@@ -959,7 +982,7 @@
       <div class="container">
         <div class="filter-toolbar" data-reveal>
           <div>
-            <span class="section-tag"><span class="section-tag__dot"></span>8 Core Skill Parameters</span>
+            <span class="section-tag"><span class="section-tag__num">04</span><span>8 Core Skill Parameters</span></span>
             <h2 class="h-section" id="competenciesHeading" style="margin-bottom: 0.25rem;">
               Eight clear skills behind every <span class="serif-italic-accent">confident</span> communicator.
             </h2>
@@ -1019,7 +1042,7 @@
       <div class="container">
         <div class="filter-toolbar" data-reveal>
           <div>
-            <span class="section-tag"><span class="section-tag__dot"></span>Why Schools Buy</span>
+            <span class="section-tag"><span class="section-tag__num">05</span><span>Why Schools Buy</span></span>
             <h2 class="h-section" id="rolesHeading" style="margin-bottom: 0;">
               Clear value for <span class="serif-italic-accent">principals,</span> teachers, and parents.
             </h2>
@@ -1222,7 +1245,7 @@
       <div class="container">
         <div class="section-head-split" data-reveal>
           <div>
-            <span class="section-tag"><span class="section-tag__dot"></span>Why Parrot AI Wins</span>
+            <span class="section-tag"><span class="section-tag__num">06</span><span>Why Parrot AI Wins</span></span>
             <h2 class="h-section" id="comparisonHeading" style="margin-bottom: 0;">
               Why schools choose Parrot AI over <span class="serif-italic-accent">partial</span> tools.
             </h2>
@@ -1289,7 +1312,7 @@
         <div class="container">
           <div class="section-head-split" data-reveal>
             <div>
-              <span class="section-tag"><span class="section-tag__dot"></span>Fairness &amp; Student Safety</span>
+              <span class="section-tag"><span class="section-tag__num">07</span><span>Fairness &amp; Student Safety</span></span>
               <h2 class="h-section" id="safeguardsHeading">
                 Measures real <span class="serif-italic-on-dark">communication</span>—never accent or personality.
               </h2>
@@ -1354,7 +1377,7 @@
     <section class="section grid-shell" id="faq" aria-labelledby="faqHeading">
       <div class="container faq-grid">
         <div data-reveal>
-          <span class="section-tag"><span class="section-tag__dot"></span>Quick FAQ</span>
+          <span class="section-tag"><span class="section-tag__num">08</span><span>Quick FAQ</span></span>
           <h2 class="h-section" id="faqHeading">
             Common questions from <span class="serif-italic-accent">school</span> leaders.
           </h2>
@@ -1415,7 +1438,7 @@
     <section class="section section--tint grid-shell" id="pilot" aria-labelledby="pilotHeading">
       <div class="container pilot-layout">
         <div data-reveal>
-          <span class="section-tag"><span class="section-tag__dot"></span>Live Walkthrough</span>
+          <span class="section-tag"><span class="section-tag__num">09</span><span>Live Walkthrough</span></span>
           <h2 class="h-section" id="pilotHeading">
             See Parrot AI in action for <span class="serif-italic-accent">your</span> school.
           </h2>
@@ -1660,6 +1683,22 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
+      <div class="footer-cta-band">
+        <div>
+          <p class="footer-cta-band__motto">Discover. Develop. Demonstrate.</p>
+          <p class="footer-cta-band__sub">Bring measurable, fair student communication growth across Grades 1–12.</p>
+        </div>
+        <div class="footer-cta-band__actions">
+          <button type="button" class="btn btn--light btn--sm" id="footerBandSampleReportBtn">
+            View Sample Report
+          </button>
+          <a href="#pilot" class="btn btn--dark btn--sm">
+            <span>Book a School Demo</span>
+            <span class="btn__icon-shift" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
       <div class="footer-grid">
         <div>
           <a href="#top" class="brand" style="margin-bottom: 0.65rem;">

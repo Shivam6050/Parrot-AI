@@ -9,12 +9,49 @@
 
 .dark-chapter-wrap > .section-orbital,
 .dark-chapter-wrap > .section-dark {
+  position: relative;
+  overflow: hidden;
   max-width: 1360px;
   margin-inline: auto;
   padding-inline: clamp(0.45rem, 2.2vw, 1.75rem);
   border-radius: clamp(20px, 2.5vw, 32px);
-  border: 1px solid rgba(255, 246, 234, 0.09);
-  box-shadow: 0 28px 68px -22px rgba(24, 17, 10, 0.34);
+  border: 1px solid rgba(255, 246, 234, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 242, 0.16),
+    0 32px 76px -22px rgba(24, 17, 10, 0.42);
+}
+
+/* Precision Metallic Rose-Burgundy Top Rim Light + Subtle Architectural Micro-Dot Matrix */
+.dark-chapter-wrap > .section-orbital::before,
+.dark-chapter-wrap > .section-dark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(242, 184, 198, 0.58) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dark-chapter-wrap > .section-orbital::after,
+.dark-chapter-wrap > .section-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 248, 240, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 92%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark-chapter-wrap > .section-orbital > .container,
+.dark-chapter-wrap > .section-dark > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-orbital :focus-visible,
@@ -24,8 +61,9 @@
 
 .section-orbital {
   background:
-    radial-gradient(ellipse 68% 60% at 76% 50%, rgba(139, 35, 58, 0.25) 0%, rgba(28, 24, 23, 0) 64%),
-    linear-gradient(160deg, #211D1C 0%, #181514 58%, #121010 100%);
+    radial-gradient(ellipse 68% 60% at 76% 50%, rgba(139, 35, 58, 0.27) 0%, rgba(28, 24, 23, 0) 64%),
+    radial-gradient(ellipse 50% 50% at 18% 20%, rgba(125, 29, 50, 0.14) 0%, rgba(28, 24, 23, 0) 60%),
+    linear-gradient(160deg, #221E1D 0%, #171413 58%, #110F0F 100%);
   color: var(--ink-on-dark);
   padding-block: clamp(4rem, 7vw, 6.25rem);
   position: relative;

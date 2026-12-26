@@ -28,6 +28,7 @@ if (orbitalDeckStack) {
   orbitalDeckStack.innerHTML = PHASES.map(
     (p, i) => `
     <article class="designer-comp-card process-deck-card" data-tone="${i % 4}" data-stack-pos="rest" data-pcard="${i}" aria-hidden="true">
+      <span class="dcard-watermark" aria-hidden="true">0${i + 1}</span>
       <div class="dcard-top">
         <div>
           <span class="dcard-kicker">Process 0${i + 1} / 05 · ${p.time}</span>

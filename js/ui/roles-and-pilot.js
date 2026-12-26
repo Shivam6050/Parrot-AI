@@ -374,7 +374,7 @@ reportGradeTabs.forEach((btn) => {
   });
 });
 
-["openSampleReportStudioBtn", "openSampleReportLeaderBtn", "footerOpenSampleReportLink"].forEach((id) => {
+["openSampleReportStudioBtn", "openSampleReportLeaderBtn", "footerOpenSampleReportLink", "footerBandSampleReportBtn"].forEach((id) => {
   const el = document.getElementById(id);
   if (el) {
     el.addEventListener("click", (e) => {
