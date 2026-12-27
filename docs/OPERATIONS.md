@@ -46,3 +46,9 @@ Keep dependency lockfiles and run `npm ci`, `npm run check`, `npm test`, and the
 HTML asset URLs and every relative module import use the same release version query. When releasing changed JavaScript or CSS, update that version throughout the module graph and all three HTML pages; `npm run check` rejects omissions. This forces browsers that cached the former long-lived URLs to fetch the release. New asset responses also require revalidation.
 
 GitHub schedules are best effort: runs can be delayed or dropped during load, and public-repository schedules are disabled after 60 days without repository activity. Review the workflow history and use a dedicated external uptime service if the business needs guaranteed alerting intervals. See [GitHub schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Change the monitor origin when moving the public domain.
+
+## Owner account actions still required
+
+The current connector cannot edit repository administration settings, and browser access became unavailable after the live tests. In [Parrot AI branch settings](https://github.com/Shivam6050/Parrot-AI/settings/branches), protect `main`, require pull requests and the GitHub Actions `verify` check, require an up-to-date branch, apply the rule to administrators, and keep force pushes and branch deletion disabled. Require human approvals when another reviewer is available; do not require a second person in a sole-maintainer repository without arranging that reviewer. Confirm failed-workflow notifications reach the monitored owner inbox.
+
+The owner confirmed delivery of the live enquiry test notification. A staging restore drill, provider/privacy arrangements for the actual business, legacy lead retention review, physical-device/assistive-technology QA, and production performance measurement remain acceptance tasks. These are not covered by passing automated checks.
