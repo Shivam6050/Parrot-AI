@@ -2,10 +2,10 @@
    PARROT AI — School Role Views, CSV Export (#roles) & Demo Booking (#pilot)
    ========================================================================== */
 
-import { initEnquiry } from "./enquiry.js";
-import { TIER_TO_COUNT } from "../data/competencies.js";
-import { SAMPLE_REPORTS, pctToTierLabel } from "../data/studio-samples.js";
-import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js";
+import { initEnquiry } from "./enquiry.js?v=20261227.2";
+import { TIER_TO_COUNT } from "../data/competencies.js?v=20261227.2";
+import { SAMPLE_REPORTS, pctToTierLabel } from "../data/studio-samples.js?v=20261227.2";
+import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js?v=20261227.2";
 
 export function initRolesAndPilot() {
 const roleBtns = Array.from(document.querySelectorAll("[data-role]"));

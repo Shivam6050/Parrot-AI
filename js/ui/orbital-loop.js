@@ -3,9 +3,9 @@
    Always starts deterministically at Process 01 (Assess).
    ========================================================================== */
 
-import { PHASES, svgIcon } from "../data/process-phases.js";
-import { renderProcessDiagramSvg } from "../diagrams/card-diagrams.js";
-import { reducedMotion, motionIsPaused, bindDeckSwipeAndKeys } from "./motion.js";
+import { PHASES, svgIcon } from "../data/process-phases.js?v=20261227.2";
+import { renderProcessDiagramSvg } from "../diagrams/card-diagrams.js?v=20261227.2";
+import { reducedMotion, motionIsPaused, bindDeckSwipeAndKeys } from "./motion.js?v=20261227.2";
 
 export function initOrbitalLoop() {
 const orbit = {

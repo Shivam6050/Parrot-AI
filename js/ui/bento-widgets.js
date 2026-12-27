@@ -2,8 +2,8 @@
    PARROT AI — Interactive Bento Capabilities Widgets (#capabilities)
    ========================================================================== */
 
-import { SPARK_MILESTONES, DRAFT_QUEUE, BRANCH_PLANS } from "../data/bento-data.js";
-import { animatePanel, showToast } from "./motion.js";
+import { SPARK_MILESTONES, DRAFT_QUEUE, BRANCH_PLANS } from "../data/bento-data.js?v=20261227.2";
+import { animatePanel, showToast } from "./motion.js?v=20261227.2";
 
 export function initBentoWidgets({ selectStudioTab } = {}) {
 const activityJumpTiles = Array.from(document.querySelectorAll("[data-jump-activity]"));

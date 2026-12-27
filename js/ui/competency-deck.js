@@ -2,10 +2,10 @@
    PARROT AI — 8 Core Communication Skills Stacked Designer Card Deck (#competencies)
    ========================================================================== */
 
-import { COMPETENCIES, MATRIX_LABELS, COMP_DIAGRAM_TAGS, compIcon } from "../data/competencies.js";
-import { COMP_TO_MODE } from "../data/studio-samples.js";
-import { renderCompetencyDiagramSvg } from "../diagrams/card-diagrams.js";
-import { reducedMotion, motionIsPaused, animatePanel, syncSlidingSegment, bindDeckSwipeAndKeys, showToast } from "./motion.js";
+import { COMPETENCIES, MATRIX_LABELS, COMP_DIAGRAM_TAGS, compIcon } from "../data/competencies.js?v=20261227.2";
+import { COMP_TO_MODE } from "../data/studio-samples.js?v=20261227.2";
+import { renderCompetencyDiagramSvg } from "../diagrams/card-diagrams.js?v=20261227.2";
+import { reducedMotion, motionIsPaused, animatePanel, syncSlidingSegment, bindDeckSwipeAndKeys, showToast } from "./motion.js?v=20261227.2";
 
 export function initCompetencyDeck({ selectStudioTab }) {
   const deck = { filter: "all", active: 0 };
