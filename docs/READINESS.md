@@ -1,6 +1,6 @@
 # Production readiness verification
 
-The production-readiness branch implements the code remedies from the 27 December 2026 audit. The fixes were merged and deployed as a public marketing site and fictional product preview. **Production enquiry activation is still pending external configuration and verification.** This is not a release of a validated student assessment platform.
+The production-readiness branch implements the code remedies from the 27 December 2026 audit. The fixes were merged and deployed as a public marketing site and fictional product preview. **Production enquiries are activated and the durable receipt/duplicate retry flow has passed live verification.** This is not a release of a validated student assessment platform.
 
 | Audit finding | Remedy in this branch | Verification |
 | --- | --- | --- |
@@ -15,11 +15,11 @@ The production-readiness branch implements the code remedies from the 27 Decembe
 | Form/clipboard recovery | Bounded wait, preserved entries, reusable attempt ID, truthful drafts, handled clipboard failure | Browser failure/retry checks; clipboard path reviewed |
 | Accessibility/motion/print | Pause control, reduced motion, inert modal backgrounds, focus/keyboard relationships, persistent print disclaimer | Three-engine browser checks and axe scans |
 | No regression gate | Node tests, Playwright/axe, lockfile, GitHub CI workflow | Local suite and hosted GitHub verify job pass |
-| Operations/health | Distinct liveness/readiness, maintenance trigger check, retention cleanup, notification retry queue, operations/recovery runbook | Receiver/readiness tests; live activation pending |
+| Operations/health | Distinct liveness/readiness, maintenance trigger check, retention cleanup, notification retry queue, operations/recovery runbook | Receiver/readiness tests and live durable-write/notification checks |
 
 Verified locally on Node 22:
 
-- `npm run check`: passed (25 scripts; all 3 HTML pages, referenced assets, IDs, structured metadata, and safe form defaults).
+- `npm run check`: passed (26 scripts; all 3 HTML pages, referenced assets, IDs, structured metadata, and safe form defaults).
 - `npm test`: 33 tests passed, including actual local HTTP transport.
 - Browser suite: all 16 checks passed in Chromium; all 16 in Firefox; all 16 in WebKit. Firefox was rerun after adding an application-ready wait and an engine-appropriate time budget. The earlier race/timeouts are not counted as successful runs.
 - Axe checks: no WCAG 2 A/AA or 2.1 AA rule violations in the scanned page, report modal, and privacy page in each engine. This does not certify every accessibility requirement.
@@ -29,18 +29,22 @@ Verified locally on Node 22:
 
 Hosted verification also passed on Ubuntu/Node 22: dependency installation, source checks, all 33 Node tests, and all 48 browser checks in one CI run. Evidence: https://github.com/Shivam6050/Parrot-AI/actions/runs/52062962366 (commit 6aa4a278d345274d47abd0249ab93eb5d02df797).
 
-Release progress: the owner completed Google authorization; the protocol-2 receiver was deployed separately as version 3, and its new private LeadRequests_v2 sheet and hourly maintainLeads trigger were verified. Notification and public contact use the owner-approved interim Gmail inbox. Vercel production now uses Node 22, the new receiver URL, the exact public origin, and 90-day retention. Existing secrets were left unchanged. Collection remains disabled pending Vercel account verification and live destination checks.
+Release progress: the owner completed Google authorization; the protocol-2 receiver was deployed separately as version 3, and its new private LeadRequests_v2 sheet and hourly maintainLeads trigger were verified. Notification and public contact use the owner-approved interim Gmail inbox. Vercel production now uses Node 22, the new receiver URL, the exact public origin, and 90-day retention. Existing secrets were left unchanged. Vercel account verification is complete, collection is enabled, and the deployed `/api/ready` endpoint returns HTTP 200 with status ready.
 
-Seventeen read-only HTTP checks passed on the deployed website: homepage/privacy, liveness/public configuration, deliberately unavailable readiness, retired APIs, protected enquiry listing, blocked source paths, 404 behavior, cache headers, and HEAD. No live lead or notification has yet been submitted. The owner-approved contact update passed hosted verification: https://github.com/Shivam6050/Parrot-AI/actions/runs/52068211538.
+Seventeen read-only HTTP checks passed on the deployed website: homepage/privacy, liveness/public configuration, readiness (initially 503 while disabled, then 200 after activation), retired APIs, protected enquiry listing, blocked source paths, 404 behavior, cache headers, and HEAD. After activation, a synthetic enquiry was submitted twice in the actual browser. Both submissions returned the same reference and the private Sheet contained exactly one row, expiring exactly 90 days after creation. Running maintenance completed successfully and marked the notification sent with one attempt. The owner confirmed receipt of the test notification in the configured inbox. The owner-approved contact update passed hosted verification: https://github.com/Shivam6050/Parrot-AI/actions/runs/52068211538.
 
-Returning-browser verification revealed cached modules from the former deployment. The follow-up release versions the complete module/import/preload/stylesheet graph and adds source guards; see PR #2. Recheck the existing browser session after that release. Do not count the stale-session motion/modal behavior as a successful verification.
+Returning-browser verification revealed cached modules from the former deployment. The follow-up release versions the complete module/import/preload/stylesheet graph and adds source guards; see PR #2. PR #2 was merged and deployed. The existing browser session was revisited and confirmed the versioned module URL, explicit demo approval label, working pause control, and inert modal background. The earlier stale-session behavior is not counted as a successful check.
 
-Before production collection:
+Remaining operational acceptance:
 
 1. Google receiver deployment and maintenance setup are complete. Preserve the existing deployment during cutover; review legacy version-1 rows separately under the retention policy.
-2. Configure the matching Vercel secrets and exact public origin. Keep preview and production lead destinations separate. Enable collection only after readiness passes.
-3. Test a synthetic staging enquiry, its duplicate retry, notification processing, cleanup, and a recovery exercise. No live Google enquiry or email was submitted during local testing.
+2. Production Vercel settings and receiver readiness are verified. Preview collection remains disabled and has no production receiver credentials.
+3. Live synthetic enquiry, duplicate retry, and notification processing passed. Cleanup and failure/retry behavior passed mocked receiver tests; a separate staging restore exercise remains an operational acceptance task. The synthetic production test row is clearly labeled and remains under the 90-day retention policy.
 4. The owner supplied an interim Gmail address for public support/privacy and notifications. Review the notice/provider arrangements for the actual business. Parrot AI and 90 days were confirmed by the owner.
-5. Activate branch protection and the CI requirement, readiness alerts, provider failure notifications, access restrictions, and a documented recovery owner.
+5. Activate main-branch protection requiring the verify check and confirm failed-workflow alert settings. Main was verified unprotected. The GitHub connector cannot change administration settings and browser access became unavailable, so these account settings remain owner actions. The scheduled readiness monitor is supplied in this release; Sheet access is private and hourly maintenance is installed. Assign and exercise the recovery owner/process.
 
 Physical-device testing, assistive-technology sessions, and measured production Core Web Vitals remain release-QA items. See [OPERATIONS.md](OPERATIONS.md) for the exact activation, monitoring, retention, and recovery procedure.
+
+Final runtime release evidence: https://github.com/Shivam6050/Parrot-AI/actions/runs/52072509382 (merged commit 82ba12b6e6c6d607717f0d7847b9818e54b4f14d), all source/backend/three-engine browser checks passed. Vercel reports that release successfully deployed. The follow-up operations change adds a bounded, retrying, read-only production health/readiness monitor; its local run returned alive and ready.
+
+After activation and the cache release, all 23 final HTTP checks passed: 17 route/configuration/header/HEAD checks plus 6 rejection checks (cross-origin, missing client header, non-JSON, invalid fields, oversized JSON, and conflicting duplicate). The conflict returned 409 and did not modify the synthetic enquiry. Notification arrival was confirmed by the owner.

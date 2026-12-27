@@ -15,7 +15,7 @@
 
 ## Monitoring and failures
 
-Monitor `/api/ready` every five minutes and alert an operator after repeated failures. Also monitor `/api/health`, Vercel error rates, Apps Script trigger failures, the pending/needs_attention notification states, and Google quotas. Never log contact payloads or webhook credentials. Runtime errors include event/action and status only.
+The `Production readiness` GitHub workflow checks `/api/health` and `/api/ready` on a five-minute schedule, on main updates, and on manual dispatch. It requires the expected JSON state, bounds response size and time, retries twice, and fails the job after repeated failure. Enable and verify failed-workflow notifications for the repository owner. Also monitor `/api/health`, Vercel error rates, Apps Script trigger failures, the pending/needs_attention notification states, and Google quotas. Never log contact payloads or webhook credentials. Runtime errors include event/action and status only.
 
 A destination outage returns 503 and preserves the visitor's entries. A timeout may mean a row was written but its receipt was lost; retry the same request identifier. An HTTP 409 means the identifier was reused for different details; create a new attempt by refreshing only after retaining the enquiry if needed. A 429 asks the visitor to wait or email the team.
 
@@ -44,3 +44,11 @@ Keep dependency lockfiles and run `npm ci`, `npm run check`, `npm test`, and the
 ## Returning-visitor cache updates
 
 HTML asset URLs and every relative module import use the same release version query. When releasing changed JavaScript or CSS, update that version throughout the module graph and all three HTML pages; `npm run check` rejects omissions. This forces browsers that cached the former long-lived URLs to fetch the release. New asset responses also require revalidation.
+
+GitHub schedules are best effort: runs can be delayed or dropped during load, and public-repository schedules are disabled after 60 days without repository activity. Review the workflow history and use a dedicated external uptime service if the business needs guaranteed alerting intervals. See [GitHub schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Change the monitor origin when moving the public domain.
+
+## Owner account actions still required
+
+The current connector cannot edit repository administration settings, and browser access became unavailable after the live tests. In [Parrot AI branch settings](https://github.com/Shivam6050/Parrot-AI/settings/branches), protect `main`, require pull requests and the GitHub Actions `verify` check, require an up-to-date branch, apply the rule to administrators, and keep force pushes and branch deletion disabled. Require human approvals when another reviewer is available; do not require a second person in a sole-maintainer repository without arranging that reviewer. Confirm failed-workflow notifications reach the monitored owner inbox.
+
+The owner confirmed delivery of the live enquiry test notification. A staging restore drill, provider/privacy arrangements for the actual business, legacy lead retention review, physical-device/assistive-technology QA, and production performance measurement remain acceptance tasks. These are not covered by passing automated checks.
