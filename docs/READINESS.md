@@ -14,7 +14,7 @@ The production-readiness branch implements the code remedies from the 27 Decembe
 | Payload/rate limits | Byte limits for object/string/buffer/stream; allowed fields/selections; shared receiver quota | API, real HTTP chunked-body, and receiver tests |
 | Form/clipboard recovery | Bounded wait, preserved entries, reusable attempt ID, truthful drafts, handled clipboard failure | Browser failure/retry checks; clipboard path reviewed |
 | Accessibility/motion/print | Pause control, reduced motion, inert modal backgrounds, focus/keyboard relationships, persistent print disclaimer | Three-engine browser checks and axe scans |
-| No regression gate | Node tests, Playwright/axe, lockfile, GitHub CI workflow | Local suite passes; hosted workflow runs after PR creation |
+| No regression gate | Node tests, Playwright/axe, lockfile, GitHub CI workflow | Local suite and hosted GitHub verify job pass |
 | Operations/health | Distinct liveness/readiness, maintenance trigger check, retention cleanup, notification retry queue, operations/recovery runbook | Receiver/readiness tests; live activation pending |
 
 Verified locally on Node 22:
@@ -26,6 +26,10 @@ Verified locally on Node 22:
 - Responsive checks: document bounds and enquiry input bounds at 320, 375, 768, 1024, 1440, 1920, and 2560 CSS pixels.
 - Git diff whitespace check: passed.
 - Development dependency install audit: zero reported vulnerabilities at installation.
+
+Hosted verification also passed on Ubuntu/Node 22: dependency installation, source checks, all 33 Node tests, and all 48 browser checks in one CI run. Evidence: https://github.com/Shivam6050/Parrot-AI/actions/runs/52062962366 (commit 6aa4a278d345274d47abd0249ab93eb5d02df797).
+
+The tested receiver source has been saved in the supplied Sheet's bound Apps Script project. Google requires owner authorization before maintenance setup can run. No new receiver deployment has been created, and the existing production deployment remains unchanged.
 
 Before production collection:
 
