@@ -2,6 +2,7 @@
    PARROT AI — School Role Views, CSV Export (#roles) & Demo Booking (#pilot)
    ========================================================================== */
 
+import { initEnquiry } from "./enquiry.js";
 import { TIER_TO_COUNT } from "../data/competencies.js";
 import { SAMPLE_REPORTS, pctToTierLabel } from "../data/studio-samples.js";
 import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js";
@@ -29,212 +30,16 @@ if (csvBtn) {
     const csv = [
       "Notice,ILLUSTRATIVE SAMPLE SCHOOL PROGRESSION - PARROT AI (GRADES 1-12)",
       "Division,Grades,Activity_Formats,Core_Skills_Checked,Emerging_Share,Developing_Share,Proficient_Share,Advanced_Share,Review_Workflow",
-      "Primary,Grades 1-5,Speaking / Interview / GD / Reading,8 Core Parameters,20%,42%,30%,8%,Teacher-Reviewed (~45s)",
-      "Middle,Grades 6-8,Speaking / Interview / GD / Reading,8 Core Parameters,14%,38%,36%,12%,Teacher-Reviewed (~45s)",
-      "Senior,Grades 9-12,Speaking / Interview / GD / Reading,8 Core Parameters,9%,31%,42%,18%,Teacher-Reviewed (~45s)",
+      "Primary,Grades 1-5,Speaking / Interview / GD / Reading,8 Core Parameters,20%,42%,30%,8%,Fictional review example",
+      "Middle,Grades 6-8,Speaking / Interview / GD / Reading,8 Core Parameters,14%,38%,36%,12%,Fictional review example",
+      "Senior,Grades 9-12,Speaking / Interview / GD / Reading,8 Core Parameters,9%,31%,42%,18%,Fictional review example",
     ].join("\n");
     downloadFile("parrot-ai-sample-school-report.csv", csv, "text/csv");
     showToast("Sample Report Exported", "Downloaded parrot-ai-sample-school-report.csv");
   });
 }
 
-const pilotForm = document.getElementById("pilotForm");
-const receiptBox = document.getElementById("pilotReceiptBox");
-const receiptPre = document.getElementById("receiptBriefText");
-const emailReceiptLink = document.getElementById("emailReceiptLink");
-
-function syncEmailReceiptHref(briefText, schoolName, refCode) {
-  if (!emailReceiptLink) return;
-  const subject = encodeURIComponent(`Parrot AI Demo Session Request — ${schoolName} (${refCode})`);
-  const body = encodeURIComponent(briefText);
-  emailReceiptLink.href = `mailto:?subject=${subject}&body=${body}`;
-}
-
-function setErr(fieldId, msg) {
-  const input = document.getElementById(fieldId);
-  const err = document.getElementById(`err-${fieldId}`);
-  if (err) err.textContent = msg || "";
-  if (input) {
-    if (msg) input.setAttribute("aria-invalid", "true");
-    else input.removeAttribute("aria-invalid");
-  }
-}
-
-function formatPilotBrief(p) {
-  const divs = Array.isArray(p.divisions) ? p.divisions.join("; ") : p.divisions;
-  return [
-    `PARROT AI — SCHOOL DEMO REQUEST (${p.refCode})`,
-    "==========================================================",
-    `Timestamp:   ${p.createdAt}`,
-    `School:      ${p.schoolName} (${p.location})`,
-    `Contact:     ${p.contactName} <${p.contactEmail}>`,
-    `Grades:      ${divs}`,
-    `Curriculum:  ${p.curriculum}`,
-    `Students:    ${p.cohortSize}`,
-    `Goals:       ${p.objectives || "Assess student communication (speaking, interviews, group discussions, reading) & generate personalised reports and improvement plans."}`,
-  ].join("\n");
-}
-
-if (pilotForm) {
-  ["schoolName", "schoolLocation", "contactName"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener("input", () => {
-        if (el.value.trim().length >= 2) setErr(id, "");
-      });
-    }
-  });
-
-  const emailEl = document.getElementById("contactEmail");
-  if (emailEl) {
-    emailEl.addEventListener("input", () => {
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim())) {
-        setErr("contactEmail", "");
-      }
-    });
-  }
-
-  document.querySelectorAll('input[name="divisions"]').forEach((cb) => {
-    cb.addEventListener("change", () => {
-      const checkedCount = document.querySelectorAll('input[name="divisions"]:checked').length;
-      const divErr = document.getElementById("err-divisions");
-      if (checkedCount > 0 && divErr) divErr.textContent = "";
-    });
-  });
-
-  pilotForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const schoolName = document.getElementById("schoolName").value.trim();
-    const schoolLocation = document.getElementById("schoolLocation").value.trim();
-    const contactName = document.getElementById("contactName").value.trim();
-    const contactEmail = document.getElementById("contactEmail").value.trim();
-    const curriculum = document.getElementById("curriculum").value;
-    const cohortSize = document.getElementById("cohortSize").value;
-    const pilotGoals = document.getElementById("pilotGoals").value.trim();
-    const divisions = Array.from(
-      document.querySelectorAll('input[name="divisions"]:checked')
-    ).map((c) => c.value);
-
-    let bad = null;
-    if (schoolName.length < 2) { setErr("schoolName", "Enter school or trust name."); bad = bad || "schoolName"; } else setErr("schoolName", "");
-    if (schoolLocation.length < 2) { setErr("schoolLocation", "Enter city and country."); bad = bad || "schoolLocation"; } else setErr("schoolLocation", "");
-    if (contactName.length < 2) { setErr("contactName", "Enter your name and title."); bad = bad || "contactName"; } else setErr("contactName", "");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactEmail)) {
-      setErr("contactEmail", "Enter a valid official school email.");
-      bad = bad || "contactEmail";
-    } else setErr("contactEmail", "");
-
-    const divErr = document.getElementById("err-divisions");
-    if (divisions.length === 0) {
-      divErr.textContent = "Select at least one grade group.";
-      bad = bad || "divisions";
-    } else divErr.textContent = "";
-
-    if (bad) {
-      if (bad !== "divisions") document.getElementById(bad).focus();
-      return;
-    }
-
-    const submitBtn = document.getElementById("submitPilotBtn");
-    const statusSpan = document.getElementById("pilotSubmitStatus");
-    const trapEl = document.getElementById("schoolWebsiteTrap");
-    const websiteTrap = trapEl ? trapEl.value : "";
-    submitBtn.disabled = true;
-
-    try {
-      const res = await fetch("/api/pilots", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Parrot-Client": "web-v1",
-        },
-        body: JSON.stringify({
-          schoolName,
-          schoolLocation,
-          contactName,
-          contactEmail,
-          divisions,
-          curriculum,
-          cohortSize,
-          pilotGoals,
-          website: websiteTrap,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
-        const apiError = new Error(data.error || `Request failed (${res.status})`);
-        apiError.isServerReject = true;
-        apiError.field = data.field || null;
-        throw apiError;
-      }
-
-      const briefText = formatPilotBrief(data.pilot);
-      const refBadge = document.getElementById("receiptRefBadge");
-      refBadge.textContent = `Confirmed · ${data.pilot.refCode}`;
-      refBadge.setAttribute("data-tier", "Proficient");
-      document.getElementById("receiptTime").textContent = new Date(data.pilot.createdAt).toUTCString();
-      receiptPre.textContent = briefText;
-      syncEmailReceiptHref(briefText, schoolName, data.pilot.refCode);
-      receiptBox.hidden = false;
-      receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      statusSpan.classList.remove("is-error");
-      statusSpan.textContent = "Demo request confirmed ✓";
-
-      showToast(`Demo Request Confirmed · ${data.pilot.refCode}`, `Walkthrough brief prepared for ${schoolName}.`);
-    } catch (err) {
-      if (err && err.isServerReject) {
-        if (err.field) {
-          setErr(err.field, err.message);
-        }
-        statusSpan.classList.add("is-error");
-        statusSpan.textContent = err.message;
-        showToast("Unable to Submit Request", err.message);
-      } else {
-        const fallbackPilot = {
-          refCode: "LOCAL-DRAFT",
-          createdAt: new Date().toISOString(),
-          schoolName,
-          location: schoolLocation,
-          contactName,
-          contactEmail,
-          divisions,
-          curriculum,
-          cohortSize,
-          objectives: pilotGoals,
-        };
-        const briefText = formatPilotBrief(fallbackPilot);
-        const refBadge = document.getElementById("receiptRefBadge");
-        refBadge.textContent = "Offline Draft · Not Yet Sent";
-        refBadge.setAttribute("data-tier", "Developing");
-        document.getElementById("receiptTime").textContent = new Date(fallbackPilot.createdAt).toUTCString();
-        receiptPre.textContent = briefText;
-        syncEmailReceiptHref(briefText, schoolName, fallbackPilot.refCode);
-        receiptBox.hidden = false;
-        receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        statusSpan.classList.add("is-error");
-        statusSpan.textContent = "Network offline — share brief via email below or retry.";
-        showToast("Saved Local Draft Only", "Connection unavailable. Use Share via Email or retry.");
-      }
-    } finally {
-      submitBtn.disabled = false;
-    }
-  });
-}
-
-document.getElementById("copyReceiptBtn").addEventListener("click", () => {
-  if (navigator.clipboard && receiptPre.textContent) {
-    navigator.clipboard.writeText(receiptPre.textContent);
-    showToast("Copied to Clipboard ✓", "Demo session brief ready to share.");
-  }
-});
-
-document.getElementById("downloadReceiptBtn").addEventListener("click", () => {
-  if (receiptPre.textContent) {
-    downloadFile("parrot-ai-demo-session-brief.txt", receiptPre.textContent, "text/plain");
-    showToast("Demo Brief Downloaded", "Saved parrot-ai-demo-session-brief.txt");
-  }
-});
+initEnquiry();
 
 /* ==========================================================================
    INTERACTIVE SAMPLE STUDENT COMMUNICATION REPORT MODAL (#sampleReportModal)
@@ -265,6 +70,9 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
   reportGradeTabs.forEach((btn) => {
     const active = btn.getAttribute("data-report-grade") === gradeKey;
     btn.setAttribute("aria-selected", String(active));
+    btn.id = `report-grade-${btn.dataset.reportGrade}`;
+    btn.setAttribute("aria-controls", "sampleReportCardBody");
+    if (active && reportCardBody) reportCardBody.setAttribute("aria-labelledby", btn.id);
   });
   if (reportGradeTabs[0]) {
     syncSlidingSegment(reportGradeTabs[0].closest("[data-sliding-seg]"));
@@ -279,7 +87,7 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
   }
   if (reportLevelCaption) {
     const lvl = TIER_TO_COUNT[r.overallTier] || 3;
-    reportLevelCaption.textContent = `Level ${lvl} of 4 · Teacher Verified`;
+    reportLevelCaption.textContent = `Level ${lvl} of 4 · Fictional example`;
   }
 
   if (reportActivitiesGrid) {
@@ -342,7 +150,7 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
 
   if (reportStrengthText) reportStrengthText.textContent = r.strengths;
   if (reportFocusText) reportFocusText.textContent = r.focusArea;
-  if (reportTeacherSignoff) reportTeacherSignoff.textContent = `✓ ${r.teacherNote}`;
+  if (reportTeacherSignoff) reportTeacherSignoff.textContent = `Example reviewer note · ${r.teacherNote}`;
 
   if (reportPlanList) {
     reportPlanList.textContent = "";
@@ -373,6 +181,7 @@ function openSampleReportModal(gradeKey = "middle", triggerEl = null) {
   }
   lastReportTrigger = triggerEl || document.activeElement;
   reportModal.hidden = false;
+  reportCardBody?.setAttribute("role", "tabpanel");
   syncModalScrollLock();
   renderSampleReport(gradeKey, false);
   window.requestAnimationFrame(() => {
@@ -429,7 +238,7 @@ if (bookFromReportBtn) {
     closeSampleReportModal({ restoreFocus: false });
     const pilotSec = document.getElementById("pilot");
     const schoolInput = document.getElementById("schoolName");
-    if (pilotSec) pilotSec.scrollIntoView({ behavior: "smooth" });
+    if (pilotSec) pilotSec.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
     if (schoolInput) setTimeout(() => schoolInput.focus(), 320);
   });
 }

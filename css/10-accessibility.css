@@ -1,0 +1,34 @@
+/* Public-site safeguards and accessibility additions. */
+:root { --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; --font-serif-accent: Georgia, "Times New Roman", serif; --font-mono: ui-monospace, Consolas, monospace; }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0; }
+#pilotFields { border:0;padding:0;margin:0;min-width:0; }
+#pilotFields:disabled { opacity:.7; }
+.enquiry-contact { font-size:.9rem;overflow-wrap:anywhere; }
+.enquiry-contact a,.privacy-page a { text-decoration:underline;text-underline-offset:3px; }
+.demo-notice,.report-print-disclaimer { margin:0 0 1rem;padding:.65rem .8rem;border:1px solid var(--brand-border);border-radius:8px;background:var(--bg-panel);font-size:.84rem;color:var(--ink-700); }
+.report-print-disclaimer { margin:1rem 0 0; }
+.motion-toggle { position:fixed;right:1rem;bottom:1rem;z-index:400;min-height:36px;box-shadow:var(--shadow-btn-light); }
+.motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state:paused !important;transition:none !important;scroll-behavior:auto !important; }
+.motion-paused .comm-line { stroke-dashoffset:0 !important; }
+.motion-paused .js-ready [data-reveal], .motion-paused [data-reveal] { opacity:1 !important;transform:none !important; }
+.motion-paused .is-dealing { animation:none !important; }
+.privacy-header { padding-block:1.25rem;display:flex;justify-content:space-between;gap:1rem; }
+.privacy-page { max-width:780px;padding-block:2rem 5rem;overflow-wrap:anywhere; }
+.privacy-page h1 { font-size:clamp(2rem,5vw,3rem);line-height:1.15; }
+.privacy-page h2 { margin-top:2rem;font-size:1.3rem; }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-iteration-count:1 !important;scroll-behavior:auto !important; } }
+@media print { .motion-toggle { display:none !important; } .report-print-disclaimer { display:block !important;font-weight:bold; } }
+
+/* Fit the editorial hero inside narrow grid columns with system-font metrics. */
+.hero__intro { width:100%; }
+@media (max-width:380px) {
+ .hero__pill { flex-wrap:wrap;justify-content:center;white-space:normal;max-width:100%; }
+ .hero__intro .h-hero { overflow-wrap:anywhere; }
+}
+
+.form-shell,.field { min-width:0;max-width:100%; }
+.input,.select,.textarea { min-width:0;width:100%;max-width:100%; }
+@media (max-width:600px) { .form-grid { grid-template-columns:minmax(0,1fr); } }
+
+.motion-offscreen *, .motion-offscreen *::before, .motion-offscreen *::after,
+.page-hidden *, .page-hidden *::before, .page-hidden *::after { animation-play-state:paused !important; }

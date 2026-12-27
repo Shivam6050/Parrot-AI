@@ -33,10 +33,10 @@ export const PHASES = [
   {
     label: "Report",
     icon: "personalize",
-    time: "45s teacher check",
+    time: "Example review",
     diagramTag: "Personalised Skill Profile",
     title: "03 · Personal Skill Report",
-    desc: "Visual report showing strengths and gaps, reviewed by teachers in seconds.",
+    desc: "Visual report showing strengths and gaps, reviewed by teachers in a fictional example.",
     example: "“Quoted proof + skill bars ready for 1-click sign-off.”",
   },
   {
@@ -54,7 +54,7 @@ export const PHASES = [
     time: "Term-by-term proof",
     diagramTag: "Visible Growth Record",
     title: "05 · Track Visible Growth",
-    desc: "Follow-up activities prove real progress to principals, teachers, and parents.",
+    desc: "Follow-up activities could show progress to principals, teachers, and parents.",
     example: "“Grew from Developing → Proficient this term.”",
   },
 ];

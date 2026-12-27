@@ -1,0 +1,42 @@
+# Deployment and operations
+
+## Production activation
+
+1. Confirm the responsible business name and that `60shivam50@gmail.com` is controlled and monitored. Review the privacy notice against the actual organization, lawful processing basis, provider agreements, transfers, and recovery-copy retention. The owner selected a 90-day lead retention period.
+2. Use a private Google Sheet with access limited to staff handling enquiries. In its bound Apps Script project, replace the receiver with `scripts/google-sheets-webhook.gs`. It uses a new named `LeadRequests_v2` sheet, avoiding accidental overwrite of old data. Review and migrate or delete old version-1 enquiry rows under the same retention policy; the new cleanup cannot assume the old schema.
+3. Set Apps Script Properties: `WEBHOOK_SECRET` (new random 32+ character value), `RETENTION_DAYS=90`, `NOTIFY_EMAIL` (monitored internal notification inbox), and `SPREADSHEET_ID` if the project is not bound to the intended Sheet. Do not paste secrets into GitHub, PR comments, or chat. Restrict Sheet sharing and protect the script project.
+4. Run `installMaintenance()` in the Apps Script editor and authorize the required Google permissions. Check that `LeadRequests_v2` exists and exactly one hourly `maintainLeads` trigger is installed. Set Apps Script failure notifications to the responsible operator.
+5. Deploy a new Web App version, executing as the authorized Sheet owner, reachable by Anyone. Authentication is the shared secret checked by the receiver; the Sheet itself remains private. Copy the `/exec` deployment URL. Updating source in the editor alone does not update an existing versioned deployment.
+6. In Vercel, use the Other preset, Node.js 22, no build command, and root output. Set the environment variables in `.env.example`, keeping `ENQUIRIES_ENABLED=0` initially. Use different receiver deployments/Sheets/secrets for preview and production. Preview can remain disabled. `PUBLIC_ORIGIN` must exactly match each active website origin; a Vercel Preview URL can be supplied through its system variable for previews.
+7. Set `ENQUIRIES_ENABLED=1` in the intended environment, redeploy, and run `npm run readiness` against the same receiver configuration. Check `GET /api/ready` on the deployed website. It must return 200. `/api/health` is only liveness.
+8. In an isolated staging Sheet/inbox, submit a synthetic school enquiry from the website. Confirm one row exists, the received reference matches, retrying the same attempt does not add a row, notification maintenance works, and a simulated receiver failure does not confirm receipt. Do not test failure cases against real user leads.
+9. Merge/release only after the `verify` GitHub job passes. Enable main-branch protection/rulesets requiring that check and PR review in GitHub Settings. This repository does not have permission to configure those account settings automatically.
+10. Enable Vercel firewall/bot controls appropriate for the site and review provider quotas. The receiver enforces a shared quota, but neither it nor the process-local limiter substitutes for platform DDoS protection. Enquiry volumes above the configured 200/day cap need an explicit capacity review.
+
+## Monitoring and failures
+
+Monitor `/api/ready` every five minutes and alert an operator after repeated failures. Also monitor `/api/health`, Vercel error rates, Apps Script trigger failures, the pending/needs_attention notification states, and Google quotas. Never log contact payloads or webhook credentials. Runtime errors include event/action and status only.
+
+A destination outage returns 503 and preserves the visitor's entries. A timeout may mean a row was written but its receipt was lost; retry the same request identifier. An HTTP 409 means the identifier was reused for different details; create a new attempt by refreshing only after retaining the enquiry if needed. A 429 asks the visitor to wait or email the team.
+
+If notifications fail, the saved row remains available. `maintainLeads` retries up to eight times, then marks `needs_attention`. After fixing the inbox/quota issue, an operator can set the affected row's notification state to pending, attempts to zero, and next-notification time to the current UTC timestamp. Notifications can be repeated after an uncertain mail send, but do not include contact details.
+
+If storage/schema/permissions/trigger configuration changes, disable collection with `ENQUIRIES_ENABLED=0` and redeploy until readiness is restored. The public email link remains available. Keep the currently compatible receiver deployed during a website rollback. Do not roll back to the old code that acknowledges temporary storage or unverified delivery.
+
+## Retention and privacy requests
+
+The receiver assigns each record an expiry 90 days after receipt. Hourly `maintainLeads` deletes expired rows. Confirm trigger execution history at least weekly; missing triggers fail readiness and new submissions. Provider-managed version history, Trash/recovery, exports, and email correspondence require separate retention handling under the actual organization/provider settings; row deletion does not erase Google's recovery history.
+
+For a verified correction/access/deletion request, find the reference in the private Sheet. Correct/export only the verified requester's details. For deletion, the operator-only `deleteEnquiryByReference(ref)` helper removes matching rows under the script lock; it is intentionally not a public HTTP action. Run it through a temporary editor function with the verified reference, then remove that function. Record the request's completion without retaining unnecessary contact details. Remove matching exports/recovery copies where applicable, and inform the requester of any lawful exception or provider recovery period. Handle accidentally submitted student information promptly.
+
+## Backup and restore
+
+Assign an operator and document the recovery target before enabling collection. Use controlled Google Workspace recovery/version history according to your account's available retention controls. If additional exports are required, encrypt and restrict them, record their expiry, and remove them on the same schedule as the original records. Avoid personal downloads and unrestricted backup folders.
+
+Before release, test recovery in a separate private Sheet: restore a known synthetic record and the exact version-2 header, confirm its original request ID/reference/expiry, configure a staging receiver for that Sheet, run readiness, and retry the original request. It must still produce one record. Restore must not revive expired/deleted records; run retention cleanup and apply the privacy-deletion log before re-enabling collection. Never change a production receiver's Sheet ID solely to run this exercise.
+
+## Secrets and releases
+
+Generate independent random secrets for the webhook and admin access. Rotate through secure project settings, redeploy both sides as necessary, and verify readiness. The old public sample token is not accepted. Preview environments must never inherit production lead credentials. `.vercelignore` excludes tests, tools, docs, environment files, and local exports; runtime static routing uses an explicit asset allowlist.
+
+Keep dependency lockfiles and run `npm ci`, `npm run check`, `npm test`, and the three-engine browser suite on every PR. Review dependency advisories when updating test tooling. Browser traces contain only synthetic test data. Recheck keyboard/screen-reader behavior, physical mobile devices, and Core Web Vitals as part of release QA; automated axe checks cannot certify all accessibility requirements.

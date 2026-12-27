@@ -8,14 +8,11 @@ import { TIER_TO_COUNT, COMPETENCIES } from "../data/competencies.js";
 import { ACTIVITY_MODES, COMP_TO_MODE, pctToTierLabel } from "../data/studio-samples.js";
 import { animatePanel, syncSlidingSegment, showToast } from "./motion.js";
 
-const SAFE_OVERRIDE_KEY_RE = /^(?:act-(?:speaking|interview|gd|reading)(?:-[0-7])?)$/;
-const SAFE_LEVELS = new Set(["Emerging", "Developing", "Proficient", "Advanced"]);
-
 export function initStudioEvaluator() {
   const state = {
     tab: "speaking", // "speaking" | "interview" | "gd" | "reading"
     overrideCompIndex: null,
-    persistedOverrides: {},
+    demoApprovals: {},
     audioPlaying: false,
     audioTimer: null,
     audioTick: 0,
@@ -312,15 +309,15 @@ export function initStudioEvaluator() {
   }
 
   function syncApproveBar(overrideKey) {
-    const saved = state.persistedOverrides[overrideKey];
+    const saved = state.demoApprovals[overrideKey];
     const isApproved = Boolean(saved && saved.verified);
     if (studioApproveStatus) {
       studioApproveStatus.textContent = isApproved
-        ? `✓ Report & Plan Approved by Teacher`
-        : "Teacher-reviewed · Fair to all accents";
+        ? `✓ Demo approval selected · Not saved`
+        : "Fictional example · No student work is submitted";
     }
     if (studioApproveBtn) {
-      studioApproveBtn.textContent = isApproved ? "✓ Approved" : "✓ Teacher Approve";
+      studioApproveBtn.textContent = isApproved ? "✓ Demo selected" : "Try demo approval";
       studioApproveBtn.classList.toggle("btn--brand", isApproved);
       studioApproveBtn.classList.toggle("btn--dark", !isApproved);
     }
@@ -330,13 +327,17 @@ export function initStudioEvaluator() {
     studioTabs.forEach((btn) => {
       const active = btn.getAttribute("data-studio-tab") === state.tab;
       btn.setAttribute("aria-selected", String(active));
+      btn.id = `studio-tab-${btn.dataset.studioTab}`;
+      btn.setAttribute("aria-controls", "studioFlowGrid");
+      if (active) studioFlowGrid.setAttribute("aria-labelledby", btn.id);
     });
     if (studioTabs[0]) {
       syncSlidingSegment(studioTabs[0].closest("[data-sliding-seg]"));
     }
 
+    studioFlowGrid.setAttribute("role", "tabpanel");
     const sample = getActiveModeData();
-    const saved = state.persistedOverrides[sample.key];
+    const saved = state.demoApprovals[sample.key];
     const effectiveLevel = saved && saved.level ? saved.level : sample.overallTier;
 
     if (studioInputHeading) studioInputHeading.textContent = sample.modeLabel;
@@ -397,56 +398,25 @@ export function initStudioEvaluator() {
       const sample = getActiveModeData();
       const overrideKey = sample.key;
       const currentLevel = studioTierBadge ? studioTierBadge.textContent.trim() : "Proficient";
-      const existing = state.persistedOverrides[overrideKey];
+      const existing = state.demoApprovals[overrideKey];
       const nextVerified = !(existing && existing.verified);
-      const compMeta = COMPETENCIES[sample.compIndex] || COMPETENCIES[0];
 
-      state.persistedOverrides[overrideKey] = {
+      state.demoApprovals[overrideKey] = {
         level: currentLevel,
         verified: nextVerified,
         teacherNote: "",
       };
-      try {
-        window.localStorage.setItem("parrot_ai_overrides_v1", JSON.stringify(state.persistedOverrides));
-      } catch (_e) {
-        // Ignore private browsing restriction
-      }
-
       syncApproveBar(overrideKey);
 
-      const activeComp = sample.focusedComp || compMeta;
 
-      try {
-        await fetch("/api/overrides", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Parrot-Client": "web-v1",
-          },
-          body: JSON.stringify({
-            studentKey: overrideKey,
-            competency: activeComp.name,
-            level: currentLevel,
-            verified: nextVerified,
-          }),
-        });
-      } catch (_err) {
-        // Local session state already updated cleanly
-      }
-
-      showToast(
-        nextVerified ? `Report Approved · ${currentLevel}` : "Returned to Draft",
-        nextVerified
-          ? `${activeComp.short} improvement plan unlocked for student practice.`
-          : "Teacher approval cleared."
-      );
+      showToast(nextVerified ? "Demo approval selected" : "Demo approval cleared", "This only changes the fictional preview in this tab. No report was saved.");
     });
   }
 
   const openHeroBtn = document.getElementById("openLiveSandboxHeroBtn");
   if (openHeroBtn) {
     openHeroBtn.addEventListener("click", () => {
-      document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
     });
   }
 
@@ -455,33 +425,6 @@ export function initStudioEvaluator() {
     footerSandbox.addEventListener("click", () => {
       selectStudioTab("interview", true, null);
     });
-  }
-
-  function hydrateFromBackend() {
-    try {
-      const cachedRaw = window.localStorage.getItem("parrot_ai_overrides_v1");
-      if (cachedRaw && cachedRaw.length < 8192) {
-        const parsed = JSON.parse(cachedRaw, (k, v) =>
-          k === "__proto__" || k === "constructor" || k === "prototype" ? undefined : v
-        );
-        if (parsed && typeof parsed === "object") {
-          let updated = false;
-          for (const [k, row] of Object.entries(parsed)) {
-            if (SAFE_OVERRIDE_KEY_RE.test(k) && row && typeof row === "object" && SAFE_LEVELS.has(row.level)) {
-              state.persistedOverrides[k] = {
-                level: row.level,
-                verified: Boolean(row.verified),
-                teacherNote: "",
-              };
-              updated = true;
-            }
-          }
-          if (updated) renderStudio(false);
-        }
-      }
-    } catch (_e) {
-      // Ignore malformed storage
-    }
   }
 
   function focusSandboxInput() {
@@ -494,6 +437,5 @@ export function initStudioEvaluator() {
     renderStudio,
     selectStudioTab,
     focusSandboxInput,
-    hydrateFromBackend,
   };
 }

@@ -5,7 +5,7 @@
 
 import { PHASES, svgIcon } from "../data/process-phases.js";
 import { renderProcessDiagramSvg } from "../diagrams/card-diagrams.js";
-import { reducedMotion, bindDeckSwipeAndKeys } from "./motion.js";
+import { reducedMotion, motionIsPaused, bindDeckSwipeAndKeys } from "./motion.js";
 
 export function initOrbitalLoop() {
 const orbit = {
@@ -27,7 +27,7 @@ let orbitalCards = [];
 if (orbitalDeckStack) {
   orbitalDeckStack.innerHTML = PHASES.map(
     (p, i) => `
-    <article class="designer-comp-card process-deck-card" data-tone="${i % 4}" data-stack-pos="rest" data-pcard="${i}" aria-hidden="true">
+    <article id="process-panel-${i}" role="tabpanel" aria-labelledby="process-tab-${i}" class="designer-comp-card process-deck-card" data-tone="${i % 4}" data-stack-pos="rest" data-pcard="${i}" aria-hidden="true">
       <span class="dcard-watermark" aria-hidden="true">0${i + 1}</span>
       <div class="dcard-top">
         <div>
@@ -63,6 +63,8 @@ if (orbitNodesBox) {
     btn.className = "orbital-node";
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-selected", "false");
+    btn.id = `process-tab-${i}`;
+    btn.setAttribute("aria-controls", `process-panel-${i}`);
     btn.setAttribute("aria-label", `Process ${i + 1}: ${p.label}`);
     btn.style.left = `${(50 + 38.25 * Math.sin(a)).toFixed(2)}%`;
     btn.style.top = `${(50 - 38.25 * Math.cos(a) + (i === 0 ? 0 : 1)).toFixed(2)}%`;
@@ -85,7 +87,7 @@ function layoutOrbitalDeck(target, dir) {
     const key = pos <= 3 ? String(pos) : "rest";
     card.setAttribute("data-stack-pos", key);
     card.setAttribute("aria-hidden", String(pos !== 0));
-    if (pos === 0 && dir && !reducedMotion.matches) {
+    if (pos === 0 && dir && !motionIsPaused()) {
       card.style.setProperty("--deal-dir", String(dir));
       card.classList.remove("is-dealing");
       void card.offsetWidth;
@@ -114,7 +116,7 @@ function showPhase(next) {
   if (arc) arc.setAttribute("stroke-dashoffset", String(arcOffsets[target] ?? 94));
 
   const pulse = document.getElementById("orbitalPulseTrace");
-  if (pulse && !reducedMotion.matches && dir !== 0) {
+  if (pulse && !motionIsPaused() && dir !== 0) {
     pulse.setAttribute("transform", `rotate(${target * 72 - 90 - 50} 200 200)`);
     pulse.classList.remove("is-tracing");
     void pulse.getBoundingClientRect();
@@ -143,7 +145,7 @@ function stopAuto() {
 
 function restartAuto() {
   stopAuto();
-  if (orbit.auto && orbit.inView && !orbit.hover && !document.hidden) {
+  if (!motionIsPaused() && orbit.auto && orbit.inView && !orbit.hover && !document.hidden) {
     orbit.timer = setInterval(() => showPhase(orbit.current + 1), 5200);
   }
 }
@@ -191,6 +193,7 @@ if (orbStage) {
   }
 }
 document.addEventListener("visibilitychange", restartAuto);
+document.addEventListener("parrot:motionchange", restartAuto);
 
 // Also reset to Process 01 whenever user explicitly clicks a "How It Works" navigation link
 document.querySelectorAll('a[href="#how-it-works"]').forEach((link) => {
@@ -210,7 +213,7 @@ document.querySelectorAll('a[href="#how-it-works"]').forEach((link) => {
   if (orbStage) {
     orbStage.addEventListener("keydown", (e) => {
       const inNodes = Boolean(orbitNodesBox && e.target && orbitNodesBox.contains(e.target));
-      if (e.key === "ArrowRight" || (inNodes && e.key === "ArrowDown")) {
+      if (inNodes && (e.key === "Home" || e.key === "End")) { e.preventDefault();showPhase(e.key === "Home" ? 0 : PHASES.length-1);orbitNodes[orbit.current].focus();restartAuto(); } else if (e.key === "ArrowRight" || (inNodes && e.key === "ArrowDown")) {
         if (inNodes) e.preventDefault();
         showPhase(orbit.current + 1);
         if (inNodes && orbitNodes[orbit.current]) orbitNodes[orbit.current].focus();
