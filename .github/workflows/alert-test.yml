@@ -1,0 +1,21 @@
+name: Alert delivery test
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type SEND-TEST to create one intentional failed run and test your GitHub failure notification.'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  intentional-failure:
+    if: ${{ inputs.confirmation == 'SEND-TEST' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Intentional notification test — website is unaffected
+        run: |
+          echo 'This failure was explicitly requested to verify GitHub Actions alerts.'
+          echo 'No website, Google Sheet, secrets, or production configuration was accessed.'
+          exit 1
