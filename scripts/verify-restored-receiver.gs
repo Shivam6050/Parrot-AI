@@ -14,7 +14,7 @@ function verifyRestoredReceiver() {
   const secret = Utilities.getUuid() + Utilities.getUuid();
   const propertyKeys = ['WEBHOOK_SECRET','SPREADSHEET_ID','RETENTION_DAYS','NOTIFY_EMAIL'];
   const original = props.getProperties();
-  let result, temporaryTrigger;
+  let result, temporaryTrigger, checkError;
   const check = (condition, message) => { if (!condition) throw Error(message); };
   try {
     props.setProperties({ WEBHOOK_SECRET: secret, SPREADSHEET_ID: ss.getId(), RETENTION_DAYS: '90', NOTIFY_EMAIL: '' });
@@ -53,10 +53,24 @@ function verifyRestoredReceiver() {
     check(!readRows(sheet).some(r=>r[0]===deleted[0]), 'Deleted fixture remains after reconciliation.');
     check(matching().length===1 && JSON.stringify(matching()[0])===before, 'Retention reconciliation altered the valid restored record.');
     result = { status:'PASS',checkedAt:new Date().toISOString(),spreadsheet:ss.getUrl(),readiness:true,originalReceipt:true,noDuplicate:true,conflictRejected:true,expiredRemoved:true,deletionApplied:true,notificationStatePreserved:true,httpTransportTested:false };
+  } catch (error) {
+    checkError = error;
   } finally {
-    try { if (temporaryTrigger) ScriptApp.deleteTrigger(temporaryTrigger); }
-    finally { propertyKeys.forEach(key=>{ if (Object.prototype.hasOwnProperty.call(original,key)) props.setProperty(key,original[key]); else props.deleteProperty(key); }); }
+    const cleanupErrors = [];
+    try {
+      if (temporaryTrigger) {
+        const id = temporaryTrigger.getUniqueId();
+        const current = ScriptApp.getProjectTriggers().find(t=>t.getUniqueId()===id);
+        if (current) ScriptApp.deleteTrigger(current);
+      }
+    } catch (error) { cleanupErrors.push('trigger cleanup: ' + error.message); }
+    propertyKeys.forEach(key=>{
+      try { if (Object.prototype.hasOwnProperty.call(original,key)) props.setProperty(key,original[key]); else props.deleteProperty(key); }
+      catch (error) { cleanupErrors.push('property cleanup (' + key + '): ' + error.message); }
+    });
+    if (cleanupErrors.length) throw Error((checkError ? checkError.message + '; ' : '') + cleanupErrors.join('; '));
   }
+  if (checkError) throw checkError;
   check(!temporaryTrigger || !ScriptApp.getProjectTriggers().some(t=>t.getUniqueId()===temporaryTrigger.getUniqueId()),'Temporary trigger cleanup failed.');
   result.temporaryConfigurationRemoved=true;
   console.log(JSON.stringify(result));
