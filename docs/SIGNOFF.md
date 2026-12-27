@@ -23,7 +23,7 @@ The rule was saved successfully. Do not require `check-production` or `intention
 
 ## 2. Confirm failed-workflow alert delivery
 
-The owner saved Actions email/failed-only preferences, and the assistant verified the notification inbox in GitHub. Repository watching was then changed from Participating to All Activity. [The isolated test run](https://github.com/Shivam6050/Parrot-AI/actions/runs/52083291408) failed intentionally; a second attempt was requested after watching was enabled. Email arrival remains unconfirmed. The separate [production monitor passed](https://github.com/Shivam6050/Parrot-AI/actions/runs/52082329434).
+The owner saved Actions email/failed-only preferences, and the assistant verified the notification inbox in GitHub. Repository watching was then changed from Participating to All Activity. [The isolated test run](https://github.com/Shivam6050/Parrot-AI/actions/runs/52083291408) failed intentionally; a second attempt was requested after watching was enabled. Both failure emails were found through the connected owner Gmail account in Inbox/Updates; the second arrived at 08:57:39 UTC and links to the same run and intentional-failure job. Delivery is confirmed. The separate [production monitor passed](https://github.com/Shivam6050/Parrot-AI/actions/runs/52082329434).
 
 1. Sign in to GitHub as the repository owner. In [notification settings](https://github.com/settings/notifications), under **System > Actions**, enable **Email** and **Only notify for failed workflows**, then **Save**. Check that the selected notification address is verified and monitored. Ensure the repository is watched and not ignored. [GitHub notification instructions](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications).
 2. Once this change is merged, open [Alert delivery test](https://github.com/Shivam6050/Parrot-AI/actions/workflows/alert-test.yml), click **Run workflow**, select **main**, type **SEND-TEST**, and click **Run workflow**.
@@ -36,7 +36,7 @@ Do not send passwords, recovery codes or webhook secrets to the assistant. Repor
 
 Completed in the private disposable copy on 27 December 2026 at 08:54:29 UTC after the owner authorized its separate bound project. Google logged `status: PASS`, all receiver checks true, and `temporaryConfigurationRemoved: true`; the trigger screen independently showed zero triggers. Post-run Sheets reads matched the backup values and cell metadata, and the checked production range was unchanged. The first run failed during temporary-trigger cleanup and is not counted as a pass. The verifier now re-fetches its trigger by ID before deletion and preserves the original check error if cleanup also fails; two regression tests cover this recovery.
 
-1. Open the private file titled **Parrot AI restore drill — disposable 2026-12-27** from the assistant's delivered link. Check the title, then choose **Extensions > Apps Script**. Stay in this restored copy's project.
+1. For a future exercise, make a private backup and a separate disposable restore copy named **Parrot AI restore drill** followed by its date. Use a current known synthetic fixture; never revive an expired/deleted record. Check the disposable title, then choose **Extensions > Apps Script**. Stay in that copied project. The two 27 December drill copies were moved to Drive Trash after the successful evidence was recorded.
 2. Check that `Code.gs` contains the current [receiver code](../scripts/google-sheets-webhook.gs). If the copy has no code, paste that file into `Code.gs`. Spreadsheet copying can include bound script code, but credentials, triggers and deployment configuration must be treated as separate recovery steps. [Bound script documentation](https://developers.google.com/apps-script/guides/bound).
 3. Add a script file named **RestoreCheck**. Paste [verify-restored-receiver.gs](../scripts/verify-restored-receiver.gs), save, choose **verifyRestoredReceiver**, and click **Run**. Review and complete Google authorization yourself if prompted.
 4. The verifier requires the disposable file title and an unconfigured project with no installed triggers. If it reports an already configured project, stop and report the message; do not clear production properties. It generates a temporary test credential, points only this copied project at its bound restored spreadsheet, creates a temporary maintenance trigger, and removes the temporary configuration afterward. It does not send email or deploy a public endpoint.
@@ -51,7 +51,7 @@ The Sheets connector cannot run Apps Script. Native Windows browser controls wer
 | Check | Current evidence |
 | --- | --- |
 | Main requires PR + verify check | Saved and verified; applies to everyone |
-| Failed-workflow email arrives | Settings verified, repository watched, intentional failure complete; inbox confirmation pending |
+| Failed-workflow email arrives | Passed: both intentional-failure emails verified in owner Inbox/Updates |
 | Private backup and data restore | Passed through Google Drive/Sheets APIs |
 | Production record unchanged | Passed for the checked enquiry range |
 | Original ID/reference/expiry/sent state preserved | Passed |
