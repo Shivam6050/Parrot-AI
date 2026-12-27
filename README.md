@@ -63,3 +63,5 @@ The original visual preview is preserved. Demo approvals use current-tab memory 
 ## Release status
 
 A green test suite verifies source behavior, not live Google permissions, inbox ownership, organizational privacy obligations, or physical devices. Before production collection, complete the runbook, confirm the responsible business identity and public mailbox, and test one isolated end-to-end lead plus its duplicate retry. The future student assessment product requires a separately validated workflow and school data agreements; this website makes no claim to provide that service.
+
+Production health can be checked with `node scripts/monitor-production.cjs`. The Production readiness workflow runs this on a five-minute schedule, on main updates, and on manual dispatch. Confirm failed-workflow notification delivery in the repository owner account; see the monitoring limits in `docs/OPERATIONS.md`.
