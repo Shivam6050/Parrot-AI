@@ -2,13 +2,13 @@
    PARROT AI — Modular Frontend Entry Point (Native ES Modules, Zero Build)
    ========================================================================== */
 
-import { syncAllSlidingSegments, initGlobalScrollAndSpotlight, initMotionControls } from "./ui/motion.js";
-import { initBentoWidgets } from "./ui/bento-widgets.js";
-import { initStudioEvaluator } from "./ui/studio-evaluator.js";
-import { initOrbitalLoop } from "./ui/orbital-loop.js";
-import { initCompetencyDeck } from "./ui/competency-deck.js";
-import { initRolesAndPilot } from "./ui/roles-and-pilot.js";
-import { initNavigation } from "./ui/navigation.js";
+import { syncAllSlidingSegments, initGlobalScrollAndSpotlight, initMotionControls } from "./ui/motion.js?v=20261227.2";
+import { initBentoWidgets } from "./ui/bento-widgets.js?v=20261227.2";
+import { initStudioEvaluator } from "./ui/studio-evaluator.js?v=20261227.2";
+import { initOrbitalLoop } from "./ui/orbital-loop.js?v=20261227.2";
+import { initCompetencyDeck } from "./ui/competency-deck.js?v=20261227.2";
+import { initRolesAndPilot } from "./ui/roles-and-pilot.js?v=20261227.2";
+import { initNavigation } from "./ui/navigation.js?v=20261227.2";
 
 
 

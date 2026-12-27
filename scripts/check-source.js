@@ -6,11 +6,23 @@ let count=0;
 for(const file of [...files("api"),...files("js"),...files("scripts"),"server.js","playwright.config.js"].filter(f=>/\.(?:js|cjs)$/.test(f))){
  const browser=file.startsWith("js"+path.sep);const r=cp.spawnSync(process.execPath,["--check",...(browser?["--input-type=module"]:[])],{input:fs.readFileSync(file,"utf8"),encoding:"utf8"});assert.equal(r.status,0,`${file}\n${r.stderr}`);count++;
 }
+// A release must bypass long-lived URLs cached by earlier browser versions.
+const entry = /<script type="module" src="([^"]+)"/.exec(fs.readFileSync("index.html","utf8"))[1];
+const assetVersion = new URL(entry,"https://parrot.invalid/").searchParams.get("v");
+assert(assetVersion && /^[0-9]+[.][0-9]+$/.test(assetVersion),"A release asset version is required");
+for(const file of files("js").filter(f=>f.endsWith(".js"))){
+ const source=fs.readFileSync(file,"utf8");
+ for(const [,ref] of source.matchAll(/from\s+"([.]{1,2}\/[^"]+)"/g)){
+  assert.equal(new URL(ref,"https://parrot.invalid/").searchParams.get("v"),assetVersion,file+": unversioned module import");
+  assert(fs.existsSync(path.resolve(path.dirname(file),ref.split("?")[0])),file+": missing import "+ref);
+ }
+}
 for(const file of ["index.html","privacy.html","404.html"]){
  const html=fs.readFileSync(file,"utf8"),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,`${file}: duplicate IDs`);
  for(const [,ref] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
   if(ref.startsWith("#")){assert(ids.includes(ref.slice(1)),`${file}: missing ${ref}`);continue;}
   if(/^[a-z]+:/i.test(ref))continue;
+  if(/\.(?:js|css)(?:[?]|$)/.test(ref))assert.equal(new URL(ref,"https://parrot.invalid/").searchParams.get("v"),assetVersion,file+": unversioned asset "+ref);
   const target=ref.split(/[?#]/)[0].replace(/^\//,"")||"index.html";assert(fs.existsSync(target),`${file}: missing ${ref}`);
  }
  for(const [,raw]of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(raw);

@@ -40,3 +40,7 @@ Before release, test recovery in a separate private Sheet: restore a known synth
 Generate independent random secrets for the webhook and admin access. Rotate through secure project settings, redeploy both sides as necessary, and verify readiness. The old public sample token is not accepted. Preview environments must never inherit production lead credentials. `.vercelignore` excludes tests, tools, docs, environment files, and local exports; runtime static routing uses an explicit asset allowlist.
 
 Keep dependency lockfiles and run `npm ci`, `npm run check`, `npm test`, and the three-engine browser suite on every PR. Review dependency advisories when updating test tooling. Browser traces contain only synthetic test data. Recheck keyboard/screen-reader behavior, physical mobile devices, and Core Web Vitals as part of release QA; automated axe checks cannot certify all accessibility requirements.
+
+## Returning-visitor cache updates
+
+HTML asset URLs and every relative module import use the same release version query. When releasing changed JavaScript or CSS, update that version throughout the module graph and all three HTML pages; `npm run check` rejects omissions. This forces browsers that cached the former long-lived URLs to fetch the release. New asset responses also require revalidation.

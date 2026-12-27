@@ -2,7 +2,7 @@
    PARROT AI — Sticky Capsule Navigation, Scroll-Spy, Mobile Drawer & Ctrl+K
    ========================================================================== */
 
-import { syncModalScrollLock } from "./motion.js";
+import { syncModalScrollLock } from "./motion.js?v=20261227.2";
 
 export function initNavigation({
   selectStudioTab,

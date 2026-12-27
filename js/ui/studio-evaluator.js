@@ -4,9 +4,9 @@
    Personalised Student Report & 3-Step Improvement Plan
    ========================================================================== */
 
-import { TIER_TO_COUNT, COMPETENCIES } from "../data/competencies.js";
-import { ACTIVITY_MODES, COMP_TO_MODE, pctToTierLabel } from "../data/studio-samples.js";
-import { animatePanel, syncSlidingSegment, showToast } from "./motion.js";
+import { TIER_TO_COUNT, COMPETENCIES } from "../data/competencies.js?v=20261227.2";
+import { ACTIVITY_MODES, COMP_TO_MODE, pctToTierLabel } from "../data/studio-samples.js?v=20261227.2";
+import { animatePanel, syncSlidingSegment, showToast } from "./motion.js?v=20261227.2";
 
 export function initStudioEvaluator() {
   const state = {
