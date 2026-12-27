@@ -5,7 +5,7 @@ export function initEnquiry() {
   if (!form) return;
   const fields = document.getElementById("pilotFields"), submit = document.getElementById("submitPilotBtn"), status = document.getElementById("pilotSubmitStatus");
   const receipt = document.getElementById("pilotReceiptBox"), brief = document.getElementById("receiptBriefText");
-  let enabled = false, sending = false, contactEmail = "parrot-ai@support.com", attempt = null;
+  let enabled = false, sending = false, contactEmail = "60shivam50@gmail.com", attempt = null;
   const input = id => document.getElementById(id);
   function error(id, text) {
     const el = input(id), note = input(`err-${id}`);

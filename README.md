@@ -31,7 +31,7 @@ See [the deployment and operations runbook](docs/OPERATIONS.md) for the complete
 | `ENQUIRIES_ENABLED` | `1` only after the receiver and privacy arrangements are ready; otherwise `0` |
 | `PUBLIC_ORIGIN` | Exact HTTPS website origin, without a path |
 | `PUBLIC_CONTROLLER_NAME` | Responsible business name; defaults to Parrot AI and needs owner confirmation |
-| `PUBLIC_CONTACT_EMAIL` | `parrot-ai@support.com`, as supplied by the owner |
+| `PUBLIC_CONTACT_EMAIL` | `60shivam50@gmail.com`, as supplied by the owner |
 | `LEAD_RETENTION_DAYS` | `90` by default; match Apps Script `RETENTION_DAYS` |
 | `LEAD_WEBHOOK_URL` | `https://script.google.com/macros/s/DEPLOYMENT_ID/exec` |
 | `LEAD_WEBHOOK_SECRET` | Random 32+ character secret, matching Apps Script `WEBHOOK_SECRET` |

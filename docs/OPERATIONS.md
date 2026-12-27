@@ -2,7 +2,7 @@
 
 ## Production activation
 
-1. Confirm the responsible business name and that `parrot-ai@support.com` is controlled and monitored. Review the privacy notice against the actual organization, lawful processing basis, provider agreements, transfers, and recovery-copy retention. The owner selected a 90-day lead retention period.
+1. Confirm the responsible business name and that `60shivam50@gmail.com` is controlled and monitored. Review the privacy notice against the actual organization, lawful processing basis, provider agreements, transfers, and recovery-copy retention. The owner selected a 90-day lead retention period.
 2. Use a private Google Sheet with access limited to staff handling enquiries. In its bound Apps Script project, replace the receiver with `scripts/google-sheets-webhook.gs`. It uses a new named `LeadRequests_v2` sheet, avoiding accidental overwrite of old data. Review and migrate or delete old version-1 enquiry rows under the same retention policy; the new cleanup cannot assume the old schema.
 3. Set Apps Script Properties: `WEBHOOK_SECRET` (new random 32+ character value), `RETENTION_DAYS=90`, `NOTIFY_EMAIL` (monitored internal notification inbox), and `SPREADSHEET_ID` if the project is not bound to the intended Sheet. Do not paste secrets into GitHub, PR comments, or chat. Restrict Sheet sharing and protect the script project.
 4. Run `installMaintenance()` in the Apps Script editor and authorize the required Google permissions. Check that `LeadRequests_v2` exists and exactly one hourly `maintainLeads` trigger is installed. Set Apps Script failure notifications to the responsible operator.

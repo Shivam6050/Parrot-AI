@@ -1,5 +1,5 @@
 "use strict";
-const DEFAULT_CONTACT = "parrot-ai@support.com";
+const DEFAULT_CONTACT = "60shivam50@gmail.com";
 const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}$/;
 function strongSecret(value) {
   return typeof value === "string" && value.length >= 32 && !/replace|example|changeme|your[-_ ]|placeholder/i.test(value);
