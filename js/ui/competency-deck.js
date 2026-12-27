@@ -5,7 +5,7 @@
 import { COMPETENCIES, MATRIX_LABELS, COMP_DIAGRAM_TAGS, compIcon } from "../data/competencies.js";
 import { COMP_TO_MODE } from "../data/studio-samples.js";
 import { renderCompetencyDiagramSvg } from "../diagrams/card-diagrams.js";
-import { reducedMotion, animatePanel, syncSlidingSegment, bindDeckSwipeAndKeys, showToast } from "./motion.js";
+import { reducedMotion, motionIsPaused, animatePanel, syncSlidingSegment, bindDeckSwipeAndKeys, showToast } from "./motion.js";
 
 export function initCompetencyDeck({ selectStudioTab }) {
   const deck = { filter: "all", active: 0 };
@@ -20,7 +20,7 @@ export function initCompetencyDeck({ selectStudioTab }) {
     if (!deckStack || !deckHeadList) return;
     deckStack.innerHTML = COMPETENCIES.map(
       (c, i) => `
-      <article class="designer-comp-card" data-tone="${i % 4}" data-stack-pos="rest" data-card="${i}" aria-hidden="true">
+      <article id="skill-panel-${i}" role="tabpanel" aria-labelledby="skill-tab-${i}" class="designer-comp-card" data-tone="${i % 4}" data-stack-pos="rest" data-card="${i}" aria-hidden="true">
         <span class="dcard-watermark" aria-hidden="true">${c.num}</span>
         <div class="dcard-top">
           <div>
@@ -53,7 +53,7 @@ export function initCompetencyDeck({ selectStudioTab }) {
 
     deckHeadList.innerHTML = COMPETENCIES.map(
       (c, i) => `
-      <button type="button" class="deck-heading-btn" role="tab" aria-selected="false" data-head="${i}">
+      <button type="button" id="skill-tab-${i}" aria-controls="skill-panel-${i}" class="deck-heading-btn" role="tab" aria-selected="false" data-head="${i}">
         <span class="deck-heading-icon">${compIcon(i, 20)}</span>
         <span class="deck-heading-meta">
           <span class="deck-heading-num">${c.num}</span>
@@ -77,7 +77,7 @@ export function initCompetencyDeck({ selectStudioTab }) {
         const comp = COMPETENCIES[compIdx];
         const targetMode = COMP_TO_MODE[compIdx] || "speaking";
         selectStudioTab(targetMode, true, compIdx);
-        document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
         showToast(`Previewing · ${comp.name}`, "Loaded activity & skill profile above.");
         const outcomeCard = document.getElementById("studioOutcomeCard");
         if (outcomeCard) {
@@ -99,7 +99,7 @@ export function initCompetencyDeck({ selectStudioTab }) {
       card.setAttribute("data-stack-pos", key);
       card.setAttribute("aria-hidden", String(pos !== 0));
       card.querySelectorAll("button").forEach((b) => (b.tabIndex = pos === 0 ? 0 : -1));
-      if (pos === 0 && dir && !reducedMotion.matches) {
+      if (pos === 0 && dir && !motionIsPaused()) {
         card.style.setProperty("--deal-dir", String(dir));
         card.classList.remove("is-dealing");
         void card.offsetWidth;
@@ -143,7 +143,7 @@ export function initCompetencyDeck({ selectStudioTab }) {
         return;
       }
       const inHeadList = Boolean(deckHeadList && deckHeadList.contains(e.target));
-      if (e.key === "ArrowRight" || (inHeadList && e.key === "ArrowDown")) {
+      if (inHeadList && (e.key === "Home" || e.key === "End")) { e.preventDefault();selectDeckCard(e.key === "Home" ? 0 : COMPETENCIES.length-1);deckHeads[deck.active].focus(); } else if (e.key === "ArrowRight" || (inHeadList && e.key === "ArrowDown")) {
         e.preventDefault();
         selectDeckCard(deck.active + 1);
         if (inHeadList && deckHeads[deck.active]) deckHeads[deck.active].focus();

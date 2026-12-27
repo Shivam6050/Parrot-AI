@@ -25,9 +25,9 @@ const baseUrl =
 
 const token = String(process.env.ADMIN_TOKEN || "").trim();
 
-if (token.length < 16) {
+if (token.length < 32) {
   console.error(
-    "ERROR: ADMIN_TOKEN is missing or shorter than 16 characters.\n" +
+    "ERROR: ADMIN_TOKEN is missing or shorter than 32 characters.\n" +
       "1. Copy `.env.example` to `.env`\n" +
       "2. Set a strong ADMIN_TOKEN (same value as in Vercel Environment Variables)\n" +
       "3. Re-run: node scripts/check-leads.js"

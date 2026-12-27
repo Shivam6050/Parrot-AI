@@ -158,9 +158,9 @@ export const SAMPLE_REPORTS = {
     overallTier: "Proficient",
     growthNote: "Term 1: Developing → Term 2: Proficient",
     activities: [
-      { name: "Topic Speaking", meta: "60s Talk · Verified" },
-      { name: "1-on-1 Interview", meta: "Guided Q&A · Verified" },
-      { name: "Group Discussion", meta: "4-Peer GD · Verified" },
+      { name: "Topic Speaking", meta: "60s Talk · Fictional" },
+      { name: "1-on-1 Interview", meta: "Guided Q&A · Fictional" },
+      { name: "Group Discussion", meta: "4-Peer GD · Fictional" },
       { name: "Reading & Writing", meta: "Passage & Summary" },
     ],
     skills: [
@@ -175,7 +175,7 @@ export const SAMPLE_REPORTS = {
     ],
     strengths: "Speaks with natural poise, expressive phrasing, and clear examples during interviews.",
     focusArea: "Tends to rush closing sentences in 60-second talks without a brief pre-outline.",
-    teacherNote: "Verified by Ms. R. Sharma (English Department) — Marked progress in speaking confidence since Term 1.",
+    teacherNote: "Example note by Ms. R. Sharma (English Department) — Marked progress in speaking confidence since Term 1.",
     planSteps: [
       "Prepare a 3-point outline (Opening → Reason → Wrap-up) in 15 seconds",
       "Complete two paced 60-second topic explanations",
@@ -189,9 +189,9 @@ export const SAMPLE_REPORTS = {
     overallTier: "Developing",
     growthNote: "Term 1: Emerging → Term 2: Developing",
     activities: [
-      { name: "Topic Speaking", meta: "45s Book Talk · Verified" },
-      { name: "1-on-1 Interview", meta: "Guided Q&A · Verified" },
-      { name: "Group Discussion", meta: "Story Circle · Verified" },
+      { name: "Topic Speaking", meta: "45s Book Talk · Fictional" },
+      { name: "1-on-1 Interview", meta: "Guided Q&A · Fictional" },
+      { name: "Group Discussion", meta: "Story Circle · Fictional" },
       { name: "Reading & Writing", meta: "Story & Short Note" },
     ],
     skills: [
@@ -206,7 +206,7 @@ export const SAMPLE_REPORTS = {
     ],
     strengths: "Reads story passages smoothly with warm expression and accurate detail recall.",
     focusArea: "Connects ideas with repeated 'and then' phrasing in retellings and short notes.",
-    teacherNote: "Verified by Mr. D. Thomas (Primary Coordinator) — Participating comfortably in small-group circles.",
+    teacherNote: "Example note by Mr. D. Thomas (Primary Coordinator) — Participating comfortably in small-group circles.",
     planSteps: [
       "Retell short stories using 'First', 'Because', and 'Finally'",
       "Complete two 4-picture sequence storytelling tasks",
@@ -220,9 +220,9 @@ export const SAMPLE_REPORTS = {
     overallTier: "Advanced",
     growthNote: "Term 1: Proficient → Term 2: Advanced",
     activities: [
-      { name: "Topic Speaking", meta: "90s Position Pitch · Verified" },
-      { name: "1-on-1 Interview", meta: "Panel Q&A · Verified" },
-      { name: "Group Discussion", meta: "5-Peer Seminar · Verified" },
+      { name: "Topic Speaking", meta: "90s Position Pitch · Fictional" },
+      { name: "1-on-1 Interview", meta: "Panel Q&A · Fictional" },
+      { name: "Group Discussion", meta: "5-Peer Seminar · Fictional" },
       { name: "Reading & Writing", meta: "Formal Proposal" },
     ],
     skills: [
@@ -237,7 +237,7 @@ export const SAMPLE_REPORTS = {
     ],
     strengths: "Synthesizes peers’ viewpoints calmly and handles unexpected panel questions with poise.",
     focusArea: "Can compress individual turns under 25 seconds during fast seminar discussions.",
-    teacherNote: "Verified by Dr. K. Menon (Senior Academic Head) — Strong readiness for university admission interviews.",
+    teacherNote: "Example note by Dr. K. Menon (Senior Academic Head) — Strong readiness for university admission interviews.",
     planSteps: [
       "Practice 20-second core-claim synthesis drills",
       "Draw quieter seminar peers into shared consensus",

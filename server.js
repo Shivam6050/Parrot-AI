@@ -8,7 +8,6 @@ require("./api/_server/env");
 const http = require("node:http");
 const { execFile } = require("node:child_process");
 const { requestHandler } = require("./api/_server/router");
-const { evaluateStudentResponse } = require("./api/_server/rubric-engine");
 
 const DEFAULT_PORT = Number(process.env.PORT) || 4173;
 const HOST = process.env.HOST || "127.0.0.1";
@@ -46,7 +45,7 @@ function startServer(port, attemptsLeft = 5) {
   server.listen(port, HOST, () => {
     server.removeListener("error", onError);
     const url = `http://${HOST === "0.0.0.0" ? "127.0.0.1" : HOST}:${port}`;
-    console.log(`Parrot AI Full-Stack Server running at ${url}`);
+    console.log(`Parrot AI website running at ${url}`);
     if (process.argv.includes("--open") && process.platform === "win32") {
       execFile("cmd.exe", ["/c", "start", "", url], { windowsHide: true });
     }
@@ -57,4 +56,4 @@ if (require.main === module) {
   startServer(DEFAULT_PORT);
 }
 
-module.exports = { server, requestHandler, evaluateStudentResponse };
+module.exports = { server, requestHandler };

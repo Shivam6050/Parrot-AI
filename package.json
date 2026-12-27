@@ -2,16 +2,25 @@
   "name": "parrot-ai",
   "version": "1.0.0",
   "private": true,
-  "description": "Parrot AI — K-12 School Communication Assessment, Reports & Personal Improvement Plans",
+  "description": "Parrot AI public school communication development preview and enquiries",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js --open",
     "leads": "node scripts/check-leads.js",
     "leads:live": "node scripts/check-leads.js --live",
-    "leads:csv": "node scripts/check-leads.js --live --csv"
+    "leads:csv": "node scripts/check-leads.js --live --csv",
+    "check": "node scripts/check-source.js",
+    "test": "node --test tests/unit/*.test.cjs",
+    "test:e2e": "playwright test",
+    "verify": "npm run check && npm test && npm run test:e2e",
+    "readiness": "node scripts/check-readiness.js"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
   }
 }

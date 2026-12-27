@@ -1,0 +1,38 @@
+# Production readiness verification
+
+The production-readiness branch implements the code remedies from the 27 December 2026 audit. It is ready for review as a public marketing site and fictional product preview. **Production enquiry activation is still pending external configuration and verification.** This is not a release of a validated student assessment platform.
+
+| Audit finding | Remedy in this branch | Verification |
+| --- | --- | --- |
+| Temporary/volatile storage | Google Sheets is the acknowledged durable destination; SQLite/memory fallback removed | API, receiver, and HTTP tests |
+| False success after failed delivery | Strict versioned application acknowledgement; safe Google result redirect; unavailable destination returns 503 | API and browser failure-path tests |
+| Anonymous teacher approvals | Server write API retired; fictional toggle uses tab memory only | API and browser tests |
+| Unsafe GET form fallback | Explicit POST action, disabled fieldset until handler/config ready, usable public email fallback | Source and disabled-JavaScript browser tests |
+| Missing disclosure/unsupported claims | Privacy notice with Parrot AI, supplied email, 90-day retention; fictional labeling and qualified claims | Source, browser, and print checks; operational review still required |
+| Unvalidated grading | Unused scoring/snippet APIs and heuristic engine retired | API 410 tests; fictional previews retained |
+| Reference collisions/retries | Full UUID references, destination-side lock and content fingerprint | API and receiver idempotency/conflict tests |
+| Payload/rate limits | Byte limits for object/string/buffer/stream; allowed fields/selections; shared receiver quota | API, real HTTP chunked-body, and receiver tests |
+| Form/clipboard recovery | Bounded wait, preserved entries, reusable attempt ID, truthful drafts, handled clipboard failure | Browser failure/retry checks; clipboard path reviewed |
+| Accessibility/motion/print | Pause control, reduced motion, inert modal backgrounds, focus/keyboard relationships, persistent print disclaimer | Three-engine browser checks and axe scans |
+| No regression gate | Node tests, Playwright/axe, lockfile, GitHub CI workflow | Local suite passes; hosted workflow runs after PR creation |
+| Operations/health | Distinct liveness/readiness, maintenance trigger check, retention cleanup, notification retry queue, operations/recovery runbook | Receiver/readiness tests; live activation pending |
+
+Verified locally on Node 22:
+
+- `npm run check`: passed (25 scripts; all 3 HTML pages, referenced assets, IDs, structured metadata, and safe form defaults).
+- `npm test`: 33 tests passed, including actual local HTTP transport.
+- Browser suite: all 16 checks passed in Chromium; all 16 in Firefox; all 16 in WebKit. Firefox was rerun after adding an application-ready wait and an engine-appropriate time budget. The earlier race/timeouts are not counted as successful runs.
+- Axe checks: no WCAG 2 A/AA or 2.1 AA rule violations in the scanned page, report modal, and privacy page in each engine. This does not certify every accessibility requirement.
+- Responsive checks: document bounds and enquiry input bounds at 320, 375, 768, 1024, 1440, 1920, and 2560 CSS pixels.
+- Git diff whitespace check: passed.
+- Development dependency install audit: zero reported vulnerabilities at installation.
+
+Before production collection:
+
+1. Deploy the version-2 Apps Script receiver to a separate versioned deployment, preserving the existing live receiver until website cutover. Configure its properties and run `installMaintenance` with the owner's Google authorization.
+2. Configure the matching Vercel secrets and exact public origin. Keep preview and production lead destinations separate. Enable collection only after readiness passes.
+3. Test a synthetic staging enquiry, its duplicate retry, notification processing, cleanup, and a recovery exercise. No live Google enquiry or email was submitted during local testing.
+4. Confirm that the supplied public mailbox is controlled and monitored, and review the notice/provider arrangements for the actual business. Parrot AI and 90 days were confirmed by the owner.
+5. Activate branch protection and the CI requirement, readiness alerts, provider failure notifications, access restrictions, and a documented recovery owner.
+
+Physical-device testing, assistive-technology sessions, and measured production Core Web Vitals remain release-QA items. See [OPERATIONS.md](OPERATIONS.md) for the exact activation, monitoring, retention, and recovery procedure.

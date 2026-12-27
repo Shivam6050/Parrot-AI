@@ -2,10 +2,11 @@
    PARROT AI — Shared Motion, Segmented Pills, Swipes, Downloads & Toasts
    ========================================================================== */
 
+const inertBefore = new Map();
 export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 export function animatePanel(el) {
-  if (!el || reducedMotion.matches) return;
+  if (!el || motionIsPaused()) return;
   el.classList.remove("is-transitioning");
   void el.offsetWidth;
   el.classList.add("is-transitioning");
@@ -55,6 +56,14 @@ export function syncModalScrollLock() {
     Boolean(rep && !rep.hidden) ||
     Boolean(nav && nav.classList.contains("is-open"));
 
+  const activeModal = rep && !rep.hidden ? rep : cmd && !cmd.hidden ? cmd : null;
+  for (const [el, previous] of inertBefore) el.inert = previous;
+  inertBefore.clear();
+  if (activeModal) for (const el of document.body.children) {
+    if (el !== activeModal && !["SCRIPT", "STYLE"].includes(el.tagName) && el.id !== "toastViewport") {
+      inertBefore.set(el, el.inert); el.inert = true;
+    }
+  }
   if (anyOpen) {
     const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
     if (sbw > 0 && document.body.style.overflow !== "hidden") {
@@ -156,11 +165,19 @@ export function bindDeckSwipeAndKeys(containerEl, onStep) {
 }
 
 export function initGlobalScrollAndSpotlight({ onScroll, onResize } = {}) {
+  const animatedGroups = document.querySelectorAll(".problem-grid, .designer-deck-stack");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle("motion-offscreen", !entry.isIntersecting)), { rootMargin: "100px" });
+    animatedGroups.forEach(el => observer.observe(el));
+  }
+  const syncVisibility = () => document.documentElement.classList.toggle("page-hidden", document.hidden);
+  document.addEventListener("visibilitychange", syncVisibility);
+  syncVisibility();
   let rafSpot = false;
   document.addEventListener(
     "pointermove",
     (e) => {
-      if (reducedMotion.matches || rafSpot) return;
+      if (motionIsPaused() || rafSpot) return;
       rafSpot = true;
       window.requestAnimationFrame(() => {
         const card = e.target && e.target.closest ? e.target.closest(".elevated-card") : null;
@@ -176,7 +193,7 @@ export function initGlobalScrollAndSpotlight({ onScroll, onResize } = {}) {
   );
 
   const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  if ("IntersectionObserver" in window && !motionIsPaused()) {
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -227,7 +244,7 @@ export function initGlobalScrollAndSpotlight({ onScroll, onResize } = {}) {
     if (progressBar) {
       progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
-    if (appBezel && !reducedMotion.matches && cachedWideViewport && y <= 380) {
+    if (appBezel && !motionIsPaused() && cachedWideViewport && y <= 380) {
       const heroProgress = Math.max(0, Math.min(1, y / 340));
       const tilt = ((1 - heroProgress) * 2.2).toFixed(2);
       const lift = ((1 - heroProgress) * 6).toFixed(1);
@@ -288,4 +305,13 @@ export function initGlobalScrollAndSpotlight({ onScroll, onResize } = {}) {
       resizeRaf = false;
     });
   });
+}
+
+export function motionIsPaused() { return reducedMotion.matches || document.documentElement.classList.contains("motion-paused"); }
+export function initMotionControls() {
+  const button = document.getElementById("motionToggle"); if (!button) return;
+  const sync = () => { button.setAttribute("aria-pressed", String(motionIsPaused())); button.textContent = reducedMotion.matches ? "Motion reduced by device" : motionIsPaused() ? "Resume motion" : "Pause motion"; button.disabled = reducedMotion.matches; };
+  button.addEventListener("click", () => { document.documentElement.classList.toggle("motion-paused"); sync(); document.dispatchEvent(new Event("parrot:motionchange")); });
+  reducedMotion.addEventListener("change", () => { sync(); document.dispatchEvent(new Event("parrot:motionchange")); });
+  sync();
 }

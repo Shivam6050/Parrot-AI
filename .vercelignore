@@ -11,3 +11,10 @@ scripts
 .git
 .gitignore
 README.md
+
+tests
+docs
+playwright.config.js
+playwright-report
+test-results
+.github

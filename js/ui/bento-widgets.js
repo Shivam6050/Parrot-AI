@@ -12,7 +12,7 @@ activityJumpTiles.forEach((tile) => {
     const mode = tile.getAttribute("data-jump-activity") || "speaking";
     if (selectStudioTab) selectStudioTab(mode, true, null);
     const ws = document.getElementById("workspace");
-    if (ws) ws.scrollIntoView({ behavior: "smooth" });
+    if (ws) ws.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
     const outcomeCard = document.getElementById("studioOutcomeCard");
     if (outcomeCard) {
       outcomeCard.classList.remove("is-arrival-pulse");
@@ -84,7 +84,7 @@ if (cycleDraftBtn && bentoDraftCard) {
       bentoDraftCard.classList.remove("is-cycling");
       isCyclingDraft = false;
     }, 170);
-    showToast("Report Approved ✓", "Personalised improvement plan unlocked.");
+    showToast("Next fictional example", "This preview does not save or approve reports.");
   });
 }
 

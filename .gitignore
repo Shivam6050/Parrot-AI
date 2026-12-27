@@ -14,3 +14,7 @@ leads-export.csv
 # Deployment caches & modules
 .vercel
 node_modules/
+
+playwright-report/
+test-results/
+coverage/

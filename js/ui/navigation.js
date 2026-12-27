@@ -46,7 +46,7 @@ export function initNavigation({
     drawerSandboxBtn.addEventListener("click", () => {
       setDrawerOpen(false);
       selectStudioTab("speaking", true);
-      document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
       setTimeout(() => {
         focusSandboxInput();
       }, 320);
@@ -210,7 +210,7 @@ export function initNavigation({
       tag: "Speaking",
       action: () => {
         selectStudioTab("speaking", true);
-        document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
       },
     },
     {
@@ -218,7 +218,7 @@ export function initNavigation({
       tag: "Interview",
       action: () => {
         selectStudioTab("interview", true);
-        document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
       },
     },
     {
@@ -226,7 +226,7 @@ export function initNavigation({
       tag: "Group GD",
       action: () => {
         selectStudioTab("gd", true);
-        document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
       },
     },
     {
@@ -234,54 +234,54 @@ export function initNavigation({
       tag: "Read & Write",
       action: () => {
         selectStudioTab("reading", true);
-        document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
       },
     },
     {
       label: "Why Schools Need Parrot AI (The Problem)",
       tag: "Why",
-      action: () => document.getElementById("why-parrot").scrollIntoView({ behavior: "smooth" }),
+      action: () => document.getElementById("why-parrot").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
     },
     {
       label: "What Parrot AI Does (Activities → Report & Plan)",
       tag: "What",
-      action: () => document.getElementById("solution").scrollIntoView({ behavior: "smooth" }),
+      action: () => document.getElementById("solution").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
     },
     {
       label: "How It Works (5-Step Continuous Growth Loop)",
       tag: "How",
-      action: () => document.getElementById("how-it-works").scrollIntoView({ behavior: "smooth" }),
+      action: () => document.getElementById("how-it-works").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
     },
     {
       label: "Explore 8 Core Communication Skill Cards",
       tag: "8 Skills",
-      action: () => document.getElementById("competencies").scrollIntoView({ behavior: "smooth" }),
+      action: () => document.getElementById("competencies").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
     },
     {
       label: "Why Schools Buy — Principals, Teachers & Parents",
       tag: "ROI",
-      action: () => document.getElementById("roles").scrollIntoView({ behavior: "smooth" }),
+      action: () => document.getElementById("roles").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
     },
     {
       label: "Compare Parrot AI vs. English Apps & Class Speeches",
       tag: "Compare",
-      action: () => document.getElementById("comparison").scrollIntoView({ behavior: "smooth" }),
+      action: () => document.getElementById("comparison").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
     },
     {
       label: "Fairness, Accent Neutrality & Student Privacy",
       tag: "Privacy",
-      action: () => document.getElementById("safeguards").scrollIntoView({ behavior: "smooth" }),
+      action: () => document.getElementById("safeguards").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
     },
     {
       label: "Read Quick School Leadership FAQ",
       tag: "FAQ",
-      action: () => document.getElementById("faq").scrollIntoView({ behavior: "smooth" }),
+      action: () => document.getElementById("faq").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
     },
     {
       label: "Book a School Demo",
       tag: "Demo",
       action: () => {
-        document.getElementById("pilot").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("pilot").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
         document.getElementById("schoolName").focus();
       },
     },

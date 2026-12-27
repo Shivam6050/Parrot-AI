@@ -1,0 +1,21 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict");
+const root=path.resolve(__dirname,"..");process.chdir(root);
+function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]);}
+let count=0;
+for(const file of [...files("api"),...files("js"),...files("scripts"),"server.js","playwright.config.js"].filter(f=>/\.(?:js|cjs)$/.test(f))){
+ const browser=file.startsWith("js"+path.sep);const r=cp.spawnSync(process.execPath,["--check",...(browser?["--input-type=module"]:[])],{input:fs.readFileSync(file,"utf8"),encoding:"utf8"});assert.equal(r.status,0,`${file}\n${r.stderr}`);count++;
+}
+for(const file of ["index.html","privacy.html","404.html"]){
+ const html=fs.readFileSync(file,"utf8"),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,`${file}: duplicate IDs`);
+ for(const [,ref] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
+  if(ref.startsWith("#")){assert(ids.includes(ref.slice(1)),`${file}: missing ${ref}`);continue;}
+  if(/^[a-z]+:/i.test(ref))continue;
+  const target=ref.split(/[?#]/)[0].replace(/^\//,"")||"index.html";assert(fs.existsSync(target),`${file}: missing ${ref}`);
+ }
+ for(const [,raw]of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(raw);
+ assert(!/fonts\.googleapis|fonts\.gstatic/.test(html),"External font request remains");
+}
+const html=fs.readFileSync("index.html","utf8");assert(/<form[^>]+method="post"[^>]+action="\/api\/pilots"/.test(html));assert(/<fieldset id="pilotFields" disabled>/.test(html));
+assert(!/localStorage|\/api\/overrides/.test(fs.readFileSync("js/ui/studio-evaluator.js","utf8")),"Approval must be a local, in-memory demo");
+console.log(`Source checks passed: ${count} scripts, 3 HTML pages, assets, IDs, metadata, and safe form defaults.`);
