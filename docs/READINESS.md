@@ -1,6 +1,6 @@
 # Production readiness verification
 
-The production-readiness branch implements the code remedies from the 27 December 2026 audit. It is ready for review as a public marketing site and fictional product preview. **Production enquiry activation is still pending external configuration and verification.** This is not a release of a validated student assessment platform.
+The production-readiness branch implements the code remedies from the 27 December 2026 audit. The fixes were merged and deployed as a public marketing site and fictional product preview. **Production enquiry activation is still pending external configuration and verification.** This is not a release of a validated student assessment platform.
 
 | Audit finding | Remedy in this branch | Verification |
 | --- | --- | --- |
@@ -29,14 +29,18 @@ Verified locally on Node 22:
 
 Hosted verification also passed on Ubuntu/Node 22: dependency installation, source checks, all 33 Node tests, and all 48 browser checks in one CI run. Evidence: https://github.com/Shivam6050/Parrot-AI/actions/runs/52062962366 (commit 6aa4a278d345274d47abd0249ab93eb5d02df797).
 
-The tested receiver source has been saved in the supplied Sheet's bound Apps Script project. Google requires owner authorization before maintenance setup can run. No new receiver deployment has been created, and the existing production deployment remains unchanged.
+Release progress: the owner completed Google authorization; the protocol-2 receiver was deployed separately as version 3, and its new private LeadRequests_v2 sheet and hourly maintainLeads trigger were verified. Notification and public contact use the owner-approved interim Gmail inbox. Vercel production now uses Node 22, the new receiver URL, the exact public origin, and 90-day retention. Existing secrets were left unchanged. Collection remains disabled pending Vercel account verification and live destination checks.
+
+Seventeen read-only HTTP checks passed on the deployed website: homepage/privacy, liveness/public configuration, deliberately unavailable readiness, retired APIs, protected enquiry listing, blocked source paths, 404 behavior, cache headers, and HEAD. No live lead or notification has yet been submitted. The owner-approved contact update passed hosted verification: https://github.com/Shivam6050/Parrot-AI/actions/runs/52068211538.
+
+Returning-browser verification revealed cached modules from the former deployment. The follow-up release versions the complete module/import/preload/stylesheet graph and adds source guards; see PR #2. Recheck the existing browser session after that release. Do not count the stale-session motion/modal behavior as a successful verification.
 
 Before production collection:
 
-1. Deploy the version-2 Apps Script receiver to a separate versioned deployment, preserving the existing live receiver until website cutover. Configure its properties and run `installMaintenance` with the owner's Google authorization.
+1. Google receiver deployment and maintenance setup are complete. Preserve the existing deployment during cutover; review legacy version-1 rows separately under the retention policy.
 2. Configure the matching Vercel secrets and exact public origin. Keep preview and production lead destinations separate. Enable collection only after readiness passes.
 3. Test a synthetic staging enquiry, its duplicate retry, notification processing, cleanup, and a recovery exercise. No live Google enquiry or email was submitted during local testing.
-4. Confirm that the supplied public mailbox is controlled and monitored, and review the notice/provider arrangements for the actual business. Parrot AI and 90 days were confirmed by the owner.
+4. The owner supplied an interim Gmail address for public support/privacy and notifications. Review the notice/provider arrangements for the actual business. Parrot AI and 90 days were confirmed by the owner.
 5. Activate branch protection and the CI requirement, readiness alerts, provider failure notifications, access restrictions, and a documented recovery owner.
 
 Physical-device testing, assistive-technology sessions, and measured production Core Web Vitals remain release-QA items. See [OPERATIONS.md](OPERATIONS.md) for the exact activation, monitoring, retention, and recovery procedure.
