@@ -1,7 +1,7 @@
 {
-  "name": "Parrot AI — Student Communication Reports & Improvement Plans",
+  "name": "Parrot AI — School Communication Preview",
   "short_name": "Parrot AI",
-  "description": "Assess K–12 students through speaking, interviews, group discussions, and reading—creating personalised skill reports and improvement plans.",
+  "description": "Explore fictional classroom responses, student reports and practice plans. Request a school demo.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4EBE0",

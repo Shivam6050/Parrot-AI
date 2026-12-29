@@ -1,11 +1,12 @@
+import { goToSection } from "./motion.js?v=20261229.1";
 /* ==========================================================================
    PARROT AI — 8 Core Communication Skills Stacked Designer Card Deck (#competencies)
    ========================================================================== */
 
-import { COMPETENCIES, MATRIX_LABELS, COMP_DIAGRAM_TAGS, compIcon } from "../data/competencies.js?v=20261227.2";
-import { COMP_TO_MODE } from "../data/studio-samples.js?v=20261227.2";
-import { renderCompetencyDiagramSvg } from "../diagrams/card-diagrams.js?v=20261227.2";
-import { reducedMotion, motionIsPaused, animatePanel, syncSlidingSegment, bindDeckSwipeAndKeys, showToast } from "./motion.js?v=20261227.2";
+import { COMPETENCIES, MATRIX_LABELS, COMP_DIAGRAM_TAGS, compIcon } from "../data/competencies.js?v=20261229.1";
+import { COMP_TO_MODE } from "../data/studio-samples.js?v=20261229.1";
+import { renderCompetencyDiagramSvg } from "../diagrams/card-diagrams.js?v=20261229.1";
+import { reducedMotion, motionIsPaused, animatePanel, syncSlidingSegment, bindDeckSwipeAndKeys, showToast } from "./motion.js?v=20261229.1";
 
 export function initCompetencyDeck({ selectStudioTab }) {
   const deck = { filter: "all", active: 0 };
@@ -77,7 +78,7 @@ export function initCompetencyDeck({ selectStudioTab }) {
         const comp = COMPETENCIES[compIdx];
         const targetMode = COMP_TO_MODE[compIdx] || "speaking";
         selectStudioTab(targetMode, true, compIdx);
-        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
+        goToSection("workspace");
         showToast(`Previewing · ${comp.name}`, "Loaded activity & skill profile above.");
         const outcomeCard = document.getElementById("studioOutcomeCard");
         if (outcomeCard) {

@@ -58,4 +58,4 @@ The Sheets connector cannot run Apps Script. Native Windows browser controls wer
 | Restored receiver retry/retention/deletion/config cleanup | Google PASS at 08:54:29 UTC; zero triggers afterward; seven local safety tests pass |
 | Production HTTP transport | Passed in the earlier live tests |
 
-This exercise does not establish a recurring backup schedule. Record an accountable operator, backup cadence/recovery-point objective, recovery-time target, deletion-log handling, and backup expiry policy before final operational signoff.
+This exercise does not establish a recurring backup schedule. The proposed owner, schedule, deletion handling, recovery targets and next drill are in [Operations](OPERATIONS.md#backup-and-restore). Activation and recurring evidence remain pending. Record an accountable operator, backup cadence/recovery-point objective, recovery-time target, deletion-log handling, and backup expiry policy before final operational signoff.

@@ -1,8 +1,9 @@
+import { goToSection } from "./motion.js?v=20261229.1";
 /* ==========================================================================
    PARROT AI — Sticky Capsule Navigation, Scroll-Spy, Mobile Drawer & Ctrl+K
    ========================================================================== */
 
-import { syncModalScrollLock } from "./motion.js?v=20261227.2";
+import { syncModalScrollLock } from "./motion.js?v=20261229.1";
 
 export function initNavigation({
   selectStudioTab,
@@ -23,6 +24,7 @@ export function initNavigation({
     if (!primaryNav || !mobileMenuBtn) return;
     primaryNav.classList.toggle("is-open", open);
     mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    mobileMenuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     if (mobileMenuLabel) mobileMenuLabel.textContent = open ? "Close" : "Menu";
     if (navScrim) navScrim.hidden = !open;
     syncModalScrollLock();
@@ -38,7 +40,7 @@ export function initNavigation({
   }
 
   if (navScrim) {
-    navScrim.addEventListener("click", () => setDrawerOpen(false));
+    navScrim.addEventListener("click", () => { setDrawerOpen(false); mobileMenuBtn.focus(); });
   }
 
   const drawerSandboxBtn = document.getElementById("drawerSandboxBtn");
@@ -46,10 +48,8 @@ export function initNavigation({
     drawerSandboxBtn.addEventListener("click", () => {
       setDrawerOpen(false);
       selectStudioTab("speaking", true);
-      document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
-      setTimeout(() => {
-        focusSandboxInput();
-      }, 320);
+      goToSection("workspace");
+
     });
   }
 
@@ -175,9 +175,24 @@ export function initNavigation({
     cmdShortcutBadge.textContent = "⌘ K";
   }
 
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const id = link.hash.slice(1);
+    if (!id || id === "main-content" || !document.getElementById(id)) return;
+    link.addEventListener("click",event=>{
+      if(event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setDrawerOpen(false);
+      if (location.hash !== link.hash) history.pushState(null,"",link.hash);
+      goToSection(id);
+    });
+  });
+  if (location.hash === "#pilot") requestAnimationFrame(()=>goToSection("pilot"));
+
+  let previousFocus;
   function openCmdModal() {
     if (!cmdModal || !cmdInput) return;
-    if (closeSampleReportModal) closeSampleReportModal({ restoreFocus: false });
+    if (!document.getElementById("sampleReportModal").hidden) return;
+    previousFocus = primaryNav.contains(document.activeElement) && primaryNav.classList.contains("is-open") ? mobileMenuBtn : document.activeElement;
     if (primaryNav && primaryNav.classList.contains("is-open")) {
       setDrawerOpen(false);
     }
@@ -193,7 +208,7 @@ export function initNavigation({
     cmdModal.hidden = true;
     syncModalScrollLock();
     if (restoreFocus && openCmdBtn) {
-      openCmdBtn.focus();
+      (previousFocus || openCmdBtn).focus();
     }
   }
 
@@ -202,7 +217,7 @@ export function initNavigation({
       label: "Inspect Full Sample Student Communication Report (Grades 5, 8 & 11)",
       tag: "Sample Report",
       action: () => {
-        if (openSampleReportModal) openSampleReportModal("middle");
+        if (openSampleReportModal) openSampleReportModal("middle", previousFocus);
       },
     },
     {
@@ -210,7 +225,7 @@ export function initNavigation({
       tag: "Speaking",
       action: () => {
         selectStudioTab("speaking", true);
-        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
+        goToSection("workspace");
       },
     },
     {
@@ -218,7 +233,7 @@ export function initNavigation({
       tag: "Interview",
       action: () => {
         selectStudioTab("interview", true);
-        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
+        goToSection("workspace");
       },
     },
     {
@@ -226,7 +241,7 @@ export function initNavigation({
       tag: "Group GD",
       action: () => {
         selectStudioTab("gd", true);
-        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
+        goToSection("workspace");
       },
     },
     {
@@ -234,55 +249,55 @@ export function initNavigation({
       tag: "Read & Write",
       action: () => {
         selectStudioTab("reading", true);
-        document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
+        goToSection("workspace");
       },
     },
     {
       label: "Why Schools Need Parrot AI (The Problem)",
       tag: "Why",
-      action: () => document.getElementById("why-parrot").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
+      action: () => goToSection("why-parrot"),
     },
     {
       label: "What Parrot AI Does (Activities → Report & Plan)",
       tag: "What",
-      action: () => document.getElementById("solution").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
+      action: () => goToSection("solution"),
     },
     {
       label: "How It Works (5-Step Continuous Growth Loop)",
       tag: "How",
-      action: () => document.getElementById("how-it-works").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
+      action: () => goToSection("how-it-works"),
     },
     {
       label: "Explore 8 Core Communication Skill Cards",
       tag: "8 Skills",
-      action: () => document.getElementById("competencies").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
+      action: () => goToSection("competencies"),
     },
     {
-      label: "Why Schools Buy — Principals, Teachers & Parents",
+      label: "School views — Principals, Teachers & Parents",
       tag: "ROI",
-      action: () => document.getElementById("roles").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
+      action: () => goToSection("roles"),
     },
     {
-      label: "Compare Parrot AI vs. English Apps & Class Speeches",
-      tag: "Compare",
-      action: () => document.getElementById("comparison").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
+      label: "What’s available in this preview",
+      tag: "Availability",
+      action: () => goToSection("comparison"),
     },
     {
-      label: "Fairness, Accent Neutrality & Student Privacy",
+      label: "Student privacy and safeguards",
       tag: "Privacy",
-      action: () => document.getElementById("safeguards").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
+      action: () => goToSection("safeguards"),
     },
     {
       label: "Read Quick School Leadership FAQ",
       tag: "FAQ",
-      action: () => document.getElementById("faq").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" }),
+      action: () => goToSection("faq"),
     },
     {
-      label: "Book a School Demo",
+      label: "Request a school demo",
       tag: "Demo",
       action: () => {
-        document.getElementById("pilot").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
-        document.getElementById("schoolName").focus();
+        goToSection("pilot");
+
       },
     },
   ];
@@ -296,7 +311,7 @@ export function initNavigation({
       const active = idx === activeCmdIdx;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
-      if (active) btn.scrollIntoView({ block: "nearest" });
+      if (active) { cmdInput.setAttribute("aria-activedescendant", btn.id); btn.scrollIntoView({ block: "nearest" }); }
     });
   }
 
@@ -307,9 +322,11 @@ export function initNavigation({
     );
     activeCmdIdx = 0;
     cmdResults.textContent = "";
+    cmdInput.removeAttribute("aria-activedescendant");
 
     if (filteredCmds.length === 0) {
       const emptyLi = document.createElement("li");
+      emptyLi.setAttribute("role","option"); emptyLi.setAttribute("aria-disabled","true");
       emptyLi.className = "cmd-empty";
       emptyLi.textContent = "No matching sections or actions found.";
       cmdResults.appendChild(emptyLi);
@@ -318,8 +335,11 @@ export function initNavigation({
 
     filteredCmds.forEach((item, idx) => {
       const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
+      li.setAttribute("role","presentation");
+      const btn = document.createElement("div");
+      btn.id = "cmd-option-" + idx;
+      btn.setAttribute("role","option");
+      if (!idx) cmdInput.setAttribute("aria-activedescendant",btn.id);
       btn.className = `cmd-btn${idx === 0 ? " is-active" : ""}`;
       btn.setAttribute("aria-selected", String(idx === 0));
 

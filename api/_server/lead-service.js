@@ -3,8 +3,8 @@ const crypto = require("node:crypto");
 const net = require("node:net");
 const { EMAIL_RE } = require("./config");
 const DIVISIONS = ["Primary (Grades 1–5)", "Middle (Grades 6–8)", "Senior (Grades 9–12)"];
-const CURRICULA = ["CBSE / ICSE", "British National / GCSE / A-Level", "International Baccalaureate (IB)", "Cambridge International (CAIE)", "US K–12 / AP"];
-const COHORTS = ["30–60 students (1–2 classes)", "60–150 students (Single grade)", "150–400 students (Division)", "400+ students (Whole school / Group)"];
+const CURRICULA = ["Not specified", "State board", "Other", "CBSE / ICSE", "British National / GCSE / A-Level", "International Baccalaureate (IB)", "Cambridge International (CAIE)", "US K–12 / AP"];
+const COHORTS = ["Not specified", "Under 30", "30–59", "60–149", "150–399", "400 or more", "30–60 students (1–2 classes)", "60–150 students (Single grade)", "150–400 students (Division)", "400+ students (Whole school / Group)"];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 class HttpError extends Error {
   constructor(status, message, field, retryAfter) { super(message); this.status = status; this.field = field; this.retryAfter = retryAfter; }
@@ -22,14 +22,17 @@ function validateLead(body) {
   }
   const requestId = field("requestId", 36, 36);
   if (!UUID_RE.test(requestId)) throw new HttpError(422, "Refresh the page and try again.", "requestId");
-  const schoolName = field("schoolName", 140, 2), location = field("schoolLocation", 120, 2), contactName = field("contactName", 120, 2);
+  const schoolName = field("schoolName", 140, 2), location = field("schoolLocation", 120) || "Not specified", contactName = field("contactName", 120, 2);
   const contactEmail = field("contactEmail", 254, 3);
   if (!EMAIL_RE.test(contactEmail) || contactEmail.includes("..") || contactEmail.split("@")[0].length > 64) throw new HttpError(422, "Enter a valid email address.", "contactEmail");
   if (!Array.isArray(body.divisions) || body.divisions.length < 1 || body.divisions.length > 3 || new Set(body.divisions).size !== body.divisions.length || body.divisions.some(d => !DIVISIONS.includes(d))) throw new HttpError(422, "Select at least one valid grade group.", "divisions");
-  if (!CURRICULA.includes(body.curriculum)) throw new HttpError(422, "Choose a listed curriculum.", "curriculum");
-  if (!COHORTS.includes(body.cohortSize)) throw new HttpError(422, "Choose a listed student count.", "cohortSize");
+  if (location.length < 2) throw new HttpError(422, "Enter a city and country or leave this blank.", "schoolLocation");
+  const curriculum = body.curriculum === undefined ? "Not specified" : body.curriculum;
+  const cohortSize = body.cohortSize === undefined ? "Not specified" : body.cohortSize;
+  if (!CURRICULA.includes(curriculum)) throw new HttpError(422, "Choose a listed curriculum.", "curriculum");
+  if (!COHORTS.includes(cohortSize)) throw new HttpError(422, "Choose a listed student count.", "cohortSize");
   const objectives = field("pilotGoals", 1000), website = field("website", 200);
-  return { requestId, schoolName, location, contactName, contactEmail, divisions: [...body.divisions].sort(), curriculum: body.curriculum, cohortSize: body.cohortSize, objectives, website };
+  return { requestId, schoolName, location, contactName, contactEmail, divisions: [...body.divisions].sort(), curriculum, cohortSize, objectives, website };
 }
 function clientKey(req, secret, env = process.env) {
   let ip = req.socket?.remoteAddress || "unknown";
@@ -74,7 +77,10 @@ function createLeadService(config, { fetchImpl = globalThis.fetch, now = () => n
       const data = await readReply(response);
       if (data?.protocol !== 2) throw new Error("Unsupported webhook version");
       if (data.ok !== true) {
-        if (data.code === "RATE_LIMITED") throw new HttpError(429, "Too many enquiries from this network. Please try again later.", undefined, 600);
+        if (data.code === "RATE_LIMITED") {
+          const retry = Number.isInteger(data.retryAfter) && data.retryAfter > 0 && data.retryAfter <= 86400 ? data.retryAfter : 600;
+          throw new HttpError(429, data.scope === "daily" ? "The daily enquiry limit has been reached." : "Too many enquiries from this network.", undefined, retry);
+        }
         if (data.code === "IDEMPOTENCY_CONFLICT") throw new HttpError(409, "This request identifier was already used. Refresh and submit a new request.");
         throw new Error("Webhook did not acknowledge operation");
       }
@@ -88,7 +94,7 @@ function createLeadService(config, { fetchImpl = globalThis.fetch, now = () => n
   return {
     async ready() {
       const data = await call("health");
-      if (data.durable !== true || data.retentionDays !== config.retentionDays || data.maintenanceReady !== true) throw new HttpError(503, "Enquiry storage needs operator attention.");
+      if (data.durable !== true || data.retentionDays !== config.retentionDays || data.maintenanceReady !== true || data.maintenanceHealthy !== true) throw new HttpError(503, "Enquiry storage needs operator attention.");
       return true;
     },
     async submit(lead, req) {
@@ -99,7 +105,7 @@ function createLeadService(config, { fetchImpl = globalThis.fetch, now = () => n
       if (data.durable !== true || data.refCode !== refCode || !Number.isFinite(Date.parse(data.createdAt))) throw new HttpError(503, "We could not verify the saved request. Please retry with the same details.");
       return { ...pilot, createdAt: data.createdAt };
     },
-    async list() { const data = await call("list"); if (!Array.isArray(data.pilots)) throw new HttpError(503, "Enquiry records are unavailable."); return data.pilots; },
+    async list() { const data = await call("list"); if (!Array.isArray(data.pilots)) throw new HttpError(503, "Enquiry records are unavailable."); return { pilots:data.pilots, hasMore:data.hasMore === true || (data.hasMore === undefined && data.pilots.length >= 25) }; },
   };
 }
 module.exports = { HttpError, validateLead, createLeadService, clientKey, refFor, fingerprint, safeResultUrl, DIVISIONS, CURRICULA, COHORTS };

@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "git": { "deploymentEnabled": { "release/approved-preview": false } },
   "rewrites": [
     {
       "source": "/package-lock.json",

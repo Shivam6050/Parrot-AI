@@ -1,9 +1,10 @@
+import { goToSection } from "./motion.js?v=20261229.1";
 /* ==========================================================================
    PARROT AI — Interactive Bento Capabilities Widgets (#capabilities)
    ========================================================================== */
 
-import { SPARK_MILESTONES, DRAFT_QUEUE, BRANCH_PLANS } from "../data/bento-data.js?v=20261227.2";
-import { animatePanel, showToast } from "./motion.js?v=20261227.2";
+import { SPARK_MILESTONES, DRAFT_QUEUE, BRANCH_PLANS } from "../data/bento-data.js?v=20261229.1";
+import { animatePanel, showToast } from "./motion.js?v=20261229.1";
 
 export function initBentoWidgets({ selectStudioTab } = {}) {
 const activityJumpTiles = Array.from(document.querySelectorAll("[data-jump-activity]"));
@@ -12,7 +13,7 @@ activityJumpTiles.forEach((tile) => {
     const mode = tile.getAttribute("data-jump-activity") || "speaking";
     if (selectStudioTab) selectStudioTab(mode, true, null);
     const ws = document.getElementById("workspace");
-    if (ws) ws.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
+    if (ws) goToSection("workspace");
     const outcomeCard = document.getElementById("studioOutcomeCard");
     if (outcomeCard) {
       outcomeCard.classList.remove("is-arrival-pulse");

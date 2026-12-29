@@ -64,6 +64,13 @@ export function syncModalScrollLock() {
       inertBefore.set(el, el.inert); el.inert = true;
     }
   }
+  if (!activeModal && anyOpen) {
+    for (const el of document.querySelectorAll("main,footer,.skip-link,header a,header button")) {
+      if (nav.contains(el) || el.id === "mobileMenuBtn" || el.id === "navScrim") continue;
+      inertBefore.set(el, el.inert);
+      el.inert = true;
+    }
+  }
   if (anyOpen) {
     const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
     if (sbw > 0 && document.body.style.overflow !== "hidden") {
@@ -310,8 +317,22 @@ export function initGlobalScrollAndSpotlight({ onScroll, onResize } = {}) {
 export function motionIsPaused() { return reducedMotion.matches || document.documentElement.classList.contains("motion-paused"); }
 export function initMotionControls() {
   const button = document.getElementById("motionToggle"); if (!button) return;
-  const sync = () => { button.setAttribute("aria-pressed", String(motionIsPaused())); button.textContent = reducedMotion.matches ? "Motion reduced by device" : motionIsPaused() ? "Resume motion" : "Pause motion"; button.disabled = reducedMotion.matches; };
+  const sync = () => { button.setAttribute("aria-pressed", String(motionIsPaused())); button.textContent = reducedMotion.matches ? "Motion reduced by device" : motionIsPaused() ? "Resume motion" : "Pause motion"; button.disabled = reducedMotion.matches;
+    button.title = button.textContent;
+    button.setAttribute("aria-label",button.textContent); };
   button.addEventListener("click", () => { document.documentElement.classList.toggle("motion-paused"); sync(); document.dispatchEvent(new Event("parrot:motionchange")); });
   reducedMotion.addEventListener("change", () => { sync(); document.dispatchEvent(new Event("parrot:motionchange")); });
   sync();
+}
+
+export function goToSection(id) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  const anchor = id === "pilot" ? section.querySelector(".form-shell") : section;
+  const target = id === "workspace" ? section.querySelector('[data-studio-tab][aria-selected="true"]') :
+    id === "pilot" && !document.querySelector("#pilotFields").disabled ? document.getElementById("schoolName") :
+    anchor.querySelector("h1,h2,h3") || anchor;
+  if (target && !target.matches("input,button,a")) target.tabIndex = -1;
+  target?.focus({preventScroll:true});
+  anchor.scrollIntoView({behavior:motionIsPaused() ? "instant" : "smooth",block:"start"});
 }

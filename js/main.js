@@ -2,24 +2,15 @@
    PARROT AI — Modular Frontend Entry Point (Native ES Modules, Zero Build)
    ========================================================================== */
 
-import { syncAllSlidingSegments, initGlobalScrollAndSpotlight, initMotionControls } from "./ui/motion.js?v=20261227.2";
-import { initBentoWidgets } from "./ui/bento-widgets.js?v=20261227.2";
-import { initStudioEvaluator } from "./ui/studio-evaluator.js?v=20261227.2";
-import { initOrbitalLoop } from "./ui/orbital-loop.js?v=20261227.2";
-import { initCompetencyDeck } from "./ui/competency-deck.js?v=20261227.2";
-import { initRolesAndPilot } from "./ui/roles-and-pilot.js?v=20261227.2";
-import { initNavigation } from "./ui/navigation.js?v=20261227.2";
+import { syncAllSlidingSegments, initGlobalScrollAndSpotlight, initMotionControls } from "./ui/motion.js?v=20261229.1";
+import { initStudioEvaluator } from "./ui/studio-evaluator.js?v=20261229.1";
+import { initRolesAndPilot } from "./ui/roles-and-pilot.js?v=20261229.1";
+import { initNavigation } from "./ui/navigation.js?v=20261229.1";
 
 
 
 initMotionControls();
 const studio = initStudioEvaluator();
-initBentoWidgets({ selectStudioTab: studio.selectStudioTab });
-initOrbitalLoop();
-initCompetencyDeck({
-  state: studio.state,
-  selectStudioTab: studio.selectStudioTab,
-});
 const rolesPilot = initRolesAndPilot();
 
 const nav = initNavigation({
@@ -30,6 +21,9 @@ const nav = initNavigation({
 });
 
 document.documentElement.classList.add("js-ready");
+if (location.hash === "#student-report") {
+  rolesPilot.openSampleReportModal("middle",document.getElementById("heroReport"));
+}
 initGlobalScrollAndSpotlight({
   onScroll: (y) => {
     nav.updateScrollSpy(y);
@@ -59,3 +53,30 @@ if (document.fonts && document.fonts.ready) {
     nav.syncNavActivePill();
   });
 }
+
+// The example, report, navigation and enquiry flow work independently of the lower-page decks.
+function enhance(name, load) {
+  const section = document.querySelector(`[data-widget="${name}"]`);
+  load().then(() => {
+    section.classList.add("widget-ready");
+    nav.refreshScrollSpyMetrics();
+    nav.updateScrollSpy();
+  }).catch(() => {
+    section.classList.add("widget-unavailable");
+    console.warn("Optional preview unavailable:",name);
+  });
+}
+requestAnimationFrame(() => {
+  enhance("activities", async () => {
+    const {initBentoWidgets} = await import("./ui/bento-widgets.js?v=20261229.1");
+    initBentoWidgets({selectStudioTab:studio.selectStudioTab});
+  });
+  enhance("loop", async () => {
+    const {initOrbitalLoop} = await import("./ui/orbital-loop.js?v=20261229.1");
+    initOrbitalLoop();
+  });
+  enhance("skills", async () => {
+    const {initCompetencyDeck} = await import("./ui/competency-deck.js?v=20261229.1");
+    initCompetencyDeck({state:studio.state,selectStudioTab:studio.selectStudioTab});
+  });
+});

@@ -14,6 +14,8 @@ const ALLOWED_PUBLIC_ASSETS = new Set([
   "js/privacy.js",
   "js/ui/enquiry.js",
   "css/10-accessibility.css",
+  "css/11-layout.css",
+  "css/12-report.css",
   "favicon.svg",
   "og-image.png",
   "apple-touch-icon.png",
@@ -146,7 +148,7 @@ function createRequestHandler({ config = loadConfig(), service = createLeadServi
       }
       if (pathname === "/api/config") {
         if (!["GET", "HEAD"].includes(method)) return sendJson(res, 405, { ok: false }, { Allow: "GET, HEAD" });
-        return sendJson(res, 200, { enquiriesEnabled: config.enabled, contactEmail: config.contactEmail, controllerName: config.controllerName, retentionDays: config.retentionDays }, {}, isHead);
+        return sendJson(res, 200, { enquiriesEnabled: config.enabled, ...(!config.production && config.preview ? { preview: true } : {}), contactEmail: config.contactEmail, controllerName: config.controllerName, retentionDays: config.retentionDays }, {}, isHead);
       }
       if (pathname === "/api/ready") {
         if (!["GET", "HEAD"].includes(method)) return sendJson(res, 405, { ok: false }, { Allow: "GET, HEAD" });
@@ -159,7 +161,8 @@ function createRequestHandler({ config = loadConfig(), service = createLeadServi
         localLimit(req);
         if (method === "GET") {
           if (!authorized(req, config)) throw new HttpError(401, "Unauthorized.");
-          const pilots = await service.list(); return sendJson(res, 200, { ok: true, count: pilots.length, pilots });
+          const {pilots,hasMore} = await service.list();
+          return sendJson(res, 200, { ok:true, count:pilots.length, limit:25, hasMore, pilots });
         }
         if (method !== "POST") return sendJson(res, 405, { ok: false }, { Allow: "GET, POST" }, isHead);
         if (!config.enabled) throw new HttpError(503, "Online enquiries are unavailable. Please email the team.");
