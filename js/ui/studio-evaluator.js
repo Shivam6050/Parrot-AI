@@ -1,13 +1,13 @@
-import { goToSection } from "./motion.js?v=20261229.1";
+import { goToSection } from "./motion.js?v=20261229.2";
 /* ==========================================================================
    PARROT AI — Visual Multimodal Activity Studio (#workspace)
    Activity (Speaking / Interview / GD / Reading) -> 6 Core Skill Bars ->
    Personalised Student Report & 3-Step Improvement Plan
    ========================================================================== */
 
-import { TIER_TO_COUNT, COMPETENCIES } from "../data/competencies.js?v=20261229.1";
-import { ACTIVITY_MODES, COMP_TO_MODE, pctToTierLabel } from "../data/studio-samples.js?v=20261229.1";
-import { animatePanel, syncSlidingSegment, showToast } from "./motion.js?v=20261229.1";
+import { TIER_TO_COUNT, COMPETENCIES } from "../data/competencies.js?v=20261229.2";
+import { ACTIVITY_MODES, COMP_TO_MODE, pctToTierLabel } from "../data/studio-samples.js?v=20261229.2";
+import { animatePanel, syncSlidingSegment, showToast } from "./motion.js?v=20261229.2";
 
 export function initStudioEvaluator() {
   const state = {

@@ -135,3 +135,25 @@ test("direct report preview, hotkey selection and simulated speech error",async(
  await page.keyboard.press("Enter");
  await expect(page.locator(".form-shell")).toBeInViewport();
 });
+
+test("late diagram loading preserves a quick jump to the enquiry form",async({page})=>{
+ let release;
+ const gate=new Promise(resolve=>{release=resolve;});
+ await page.route("**/card-diagrams.js*",async route=>{
+   await gate;
+   await route.continue();
+ });
+ await config(page);
+ try {
+   await page.goto("/",{waitUntil:"domcontentloaded"});
+   await expect(page.locator("#submitPilotBtn")).toBeEnabled();
+   await page.keyboard.press("Control+k");
+   await page.locator("#cmdInput").fill("school demo");
+   await page.keyboard.press("Enter");
+   await expect(page.locator("#schoolName")).toBeFocused();
+   await expect(page.locator("#schoolName")).toBeInViewport({ratio:1});
+ } finally { release(); }
+ await expect(page.locator(".widget-ready")).toHaveCount(3);
+ await expect(page.locator("#schoolName")).toBeInViewport({ratio:1});
+ await expect(page.locator("#schoolName")).toBeFocused();
+});
