@@ -1,12 +1,13 @@
+import { goToSection } from "./motion.js?v=20261229.1";
 /* ==========================================================================
    PARROT AI — Visual Multimodal Activity Studio (#workspace)
    Activity (Speaking / Interview / GD / Reading) -> 6 Core Skill Bars ->
    Personalised Student Report & 3-Step Improvement Plan
    ========================================================================== */
 
-import { TIER_TO_COUNT, COMPETENCIES } from "../data/competencies.js?v=20261227.2";
-import { ACTIVITY_MODES, COMP_TO_MODE, pctToTierLabel } from "../data/studio-samples.js?v=20261227.2";
-import { animatePanel, syncSlidingSegment, showToast } from "./motion.js?v=20261227.2";
+import { TIER_TO_COUNT, COMPETENCIES } from "../data/competencies.js?v=20261229.1";
+import { ACTIVITY_MODES, COMP_TO_MODE, pctToTierLabel } from "../data/studio-samples.js?v=20261229.1";
+import { animatePanel, syncSlidingSegment, showToast } from "./motion.js?v=20261229.1";
 
 export function initStudioEvaluator() {
   const state = {
@@ -14,8 +15,6 @@ export function initStudioEvaluator() {
     overrideCompIndex: null,
     demoApprovals: {},
     audioPlaying: false,
-    audioTimer: null,
-    audioTick: 0,
   };
 
   const studioTabs = Array.from(document.querySelectorAll("[data-studio-tab]"));
@@ -28,8 +27,6 @@ export function initStudioEvaluator() {
   const studioTraceBtn = document.getElementById("studioTraceBtn");
   const studioTraceIcon = document.getElementById("studioTraceIcon");
   const studioTraceLabel = document.getElementById("studioTraceLabel");
-  const studioMiniWave = document.getElementById("studioMiniWave");
-  const studioDuration = document.getElementById("studioDuration");
   const studioTierBadge = document.getElementById("studioTierBadge");
   const studioCompTitle = document.getElementById("studioCompTitle");
   const studioFocusSkillBadge = document.getElementById("studioFocusSkillBadge");
@@ -53,117 +50,6 @@ export function initStudioEvaluator() {
     }, 520);
   }
 
-  let cachedPreferredVoice = null;
-  function refreshPreferredVoice() {
-    try {
-      if (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices) return;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || !voices.length) return;
-      cachedPreferredVoice =
-        voices.find((v) => /en-(GB|IN)/i.test(v.lang) && /natural|female|google|microsoft/i.test(v.name)) ||
-        voices.find((v) => /en-(GB|IN)/i.test(v.lang)) ||
-        voices.find((v) => /^en/i.test(v.lang)) ||
-        null;
-    } catch (_e) {
-      // Ignore restricted speech APIs
-    }
-  }
-
-  refreshPreferredVoice();
-  if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
-    window.speechSynthesis.addEventListener("voiceschanged", refreshPreferredVoice);
-  }
-
-  function stopBrowserVoice() {
-    try {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-    } catch (_e) {
-      // Ignore if speechSynthesis is restricted
-    }
-  }
-
-  function speakSampleAloud(text) {
-    try {
-      if (!("speechSynthesis" in window) || !text) return false;
-      window.speechSynthesis.cancel();
-      if (!cachedPreferredVoice) refreshPreferredVoice();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-GB";
-      utter.rate = 0.98;
-      utter.pitch = 1.02;
-      if (cachedPreferredVoice) utter.voice = cachedPreferredVoice;
-      utter.onend = () => {
-        if (state.audioPlaying) stopAudioScrubber();
-      };
-      utter.onerror = () => {
-        // Keep visual waveform trace running cleanly if audio device is muted/unavailable
-      };
-      window.speechSynthesis.speak(utter);
-      return true;
-    } catch (_e) {
-      return false;
-    }
-  }
-
-  function startAudioFromTick(initialTick = 0) {
-    if (state.audioTimer) clearInterval(state.audioTimer);
-    const sample = getActiveModeData();
-    state.audioPlaying = true;
-    state.audioTick = initialTick;
-    if (studioTraceIcon) studioTraceIcon.textContent = "■";
-    if (studioTraceLabel) studioTraceLabel.textContent = "Stop Sample";
-
-    if (initialTick === 0) {
-      speakSampleAloud(sample.spokenPlain);
-    } else {
-      const words = String(sample.spokenPlain || "").split(/\s+/).filter(Boolean);
-      const startWord = Math.floor((initialTick / Math.max(1, waveSticks.length)) * words.length);
-      speakSampleAloud(words.slice(startWord).join(" "));
-    }
-
-    const updateWaveFrame = () => {
-      const progress = state.audioTick / Math.max(1, waveSticks.length);
-      waveSticks.forEach((s, idx) => {
-        s.classList.toggle("is-played", idx < state.audioTick);
-      });
-      const curSec = Math.min(sample.seconds, Math.round(progress * sample.seconds));
-      const mins = Math.floor(curSec / 60);
-      const secs = String(curSec % 60).padStart(2, "0");
-      if (studioDuration) {
-        studioDuration.textContent = `${mins}:${secs} / ${sample.duration}`;
-      }
-    };
-
-    updateWaveFrame();
-    pulseBridge();
-
-    state.audioTimer = setInterval(() => {
-      state.audioTick += 1;
-      updateWaveFrame();
-      if (state.audioTick >= waveSticks.length) {
-        stopAudioScrubber();
-      }
-    }, 310);
-  }
-
-  // Populate compact interactive waveform bars (click any bar to scrub & listen)
-  const waveSticks = [];
-  if (studioMiniWave) {
-    for (let i = 0; i < 28; i++) {
-      const stick = document.createElement("span");
-      stick.className = "wave-stick";
-      const h = 5 + ((i * 9 + (i % 4) * 4) % 13);
-      stick.style.height = `${h}px`;
-      stick.addEventListener("click", () => {
-        startAudioFromTick(i + 1);
-      });
-      studioMiniWave.appendChild(stick);
-      waveSticks.push(stick);
-    }
-  }
-
   function getActiveModeData() {
     const base = ACTIVITY_MODES[state.tab] || ACTIVITY_MODES.speaking;
     if (state.overrideCompIndex === null) {
@@ -177,42 +63,54 @@ export function initStudioEvaluator() {
     };
   }
 
-  function stopAudioScrubber() {
+  // Device speech is optional. Only callbacks from the current utterance may update the UI.
+  let speech, current, watchdog;
+  try {
+    if (typeof window.SpeechSynthesisUtterance === "function" &&
+        typeof window.speechSynthesis?.speak === "function" &&
+        typeof window.speechSynthesis?.cancel === "function") speech = window.speechSynthesis;
+  } catch { /* The transcript remains available. */ }
+  function stopNarration(cancel = true) {
+    const active = current;
+    current = null;
+    clearTimeout(watchdog);
     state.audioPlaying = false;
-    if (state.audioTimer) clearInterval(state.audioTimer);
-    state.audioTimer = null;
-    state.audioTick = 0;
-    stopBrowserVoice();
+    if (active && cancel) { try { speech.cancel(); } catch { /* already stopped */ } }
+    if (!studioTraceBtn) return;
+    studioTraceBtn.disabled = !speech;
+    studioTraceBtn.setAttribute("aria-pressed","false");
+    if (studioTraceLabel) studioTraceLabel.textContent = speech ? "Read aloud" : "Voice unavailable";
     if (studioTraceIcon) studioTraceIcon.textContent = "▶";
-    if (studioTraceLabel) studioTraceLabel.textContent = "Play Sample";
-    waveSticks.forEach((s) => s.classList.remove("is-played"));
-    if (studioDuration) {
-      studioDuration.textContent = getActiveModeData().duration;
-    }
   }
-
-  if (studioTraceBtn) {
-    studioTraceBtn.addEventListener("click", () => {
-      if (state.audioPlaying) {
-        stopAudioScrubber();
-        return;
-      }
-      startAudioFromTick(0);
-    });
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && state.audioPlaying) {
-      stopAudioScrubber();
-    }
+  studioTraceBtn?.addEventListener("click", () => {
+    if (current) return stopNarration();
+    if (!speech) return;
+    const fail = () => {
+      stopNarration();
+      showToast("Voice unavailable", "Read the example response on screen or try again.");
+    };
+    try {
+      const utterance = new SpeechSynthesisUtterance(studioQuoteHtml.textContent.trim());
+      current = utterance;
+      utterance.lang = "en-IN";
+      studioTraceLabel.textContent = "Cancel";
+      watchdog = setTimeout(fail, 8000);
+      utterance.onstart = () => {
+        if (current !== utterance) return;
+        clearTimeout(watchdog);
+        state.audioPlaying = true;
+        studioTraceBtn.setAttribute("aria-pressed","true");
+        studioTraceLabel.textContent = "Stop reading";
+        if (studioTraceIcon) studioTraceIcon.textContent = "■";
+      };
+      utterance.onend = () => { if (current === utterance) stopNarration(false); };
+      utterance.onerror = () => { if (current === utterance) fail(); };
+      speech.speak(utterance);
+    } catch { fail(); }
   });
-  window.addEventListener("pagehide", () => {
-    if (state.audioPlaying) {
-      stopAudioScrubber();
-    } else {
-      stopBrowserVoice();
-    }
-  });
+  stopNarration();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopNarration(); });
+  window.addEventListener("pagehide", () => stopNarration());
 
   function setTierDots(level) {
     if (!studioTierDots) return;
@@ -345,7 +243,7 @@ export function initStudioEvaluator() {
     if (studioTaskLabel) studioTaskLabel.textContent = sample.taskLabel;
     if (studioPromptText) studioPromptText.textContent = sample.prompt;
     if (studioQuoteHtml) studioQuoteHtml.innerHTML = sample.quoteHtml;
-    if (studioDuration && !state.audioPlaying) studioDuration.textContent = sample.duration;
+    document.getElementById("studioLevels").open = Boolean(sample.focusedComp);
 
     if (studioTierBadge) {
       studioTierBadge.textContent = effectiveLevel;
@@ -376,7 +274,7 @@ export function initStudioEvaluator() {
   }
 
   function selectStudioTab(tabKey, withTransition = true, overrideCompIdx = null) {
-    stopAudioScrubber();
+    stopNarration();
     const resolvedKey = ACTIVITY_MODES[tabKey]
       ? tabKey
       : overrideCompIdx !== null && COMP_TO_MODE[overrideCompIdx]
@@ -416,7 +314,7 @@ export function initStudioEvaluator() {
   const openHeroBtn = document.getElementById("openLiveSandboxHeroBtn");
   if (openHeroBtn) {
     openHeroBtn.addEventListener("click", () => {
-      document.getElementById("workspace").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
+      goToSection("workspace");
     });
   }
 

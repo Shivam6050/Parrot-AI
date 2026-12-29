@@ -6,7 +6,7 @@ const env={NODE_ENV:"production",ENQUIRIES_ENABLED:"1",PUBLIC_ORIGIN:"https://sc
 const config=loadConfig(env), quiet={error(){}};
 function lead(extra={}){return {requestId:crypto.randomUUID(),schoolName:"Synthetic Audit School",schoolLocation:"Test City, India",contactName:"Audit Coordinator",contactEmail:"audit@example.org",divisions:["Middle (Grades 6–8)"],curriculum:"CBSE / ICSE",cohortSize:"60–150 students (Single grade)",pilotGoals:"School partnership enquiry",website:"",...extra};}
 function reply(data,status=200,headers={}){return new Response(JSON.stringify({protocol:2,...data}),{status,headers});}
-function fakeDestination(){const rows=new Map();return {rows,fetchImpl:async(url,options)=>{const b=JSON.parse(options.body);if(b.action==="health")return reply({ok:true,durable:true,retentionDays:90,maintenanceReady:true});if(b.action==="list")return reply({ok:true,pilots:[...rows.values()]});const prior=rows.get(b.pilot.requestId);if(prior&&prior.fingerprint!==b.fingerprint)return reply({ok:false,code:"IDEMPOTENCY_CONFLICT"});if(!prior)rows.set(b.pilot.requestId,{...b.pilot,fingerprint:b.fingerprint});return reply({ok:true,durable:true,refCode:b.pilot.refCode,createdAt:prior?.createdAt||b.pilot.createdAt});}};}
+function fakeDestination(){const rows=new Map();return {rows,fetchImpl:async(url,options)=>{const b=JSON.parse(options.body);if(b.action==="health")return reply({ok:true,durable:true,retentionDays:90,maintenanceReady:true,maintenanceHealthy:true});if(b.action==="list")return reply({ok:true,pilots:[...rows.values()]});const prior=rows.get(b.pilot.requestId);if(prior&&prior.fingerprint!==b.fingerprint)return reply({ok:false,code:"IDEMPOTENCY_CONFLICT"});if(!prior)rows.set(b.pilot.requestId,{...b.pilot,fingerprint:b.fingerprint});return reply({ok:true,durable:true,refCode:b.pilot.refCode,createdAt:prior?.createdAt||b.pilot.createdAt});}};}
 async function request(handler,url,method="GET",body,headers={}){const req={url,method,body,headers:{host:"school.example",origin:env.PUBLIC_ORIGIN,"content-type":"application/json","x-parrot-client":"web-v1",...headers},socket:{remoteAddress:"127.0.0.1"}};let done;const ended=new Promise(r=>done=r);const res={req,writeHead(status,headers){this.status=status;this.headers=headers;this.headersSent=true},end(data){this.data=data;this.writableEnded=true;done()}};await handler(req,res);await ended;return {status:res.status,headers:res.headers,body:typeof res.data==="string"?JSON.parse(res.data):res.data};}
 function setup(options={}){const destination=fakeDestination();const service=createLeadService(config,{...destination,env,log:quiet,...options});return {...destination,service,handler:createRequestHandler({config,service,log:quiet})};}
 test("collection fails closed without required configuration",()=>{const c=loadConfig({NODE_ENV:"production"});assert(!c.enabled);assert(c.issues.includes("LEAD_WEBHOOK_URL"));assert(!loadConfig({...env,LEAD_WEBHOOK_SECRET:"replace-with-a-strong-32-character-token"}).enabled);});
@@ -27,3 +27,22 @@ test("payload byte limits apply to object, string, buffer, and stream bodies",as
 test("malformed and non-object JSON fail predictably",async()=>{for(const body of ["{bad","[]","null",'{"__proto__":{}}'])await assert.rejects(readJsonBody({body}),e=>e.status===400);});
 test("references cover full UUIDs and stable fingerprints ignore transport metadata",()=>{const a=validateLead(lead()),b={...a,requestId:crypto.randomUUID()};assert.notEqual(refFor(a.requestId),refFor(b.requestId));assert.equal(fingerprint(a),fingerprint(b));assert(!safeResultUrl("https://script.googleusercontent.com.evil.org/macros/echo"));});
 test("HEAD produces no API response body and source paths stay private",async()=>{const {handler}=setup();assert.equal((await request(handler,"/api/health","HEAD")).body,undefined);for(const url of ["/api/_server/config.js","/scripts/check-leads.js","/tests/unit/backend.test.cjs","/.env"])assert.equal((await request(handler,url)).status,404);});
+
+test("readiness rejects unhealthy or legacy maintenance",async()=>{
+ for(const maintenanceHealthy of [undefined,false]){
+   const {handler}=setup({fetchImpl:async()=>reply({ok:true,durable:true,retentionDays:90,maintenanceReady:true,maintenanceHealthy})});
+   assert.equal((await request(handler,"/api/ready")).status,503);
+ }
+});
+test("daily throttling preserves the receiver deadline",async()=>{
+ const {handler}=setup({fetchImpl:async()=>reply({ok:false,code:"RATE_LIMITED",scope:"daily",retryAfter:7301})});
+ const r=await request(handler,"/api/pilots","POST",lead());
+ assert.equal(r.headers["Retry-After"],"7301");
+ assert.match(r.body.error,/daily/);
+});
+test("optional details, new cohort sizes and email syntax",()=>{
+ for(const contactEmail of [".alice@example.org","alice.@example.org","a@-school.org","a@school-.org","a@school.-com.org"]) assert.throws(()=>validateLead(lead({contactEmail})));
+ for(const cohortSize of ["Under 30","30–59","60–149","150–399","400 or more",undefined]) {
+   assert.equal(validateLead(lead({schoolLocation:"",curriculum:"State board",cohortSize})).location,"Not specified");
+ }
+});

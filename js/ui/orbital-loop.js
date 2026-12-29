@@ -3,9 +3,9 @@
    Always starts deterministically at Process 01 (Assess).
    ========================================================================== */
 
-import { PHASES, svgIcon } from "../data/process-phases.js?v=20261227.2";
-import { renderProcessDiagramSvg } from "../diagrams/card-diagrams.js?v=20261227.2";
-import { reducedMotion, motionIsPaused, bindDeckSwipeAndKeys } from "./motion.js?v=20261227.2";
+import { PHASES, svgIcon } from "../data/process-phases.js?v=20261229.1";
+import { renderProcessDiagramSvg } from "../diagrams/card-diagrams.js?v=20261229.1";
+import { reducedMotion, motionIsPaused, bindDeckSwipeAndKeys } from "./motion.js?v=20261229.1";
 
 export function initOrbitalLoop() {
 const orbit = {
@@ -14,7 +14,6 @@ const orbit = {
   auto: false, // Always start deterministically at Process 01 (Assess)
   inView: false,
   timer: null,
-  hover: false,
 };
 
 const orbitNodesBox = document.getElementById("orbitalNodesContainer");
@@ -134,7 +133,7 @@ function showPhase(next) {
     const el = document.getElementById(id);
     if (el) el.textContent = v;
   };
-  set("orbitalStepCount", `Step 0${target + 1} of 0${n}`);
+  set("orbitalStepCount", `0${target + 1} / 0${n}`);
   set("orbitalHubActiveTag", `0${target + 1} · ${p.label.toUpperCase()}`);
 }
 
@@ -145,7 +144,7 @@ function stopAuto() {
 
 function restartAuto() {
   stopAuto();
-  if (!motionIsPaused() && orbit.auto && orbit.inView && !orbit.hover && !document.hidden) {
+  if (!motionIsPaused() && orbit.auto && orbit.inView && !document.hidden) {
     orbit.timer = setInterval(() => showPhase(orbit.current + 1), 5200);
   }
 }
@@ -153,9 +152,10 @@ function restartAuto() {
 function syncAutoUi() {
   const btn = document.getElementById("orbitalAutoBtn");
   if (!btn) return;
-  btn.setAttribute("aria-pressed", String(orbit.auto));
+  btn.disabled = motionIsPaused();
+  btn.setAttribute("aria-pressed", String(orbit.auto && !btn.disabled));
   document.getElementById("orbitalAutoIcon").textContent = orbit.auto ? "❚❚" : "▶";
-  document.getElementById("orbitalAutoLabel").textContent = orbit.auto ? "Auto-Flow On" : "Auto-Flow";
+  document.getElementById("orbitalAutoLabel").textContent = btn.disabled ? "Paused" : orbit.auto ? "Auto-Flow On" : "Auto-Flow";
 }
 
 const orbPrev = document.getElementById("orbitalPrevBtn");
@@ -172,8 +172,6 @@ if (orbAuto) {
   });
 }
 if (orbStage) {
-  orbStage.addEventListener("pointerenter", () => { orbit.hover = true; stopAuto(); });
-  orbStage.addEventListener("pointerleave", () => { orbit.hover = false; restartAuto(); });
   if ("IntersectionObserver" in window) {
     let initializedOnEntry = false;
     const orbIo = new IntersectionObserver(
@@ -193,7 +191,7 @@ if (orbStage) {
   }
 }
 document.addEventListener("visibilitychange", restartAuto);
-document.addEventListener("parrot:motionchange", restartAuto);
+document.addEventListener("parrot:motionchange", () => { syncAutoUi(); restartAuto(); });
 
 // Also reset to Process 01 whenever user explicitly clicks a "How It Works" navigation link
 document.querySelectorAll('a[href="#how-it-works"]').forEach((link) => {

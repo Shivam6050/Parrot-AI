@@ -52,11 +52,13 @@ The public config endpoint exposes only business contact information, retention,
 | `/api/evaluate`, `/api/overrides`, `/api/evaluations/recent` | 410; unvalidated assessment and shared demo writes are retired |
 | `/privacy.html` | Adult enquiry privacy notice |
 
-`npm run leads:live` reads recent production leads. `npm run leads:csv` creates a private local export; that file contains personal information and must follow the retention process. No secrets are stored in this repository.
+`npm run leads:live` prints a count for the newest 25 unexpired records. The private Sheet contains older enquiries. Production access is limited to the reviewed HTTPS origin. Update the CLI allowlist when changing domains. Redirects are rejected.
+
+If a private export is essential, use `npm run leads:csv -- --include-personal-data --output <absolute-private-path.csv>`. Only the latest 25 records are exported. Choose an encrypted local folder with restricted permissions outside the repository and cloud sync. The tool refuses existing files. Windows inherits folder permissions. Remove exports by the earliest applicable deletion deadline. No secrets are stored in this repository.
 
 ## Frontend and accessibility
 
-The original visual preview is preserved. Demo approvals use current-tab memory and have no backend or localStorage writes. A page-level motion control and operating-system reduced-motion styles are provided. Modals make their background inert, manage keyboard focus, and restore the trigger on close. Tabs expose controls and panel relationships. Fictional-data notices remain in print output. Fonts use local system stacks, avoiding third-party font requests.
+The landing page keeps the animated faces, process loop and skill cards. The sample report includes a grade selector, practice plan and printable skill breakdown. Demo approvals use current-tab memory and have no backend or localStorage writes. A page-level motion control and operating-system reduced-motion styles are provided. Modals make their background inert, manage keyboard focus, and restore the trigger on close. Tabs expose controls and panel relationships. Fictional-data notices remain in print output. Fonts use local system stacks, avoiding third-party font requests.
 
 `index.html` holds page content; `js/data` holds fictional examples; `js/ui` holds interactions; numbered CSS files hold presentation. `api/_server/config.js`, `lead-service.js`, and `router.js` hold runtime configuration, the durable destination adapter, and routing. `scripts/google-sheets-webhook.gs` is the deployable receiver.
 

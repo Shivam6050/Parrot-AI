@@ -1,11 +1,12 @@
+import { goToSection } from "./motion.js?v=20261229.1";
 /* ==========================================================================
    PARROT AI — School Role Views, CSV Export (#roles) & Demo Booking (#pilot)
    ========================================================================== */
 
-import { initEnquiry } from "./enquiry.js?v=20261227.2";
-import { TIER_TO_COUNT } from "../data/competencies.js?v=20261227.2";
-import { SAMPLE_REPORTS, pctToTierLabel } from "../data/studio-samples.js?v=20261227.2";
-import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js?v=20261227.2";
+import { initEnquiry } from "./enquiry.js?v=20261229.1";
+import { TIER_TO_COUNT } from "../data/competencies.js?v=20261229.1";
+import { SAMPLE_REPORTS } from "../data/studio-samples.js?v=20261229.1";
+import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js?v=20261229.1";
 
 export function initRolesAndPilot() {
 const roleBtns = Array.from(document.querySelectorAll("[data-role]"));
@@ -28,11 +29,10 @@ const csvBtn = document.getElementById("downloadCohortCsvBtn");
 if (csvBtn) {
   csvBtn.addEventListener("click", () => {
     const csv = [
-      "Notice,ILLUSTRATIVE SAMPLE SCHOOL PROGRESSION - PARROT AI (GRADES 1-12)",
-      "Division,Grades,Activity_Formats,Core_Skills_Checked,Emerging_Share,Developing_Share,Proficient_Share,Advanced_Share,Review_Workflow",
-      "Primary,Grades 1-5,Speaking / Interview / GD / Reading,8 Core Parameters,20%,42%,30%,8%,Fictional review example",
-      "Middle,Grades 6-8,Speaking / Interview / GD / Reading,8 Core Parameters,14%,38%,36%,12%,Fictional review example",
-      "Senior,Grades 9-12,Speaking / Interview / GD / Reading,8 Core Parameters,9%,31%,42%,18%,Fictional review example",
+      "Notice,Division,Grades,Activity_Formats,Core_Skills_Checked,Emerging_Share,Developing_Share,Proficient_Share,Advanced_Share,Review_Workflow",
+      "Fictional example,Primary,Grades 1-5,Speaking / Interview / GD / Reading,8 Core Parameters,20%,42%,30%,8%,Fictional review example",
+      "Fictional example,Middle,Grades 6-8,Speaking / Interview / GD / Reading,8 Core Parameters,14%,38%,36%,12%,Fictional review example",
+      "Fictional example,Senior,Grades 9-12,Speaking / Interview / GD / Reading,8 Core Parameters,9%,31%,42%,18%,Fictional review example",
     ].join("\n");
     downloadFile("parrot-ai-sample-school-report.csv", csv, "text/csv");
     showToast("Sample Report Exported", "Downloaded parrot-ai-sample-school-report.csv");
@@ -63,7 +63,7 @@ const reportPlanList = document.getElementById("reportPlanList");
 const reportTeacherSignoff = document.getElementById("reportTeacherSignoff");
 
 let lastReportTrigger = null;
-const reportSkillEls = [];
+
 
 function renderSampleReport(gradeKey = "middle", withAnim = false) {
   const r = SAMPLE_REPORTS[gradeKey] || SAMPLE_REPORTS.middle;
@@ -78,103 +78,56 @@ function renderSampleReport(gradeKey = "middle", withAnim = false) {
     syncSlidingSegment(reportGradeTabs[0].closest("[data-sliding-seg]"));
   }
 
-  if (reportStudentName) reportStudentName.textContent = r.student;
-  if (reportGradeMeta) reportGradeMeta.textContent = `${r.grade} · ${r.term}`;
-  if (reportGrowthBadge) reportGrowthBadge.textContent = r.growthNote;
-  if (reportOverallTier) {
-    reportOverallTier.textContent = r.overallTier;
-    reportOverallTier.setAttribute("data-tier", r.overallTier);
+  reportStudentName.textContent = r.student;
+  reportGradeMeta.textContent = r.grade + " · " + r.term.replace(" Communication Report", "");
+  reportOverallTier.textContent = r.overallTier;
+  const previous = r.growthNote.split(" → ")[0].split(": ")[1];
+  reportGrowthBadge.textContent = "Up from " + previous;
+  const level = TIER_TO_COUNT[r.overallTier];
+  reportLevelCaption.setAttribute("role","img");
+  reportLevelCaption.setAttribute("aria-label","Level " + level + " of 4");
+  Array.from(reportLevelCaption.children).forEach((dot,i)=>dot.classList.toggle("filled", i < level));
+
+  function pair(left, right) {
+    const row = document.createElement("div");
+    const label = document.createElement("span");
+    label.textContent = left;
+    const value = document.createElement("span");
+    value.textContent = right;
+    row.append(label,value);
+    return row;
   }
-  if (reportLevelCaption) {
-    const lvl = TIER_TO_COUNT[r.overallTier] || 3;
-    reportLevelCaption.textContent = `Level ${lvl} of 4 · Fictional example`;
-  }
-
-  if (reportActivitiesGrid) {
-    reportActivitiesGrid.textContent = "";
-    r.activities.forEach((act) => {
-      const chip = document.createElement("div");
-      chip.className = "report-act-chip";
-      const strong = document.createElement("strong");
-      strong.textContent = act.name;
-      const meta = document.createElement("span");
-      meta.textContent = act.meta;
-      chip.appendChild(strong);
-      chip.appendChild(meta);
-      reportActivitiesGrid.appendChild(chip);
-    });
-  }
-
-  if (reportSkillsGrid) {
-    if (reportSkillEls.length !== r.skills.length) {
-      reportSkillsGrid.textContent = "";
-      reportSkillEls.length = 0;
-      r.skills.forEach((sk) => {
-        const tierText = sk.tier || pctToTierLabel(sk.pct);
-        const row = document.createElement("div");
-        row.className = `studio-submeter${sk.focus ? " is-focus-skill" : ""}`;
-        row.setAttribute("data-skill-tier", tierText);
-        const meta = document.createElement("div");
-        meta.className = "studio-submeter__meta";
-        const nSpan = document.createElement("span");
-        nSpan.textContent = sk.name;
-        const pSpan = document.createElement("span");
-        pSpan.textContent = tierText;
-        meta.appendChild(nSpan);
-        meta.appendChild(pSpan);
-
-        const track = document.createElement("div");
-        track.className = "studio-submeter__track";
-        const fill = document.createElement("span");
-        fill.className = "studio-submeter__fill";
-        fill.style.width = `${sk.pct}%`;
-        track.appendChild(fill);
-
-        row.appendChild(meta);
-        row.appendChild(track);
-        reportSkillsGrid.appendChild(row);
-        reportSkillEls.push({ row, nSpan, pSpan, fill });
-      });
-    } else {
-      r.skills.forEach((sk, i) => {
-        const tierText = sk.tier || pctToTierLabel(sk.pct);
-        const el = reportSkillEls[i];
-        el.row.classList.toggle("is-focus-skill", Boolean(sk.focus));
-        el.row.setAttribute("data-skill-tier", tierText);
-        el.nSpan.textContent = sk.name;
-        el.pSpan.textContent = tierText;
-        el.fill.style.width = `${sk.pct}%`;
-      });
-    }
-  }
-
-  if (reportStrengthText) reportStrengthText.textContent = r.strengths;
-  if (reportFocusText) reportFocusText.textContent = r.focusArea;
-  if (reportTeacherSignoff) reportTeacherSignoff.textContent = `Example reviewer note · ${r.teacherNote}`;
-
-  if (reportPlanList) {
-    reportPlanList.textContent = "";
-    r.planSteps.forEach((step, idx) => {
-      const li = document.createElement("li");
-      li.className = "studio-plan-step";
-      const num = document.createElement("span");
-      num.className = "studio-plan-step__num";
-      num.textContent = `0${idx + 1}`;
-      const txt = document.createElement("span");
-      txt.textContent = step;
-      li.appendChild(num);
-      li.appendChild(txt);
-      reportPlanList.appendChild(li);
-    });
-  }
-
-  if (withAnim && reportCardBody) {
-    animatePanel(reportCardBody);
-  }
+  reportActivitiesGrid.replaceChildren(...r.activities.map(activity =>
+    pair(activity.name,activity.meta.replace(" · Fictional",""))
+  ));
+  reportSkillsGrid.replaceChildren(...r.skills.map(skill =>
+    pair(skill.name.replace(/^\d+ · /,""),skill.tier)
+  ));
+  reportStrengthText.textContent = r.strengths;
+  reportFocusText.textContent = r.focusArea;
+  reportTeacherSignoff.textContent = r.teacherNote.replace("Example note by ","");
+  reportPlanList.replaceChildren(...r.planSteps.map(step=>{
+    const item = document.createElement("li");
+    item.textContent = step;
+    return item;
+  }));
+  reportCardBody.querySelectorAll("details").forEach(detail => detail.open = false);
+  reportCardBody.scrollTop = 0;
 }
 
+let closedBeforePrint = [];
+window.addEventListener("beforeprint",()=>{
+  if (reportModal.hidden) return;
+  closedBeforePrint = Array.from(reportCardBody.querySelectorAll("details:not([open])"));
+  closedBeforePrint.forEach(detail=>detail.open=true);
+});
+window.addEventListener("afterprint",()=>{
+  closedBeforePrint.forEach(detail=>detail.open=false);
+  closedBeforePrint=[];
+});
+
 function openSampleReportModal(gradeKey = "middle", triggerEl = null) {
-  if (!reportModal) return;
+  if (!reportModal) return; reportCardBody.scrollTop=0;
   const cmdModal = document.getElementById("cmdModal");
   if (cmdModal && !cmdModal.hidden) {
     cmdModal.hidden = true;
@@ -188,13 +141,14 @@ function openSampleReportModal(gradeKey = "middle", triggerEl = null) {
     if (reportGradeTabs[0]) {
       syncSlidingSegment(reportGradeTabs[0].closest("[data-sliding-seg]"));
     }
-    if (closeReportBtn) closeReportBtn.focus();
+    if (closeReportBtn) closeReportBtn.focus({ preventScroll: true });
   });
 }
 
 function closeSampleReportModal({ restoreFocus = true } = {}) {
   if (!reportModal || reportModal.hidden) return;
   reportModal.hidden = true;
+  if (location.hash === "#student-report") history.replaceState(null,"",location.pathname+location.search);
   syncModalScrollLock();
   if (restoreFocus && lastReportTrigger && typeof lastReportTrigger.focus === "function") {
     lastReportTrigger.focus();
@@ -207,7 +161,7 @@ reportGradeTabs.forEach((btn) => {
   });
 });
 
-["openSampleReportStudioBtn", "openSampleReportLeaderBtn", "footerOpenSampleReportLink", "footerBandSampleReportBtn"].forEach((id) => {
+["heroReport", "seeReport", "openSampleReportStudioBtn", "openSampleReportLeaderBtn", "footerOpenSampleReportLink", "footerBandSampleReportBtn"].forEach((id) => {
   const el = document.getElementById(id);
   if (el) {
     el.addEventListener("click", (e) => {
@@ -236,10 +190,7 @@ if (printReportBtn) {
 if (bookFromReportBtn) {
   bookFromReportBtn.addEventListener("click", () => {
     closeSampleReportModal({ restoreFocus: false });
-    const pilotSec = document.getElementById("pilot");
-    const schoolInput = document.getElementById("schoolName");
-    if (pilotSec) pilotSec.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-paused") ? "instant" : "smooth" });
-    if (schoolInput) setTimeout(() => schoolInput.focus(), 320);
+    goToSection("pilot");
   });
 }
 
@@ -250,7 +201,7 @@ document.addEventListener("keydown", (e) => {
     closeSampleReportModal({ restoreFocus: true });
   } else if (e.key === "Tab") {
     const focusables = Array.from(
-      reportModal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+      reportModal.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), summary, [tabindex="0"]')
     );
     if (focusables.length > 0) {
       const first = focusables[0];

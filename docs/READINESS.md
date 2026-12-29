@@ -1,5 +1,7 @@
 # Production readiness verification
 
+**Local release candidate.** The redesigned website and updated receiver are pending approval. The production verification below describes the earlier deployment. See [upgrade order](OPERATIONS.md#upgrading-an-existing-deployment) before publishing.
+
 The production-readiness branch implements the code remedies from the 27 December 2026 audit. The fixes were merged and deployed as a public marketing site and fictional product preview. **Production enquiries are activated and the durable receipt/duplicate retry flow has passed live verification.** This is not a release of a validated student assessment platform.
 
 | Audit finding | Remedy in this branch | Verification |

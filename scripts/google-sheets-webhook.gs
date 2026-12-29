@@ -45,13 +45,56 @@ function withLeadLock(work) {
   if (!lock.tryLock(5000)) throw Error("Lead storage busy");
   try { return work(); } finally { lock.releaseLock(); }
 }
+function deadline(row, days) {
+  const expiry = Date.parse(row[3]), created = Date.parse(row[2]);
+  const maximum = created + days * 86400000;
+  if (!Number.isFinite(maximum)) return expiry;
+  return Number.isFinite(expiry) ? Math.min(expiry, maximum) : maximum;
+}
 function removeExpired(sheet, now) {
-  const rows = readRows(sheet);
+  const rows = readRows(sheet), days = retentionDays();
+  const stale = rows.map(row => deadline(row, days) <= now);
+  // Remove adjacent ranges from the bottom so row indices are stable.
   for (let i = rows.length - 1; i >= 0; i--) {
-    const expiry = Date.parse(rows[i][3]);
-    if (Number.isFinite(expiry) && expiry <= now) sheet.deleteRow(i + 2);
+    if (!stale[i]) continue;
+    const last = i;
+    while (i > 0 && stale[i-1]) i--;
+    sheet.deleteRows(i+2,last-i+1);
   }
-  SpreadsheetApp.flush();
+  if (stale.includes(true)) SpreadsheetApp.flush();
+  return rows.filter((row,i) => !stale[i]);
+}
+function recipientAddress() {
+  const address = String(PropertiesService.getScriptProperties().getProperty("NOTIFY_EMAIL") || "").trim();
+  return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(address) ? address : "";
+}
+function maintenanceHealthy(sheet, now) {
+  const last = Number(PropertiesService.getScriptProperties().getProperty("LAST_MAINTENANCE_MS"));
+  if (!recipientAddress() || !(last > now-3*3600000 && last <= now)) return false;
+  const days = retentionDays();
+  const count = sheet.getLastRow()-1;
+  if (!count) return true;
+  // Health reads only timestamps and queue state, never school or contact details.
+  const dates = sheet.getRange(2,3,count,2).getValues();
+  const states = sheet.getRange(2,15,count,1).getValues();
+  return dates.every(([created,expiry],i) => {
+    const start = Date.parse(created), end = Date.parse(expiry);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start > now || end > start+days*86400000 || end <= now-3600000) return false;
+    const state = states[i][0];
+    return state === "sent" || (["pending","sending"].includes(state) && start > now-3*3600000);
+  });
+}
+function quota(rows, key, now) {
+  const network = [], daily = [];
+  for (const row of rows) {
+    const created = Date.parse(row[2]);
+    if (created > now-86400000) daily.push(created+86400000);
+    if (row[5] === key && created > now-600000) network.push(created+600000);
+  }
+  const resume = (times,limit) => times.length < limit ? 0 : times.sort((a,b)=>a-b)[times.length-limit];
+  const a = resume(network,10), b = resume(daily,200);
+  if (!a && !b) return null;
+  return { ok:false, code:"RATE_LIMITED", scope:b>=a ? "daily" : "network", retryAfter:Math.max(1,Math.ceil((Math.max(a,b)-now)/1000)) };
 }
 function validPilot(p) {
   if (!p || typeof p !== "object") return false;
@@ -70,25 +113,25 @@ function doPost(e) {
     if (!secretEqual(data.secret, props.getProperty("WEBHOOK_SECRET"))) return jsonResponse({ ok: false, code: "UNAUTHORIZED" });
     if (data.protocol !== 2 || data.retentionDays !== retentionDays()) return jsonResponse({ ok: false, code: "CONFIGURATION_MISMATCH" });
     if (data.action === "health") {
-      leadSheet(false);
-      return jsonResponse({ ok: true, durable: true, retentionDays: retentionDays(), maintenanceReady: maintenanceReady() });
+      const sheet = leadSheet(false);
+      return jsonResponse({ ok:true, durable:true, retentionDays:retentionDays(),
+        maintenanceReady:maintenanceReady(), maintenanceHealthy:maintenanceHealthy(sheet,Date.now()) });
     }
     if (!maintenanceReady()) return jsonResponse({ ok: false, code: "MAINTENANCE_NOT_INSTALLED" });
     if (data.action === "submit") {
       if (!validPilot(data.pilot) || !/^[a-f0-9]{64}$/.test(data.fingerprint) || !/^[a-f0-9]{64}$/.test(data.clientKey)) return jsonResponse({ ok: false, code: "INVALID_REQUEST" });
       const result = withLeadLock(() => {
         const sheet = leadSheet(false), now = Date.now();
-        removeExpired(sheet, now);
-        const rows = readRows(sheet), p = data.pilot;
+        const count = sheet.getLastRow()-1;
+        const rows = count ? sheet.getRange(2,1,count,6).getValues() : [], p = data.pilot;
         const existing = rows.find(r => String(r[0]) === p.requestId);
         if (existing) {
           if (existing[4] !== data.fingerprint) return { ok: false, code: "IDEMPOTENCY_CONFLICT" };
           return { ok: true, durable: true, refCode: String(existing[1]), createdAt: String(existing[2]) };
         }
         // Shared, durable quotas across all Vercel instances. Duplicates do not consume quota.
-        const recent = rows.filter(r => r[5] === data.clientKey && Date.parse(r[2]) > now - 600000).length;
-        const daily = rows.filter(r => Date.parse(r[2]) > now - 86400000).length;
-        if (recent >= 10 || daily >= 200) return { ok: false, code: "RATE_LIMITED" };
+        const limited = quota(rows, data.clientKey, now);
+        if (limited) return limited;
         const createdAt = new Date(now).toISOString(), expiresAt = new Date(now + retentionDays() * 86400000).toISOString();
         sheet.appendRow([p.requestId,p.refCode,createdAt,expiresAt,data.fingerprint,data.clientKey,p.schoolName,p.location,p.contactName,p.contactEmail,p.divisions.join("; "),p.curriculum,p.cohortSize,p.objectives,"pending",0,createdAt].map(safeCell));
         SpreadsheetApp.flush();
@@ -98,11 +141,12 @@ function doPost(e) {
       return jsonResponse(result);
     }
     if (data.action === "list") {
-      const pilots = withLeadLock(() => {
-        const sheet = leadSheet(false); removeExpired(sheet, Date.now());
-        return readRows(sheet).slice(-25).reverse().map(r => ({ ref_code:r[1],created_at:r[2],school_name:r[6],location:r[7],contact_name:r[8],contact_email:r[9],divisions:r[10],curriculum:r[11],cohort_size:r[12],objectives:r[13] }));
+      const page = withLeadLock(() => {
+        const rows = removeExpired(leadSheet(false), Date.now()).filter(r=>Number.isFinite(Date.parse(r[2])) && Number.isFinite(Date.parse(r[3])));
+        const pilots = rows.sort((a,b)=>Date.parse(b[2])-Date.parse(a[2])).slice(0,25).map(r => ({ ref_code:r[1],created_at:r[2],school_name:r[6],location:r[7],contact_name:r[8],contact_email:r[9],divisions:r[10],curriculum:r[11],cohort_size:r[12],objectives:r[13] }));
+        return { pilots,hasMore:rows.length>25 };
       });
-      return jsonResponse({ ok: true, pilots });
+      return jsonResponse(Object.assign({ok:true},page));
     }
     return jsonResponse({ ok: false, code: "UNKNOWN_ACTION" });
   } catch (_error) {
@@ -116,26 +160,61 @@ function installMaintenance() {
   if (!maintenanceReady()) ScriptApp.newTrigger("maintainLeads").timeBased().everyHours(1).create();
 }
 function maintainLeads() {
-  // Hourly trigger: expire PII and retry notifications. The private Sheet is the source of truth.
-  withLeadLock(() => {
-    const sheet = leadSheet(false), now = Date.now(); removeExpired(sheet, now);
-    const recipient = String(PropertiesService.getScriptProperties().getProperty("NOTIFY_EMAIL") || "").trim();
-    if (!recipient || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) { console.warn("No valid NOTIFY_EMAIL; enquiries remain accessible in the private Sheet."); return; }
-    let sent = 0;
-    const rows = readRows(sheet);
-    for (let i=0;i<rows.length && sent<20;i++) {
-      const row=rows[i], attempts=Number(row[15]) || 0;
-      if (row[14] === "sent" || attempts >= 8 || Date.parse(row[16]) > now) continue;
-      try {
-        MailApp.sendEmail({ to:recipient,subject:"[Parrot AI] Enquiry " + row[1],body:"A school enquiry has been saved.\nReference: " + row[1] + "\nReview in the private Sheet: " + spreadsheet().getUrl() + "\nNo contact details are included in this notification." });
-        sheet.getRange(i+2,15,1,3).setValues([["sent",attempts+1,""]]); sent++;
-      } catch (_error) {
-        sheet.getRange(i+2,15,1,3).setValues([[attempts+1 >= 8 ? "needs_attention" : "pending",attempts+1,new Date(now+Math.min(24,Math.pow(2,attempts))*3600000).toISOString()]]);
-        console.error("Enquiry notification failed; retry scheduled or needs_attention.");
+  const recipient = recipientAddress(), url = spreadsheet().getUrl();
+  const jobs = withLeadLock(() => {
+    const sheet = leadSheet(false), now = Date.now(), days = retentionDays();
+    const rows = removeExpired(sheet, now);
+    const batch = [], lease = new Date(now+15*60000).toISOString();
+    let firstKey = -1, lastKey = -1;
+    for (let i=0;i<rows.length;i++) {
+      const r = rows[i], created = Date.parse(r[2]), expires = deadline(r,days);
+      if (r[5] && !(created > now-600000 && created <= now)) {
+        if (firstKey < 0) firstKey = i;
+        lastKey = i;
+        r[5] = "";
       }
+      // Never guess a missing creation time. Alert via readiness for manual correction.
+      if (!Number.isFinite(created) || created > now) continue;
+      if (Date.parse(r[3]) !== expires) sheet.getRange(i+2,4,1,1).setValues([[new Date(expires).toISOString()]]);
+      if (!recipient || batch.length >= 20 || !["pending","sending"].includes(r[14]) || Date.parse(r[16]) > now) continue;
+      const attempts = Number(r[15]) || 0;
+      if (attempts >= 8) {
+        sheet.getRange(i+2,15,1,3).setValues([["needs_attention",attempts,""]]);
+        continue;
+      }
+      sheet.getRange(i+2,15,1,3).setValues([["sending",attempts,lease]]);
+      batch.push({id:r[0],ref:r[1],attempts,lease});
+    }
+    if (firstKey >= 0) sheet.getRange(firstKey+2,6,lastKey-firstKey+1,1).setValues(rows.slice(firstKey,lastKey+1).map(r=>[r[5]]));
+    SpreadsheetApp.flush();
+    return batch;
+  });
+  if (!recipient) { console.warn("Configure a valid NOTIFY_EMAIL."); return; }
+  // No mail call runs under the submission lock. Expired leases can be retried after a crash.
+  for (const job of jobs) {
+    try {
+      MailApp.sendEmail({to:recipient, subject:"[Parrot AI] Enquiry " + job.ref,
+        body:"A school enquiry has been saved.\nReference: " + job.ref + "\nReview in the private Sheet: " + url + "\nNo contact details are included in this notification."});
+      job.sent = true;
+    } catch (_error) { console.error("Enquiry notification failed. Check the retry queue."); }
+  }
+  if (jobs.length) withLeadLock(() => {
+    const sheet = leadSheet(false), count = sheet.getLastRow()-1;
+    if (!count) return;
+    const ids = sheet.getRange(2,1,count,1).getValues().map(r=>r[0]);
+    for (const job of jobs) {
+      const i = ids.indexOf(job.id);
+      if (i < 0) continue;
+      const cell = sheet.getRange(i+2,15,1,3), [state,,until] = cell.getValues()[0];
+      if (state !== "sending" || Date.parse(until) !== Date.parse(job.lease)) continue;
+      const n = job.attempts+1;
+      const next = job.sent ? "sent" : n >= 8 ? "needs_attention" : "pending";
+      const retry = next === "pending" ? new Date(Date.now()+Math.min(24,2**job.attempts)*3600000).toISOString() : "";
+      cell.setValues([[next,n,retry]]);
     }
     SpreadsheetApp.flush();
   });
+  PropertiesService.getScriptProperties().setProperty("LAST_MAINTENANCE_MS",String(Date.now()));
 }
 function deleteEnquiryByReference(refCode) {
   // Operator-only Apps Script function: run for a verified privacy request, never expose as a public action.

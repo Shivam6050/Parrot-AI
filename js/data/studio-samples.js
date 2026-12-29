@@ -16,7 +16,7 @@ export const ACTIVITY_MODES = {
   speaking: {
     key: "act-speaking",
     modeLabel: "Speaking on a Topic",
-    studentBadge: "Grade 8 · Maya L. · 0:54 Audio",
+    studentBadge: "Grade 8 · Maya L. · Fictional response",
     taskLabel: "Prompt · 60-Second Topic Talk",
     prompt: "“If you could redesign one space in your school, what would you change and why?”",
     spokenPlain:
@@ -27,7 +27,7 @@ export const ACTIVITY_MODES = {
     seconds: 54,
     compIndex: 0,
     overallTier: "Proficient",
-    headlineSkill: "Topic Speaking Assessment",
+    headlineSkill: "Topic Speaking Example",
     strengthTag: "Strength · Confident, expressive opening",
     gapTag: "Focus Area · Pacing the closing point",
     skills: [
@@ -47,7 +47,7 @@ export const ACTIVITY_MODES = {
   interview: {
     key: "act-interview",
     modeLabel: "1-on-1 Interview",
-    studentBadge: "Grade 9 · Rohan K. · 1:18 Audio",
+    studentBadge: "Grade 9 · Rohan K. · Fictional response",
     taskLabel: "Prompt · Guided 1-on-1 Interview",
     prompt: "“Tell me about a team problem you faced and how you helped solve it.”",
     spokenPlain:
@@ -58,7 +58,7 @@ export const ACTIVITY_MODES = {
     seconds: 78,
     compIndex: 5,
     overallTier: "Developing",
-    headlineSkill: "1-on-1 Interview Assessment",
+    headlineSkill: "1-on-1 Interview Example",
     strengthTag: "Strength · Attentive listening & relevant example",
     gapTag: "Focus Area · Steady poise on follow-up questions",
     skills: [
@@ -89,7 +89,7 @@ export const ACTIVITY_MODES = {
     seconds: 72,
     compIndex: 6,
     overallTier: "Advanced",
-    headlineSkill: "Group Discussion Assessment",
+    headlineSkill: "Group Discussion Example",
     strengthTag: "Strength · Connects peers’ points & guides consensus",
     gapTag: "Focus Area · Keeping turns under 25 seconds",
     skills: [
@@ -120,7 +120,7 @@ export const ACTIVITY_MODES = {
     seconds: 46,
     compIndex: 1,
     overallTier: "Developing",
-    headlineSkill: "Reading & Writing Assessment",
+    headlineSkill: "Reading & Writing Example",
     strengthTag: "Strength · Smooth oral reading & pacing",
     gapTag: "Focus Area · Written sentence connectors",
     skills: [
@@ -173,14 +173,10 @@ export const SAMPLE_REPORTS = {
       { name: "07 · Group Discussion Skills", pct: 80, tier: "Proficient" },
       { name: "08 · Writing & Situation Fit", pct: 76, tier: "Proficient" },
     ],
-    strengths: "Speaks with natural poise, expressive phrasing, and clear examples during interviews.",
-    focusArea: "Tends to rush closing sentences in 60-second talks without a brief pre-outline.",
+    strengths: "Maya speaks with confidence and brings her answers to life with clear examples.",
+    focusArea: "Pause before the final sentence so the main idea has time to land.",
     teacherNote: "Example note by Ms. R. Sharma (English Department) — Marked progress in speaking confidence since Term 1.",
-    planSteps: [
-      "Prepare a 3-point outline (Opening → Reason → Wrap-up) in 15 seconds",
-      "Complete two paced 60-second topic explanations",
-      "Term 3 follow-up check across topic speaking and group discussion",
-    ],
+    planSteps: ["Take 15 seconds to plan an opening, a reason and a closing line.", "Give two one-minute talks. Pause before the last sentence.", "Try the same pause in a group discussion next term."],
   },
   primary: {
     student: "Aarav T.",
@@ -204,14 +200,10 @@ export const SAMPLE_REPORTS = {
       { name: "07 · Group Discussion Skills", pct: 62, tier: "Developing" },
       { name: "08 · Writing & Situation Fit", pct: 60, tier: "Developing" },
     ],
-    strengths: "Reads story passages smoothly with warm expression and accurate detail recall.",
-    focusArea: "Connects ideas with repeated 'and then' phrasing in retellings and short notes.",
+    strengths: "Aarav reads with expression and remembers the details of a story.",
+    focusArea: "Vary the words that connect events instead of repeating “and then”.",
     teacherNote: "Example note by Mr. D. Thomas (Primary Coordinator) — Participating comfortably in small-group circles.",
-    planSteps: [
-      "Retell short stories using 'First', 'Because', and 'Finally'",
-      "Complete two 4-picture sequence storytelling tasks",
-      "Next reading aloud and 3-sentence summary check",
-    ],
+    planSteps: ["Retell a story using “first”, “because” and “finally”.", "Tell two stories using four pictures for each one.", "Read a passage aloud and sum it up in three sentences."],
   },
   senior: {
     student: "Ananya R.",
@@ -235,13 +227,9 @@ export const SAMPLE_REPORTS = {
       { name: "07 · Group Discussion Skills", pct: 92, tier: "Advanced" },
       { name: "08 · Writing & Situation Fit", pct: 90, tier: "Advanced" },
     ],
-    strengths: "Synthesizes peers’ viewpoints calmly and handles unexpected panel questions with poise.",
-    focusArea: "Can compress individual turns under 25 seconds during fast seminar discussions.",
+    strengths: "Ananya connects ideas from different speakers and handles unexpected questions calmly.",
+    focusArea: "Keep each point under 25 seconds to give others time to respond.",
     teacherNote: "Example note by Dr. K. Menon (Senior Academic Head) — Strong readiness for university admission interviews.",
-    planSteps: [
-      "Practice 20-second core-claim synthesis drills",
-      "Draw quieter seminar peers into shared consensus",
-      "Term 3 mock panel interview and seminar check",
-    ],
+    planSteps: ["Summarise one argument in 20 seconds.", "Invite a quieter classmate to share a different view.", "Practise both skills in a mock panel and a seminar next term."],
   },
 };
