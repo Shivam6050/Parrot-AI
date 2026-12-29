@@ -325,7 +325,29 @@ export function initMotionControls() {
   sync();
 }
 
+// A fast navigation can finish before the cards above the destination have loaded.
+// Keep the requested section in view only until the user takes control again.
+let pendingJump;
+function cancelJump() {
+  pendingJump?.listeners.abort();
+  pendingJump = null;
+}
+function documentTop(el) {
+  return el.getBoundingClientRect().top + window.scrollY;
+}
+const loadingWidget = "[data-widget]:not(.widget-ready):not(.widget-unavailable)";
+export function settleSectionJump() {
+  if (!pendingJump) return;
+  const { anchor, top } = pendingJump;
+  const next = documentTop(anchor);
+  if (Math.abs(next - top) > 1 && anchor.contains(document.activeElement)) {
+    anchor.scrollIntoView({ behavior: "instant", block: "start" });
+    pendingJump.top = next;
+  }
+  if (!document.querySelector(loadingWidget)) cancelJump();
+}
 export function goToSection(id) {
+  cancelJump();
   const section = document.getElementById(id);
   if (!section) return;
   const anchor = id === "pilot" ? section.querySelector(".form-shell") : section;
@@ -334,5 +356,12 @@ export function goToSection(id) {
     anchor.querySelector("h1,h2,h3") || anchor;
   if (target && !target.matches("input,button,a")) target.tabIndex = -1;
   target?.focus({preventScroll:true});
+  if (document.querySelector(loadingWidget)) {
+    const listeners = new AbortController();
+    pendingJump = { anchor, top: documentTop(anchor), listeners };
+    for (const event of ["wheel","touchstart","pointerdown","keydown","popstate"]) {
+      window.addEventListener(event, cancelJump, { signal:listeners.signal, capture:true, passive:true });
+    }
+  }
   anchor.scrollIntoView({behavior:motionIsPaused() ? "instant" : "smooth",block:"start"});
 }

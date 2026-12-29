@@ -2,10 +2,10 @@
    PARROT AI — Modular Frontend Entry Point (Native ES Modules, Zero Build)
    ========================================================================== */
 
-import { syncAllSlidingSegments, initGlobalScrollAndSpotlight, initMotionControls } from "./ui/motion.js?v=20261229.1";
-import { initStudioEvaluator } from "./ui/studio-evaluator.js?v=20261229.1";
-import { initRolesAndPilot } from "./ui/roles-and-pilot.js?v=20261229.1";
-import { initNavigation } from "./ui/navigation.js?v=20261229.1";
+import { settleSectionJump, syncAllSlidingSegments, initGlobalScrollAndSpotlight, initMotionControls } from "./ui/motion.js?v=20261229.2";
+import { initStudioEvaluator } from "./ui/studio-evaluator.js?v=20261229.2";
+import { initRolesAndPilot } from "./ui/roles-and-pilot.js?v=20261229.2";
+import { initNavigation } from "./ui/navigation.js?v=20261229.2";
 
 
 
@@ -59,24 +59,26 @@ function enhance(name, load) {
   const section = document.querySelector(`[data-widget="${name}"]`);
   load().then(() => {
     section.classList.add("widget-ready");
-    nav.refreshScrollSpyMetrics();
-    nav.updateScrollSpy();
   }).catch(() => {
     section.classList.add("widget-unavailable");
     console.warn("Optional preview unavailable:",name);
+  }).finally(() => {
+    settleSectionJump();
+    nav.refreshScrollSpyMetrics();
+    nav.updateScrollSpy();
   });
 }
 requestAnimationFrame(() => {
   enhance("activities", async () => {
-    const {initBentoWidgets} = await import("./ui/bento-widgets.js?v=20261229.1");
+    const {initBentoWidgets} = await import("./ui/bento-widgets.js?v=20261229.2");
     initBentoWidgets({selectStudioTab:studio.selectStudioTab});
   });
   enhance("loop", async () => {
-    const {initOrbitalLoop} = await import("./ui/orbital-loop.js?v=20261229.1");
+    const {initOrbitalLoop} = await import("./ui/orbital-loop.js?v=20261229.2");
     initOrbitalLoop();
   });
   enhance("skills", async () => {
-    const {initCompetencyDeck} = await import("./ui/competency-deck.js?v=20261229.1");
+    const {initCompetencyDeck} = await import("./ui/competency-deck.js?v=20261229.2");
     initCompetencyDeck({state:studio.state,selectStudioTab:studio.selectStudioTab});
   });
 });

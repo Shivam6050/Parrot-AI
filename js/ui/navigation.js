@@ -1,9 +1,9 @@
-import { goToSection } from "./motion.js?v=20261229.1";
+import { goToSection } from "./motion.js?v=20261229.2";
 /* ==========================================================================
    PARROT AI — Sticky Capsule Navigation, Scroll-Spy, Mobile Drawer & Ctrl+K
    ========================================================================== */
 
-import { syncModalScrollLock } from "./motion.js?v=20261229.1";
+import { syncModalScrollLock } from "./motion.js?v=20261229.2";
 
 export function initNavigation({
   selectStudioTab,

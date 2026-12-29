@@ -1,12 +1,12 @@
-import { goToSection } from "./motion.js?v=20261229.1";
+import { goToSection } from "./motion.js?v=20261229.2";
 /* ==========================================================================
    PARROT AI — School Role Views, CSV Export (#roles) & Demo Booking (#pilot)
    ========================================================================== */
 
-import { initEnquiry } from "./enquiry.js?v=20261229.1";
-import { TIER_TO_COUNT } from "../data/competencies.js?v=20261229.1";
-import { SAMPLE_REPORTS } from "../data/studio-samples.js?v=20261229.1";
-import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js?v=20261229.1";
+import { initEnquiry } from "./enquiry.js?v=20261229.2";
+import { TIER_TO_COUNT } from "../data/competencies.js?v=20261229.2";
+import { SAMPLE_REPORTS } from "../data/studio-samples.js?v=20261229.2";
+import { animatePanel, syncSlidingSegment, showToast, downloadFile, syncModalScrollLock } from "./motion.js?v=20261229.2";
 
 export function initRolesAndPilot() {
 const roleBtns = Array.from(document.querySelectorAll("[data-role]"));
