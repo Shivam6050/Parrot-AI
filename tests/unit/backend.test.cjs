@@ -46,3 +46,26 @@ test("optional details, new cohort sizes and email syntax",()=>{
    assert.equal(validateLead(lead({schoolLocation:"",curriculum:"State board",cohortSize})).location,"Not specified");
  }
 });
+
+test('Parrot Lab routes all grades into the existing receiver, with one durable receipt',async()=>{
+ const {handler,rows}=setup();
+ const data={requestId:crypto.randomUUID(),school:'Demo School',name:'Test Contact',email:'demo@example.org',website:'',grades:['Pre-primary','1–5','6–8','9–12']};
+ const call=(fields={},mode='live')=>request(handler,'/api/enquiries','POST',{...data,...fields},{'x-parrot-mode':mode});
+ assert.equal((await request(handler,'/api/enquiries')).body.mode,'live');
+ assert.equal((await call({},'preview')).status,409);
+ assert.equal((await call({grades:['Other']})).status,422);
+ assert.equal((await call({grades:[]})).status,422);
+ assert.equal((await call({name:'...'})).status,422);
+ assert.equal((await call({website:'honeypot'})).status,422);
+ assert.equal((await call({unknown:true})).status,400);
+ assert.equal(rows.size,0);
+ const saved=await call();
+ assert.equal(saved.status,201);
+ assert.deepEqual(saved.body,{ok:true,ref:refFor(data.requestId),requestId:data.requestId,preview:false});
+ assert.deepEqual((await call()).body,saved.body);
+ assert.equal(rows.size,1);
+ const submitted=JSON.stringify([...rows.values()]);
+ assert.match(submitted,/Pre-primary/);
+ assert.match(submitted,/Senior \(Grades 9–12\)/);
+ assert.equal((await call({school:'Different School'})).status,409);
+});

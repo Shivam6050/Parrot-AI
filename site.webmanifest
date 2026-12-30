@@ -1,11 +1,11 @@
 {
-  "name": "Parrot AI — School Communication Preview",
-  "short_name": "Parrot AI",
-  "description": "Explore fictional classroom responses, student reports and practice plans. Request a school demo.",
+  "name": "Parrot Lab",
+  "short_name": "Parrot Lab",
+  "description": "Classroom communication and personal practice",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4EBE0",
-  "theme_color": "#F4EBE0",
+  "background_color": "#fffdf6",
+  "theme_color": "#addbfb",
   "icons": [
     {
       "src": "/apple-touch-icon.png",

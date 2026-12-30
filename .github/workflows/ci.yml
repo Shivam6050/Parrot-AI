@@ -25,6 +25,5 @@ jobs:
         with:
           name: browser-test-results
           path: |
-            playwright-report/
-            test-results/
+            review/
           retention-days: 7

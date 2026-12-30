@@ -1,1641 +1,554 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parrot AI — School Communication Development Preview</title>
-  <meta name="description" content="Explore fictional student communication reports and practice plans. Contact Parrot AI to discuss a school demo." />
-  <meta name="keywords" content="school communication assessment, student speaking and interview skills, group discussion assessment for schools, K-12 student communication report, personalised communication improvement plan, school communication platform" />
-  <meta name="author" content="Parrot AI" />
-  <meta name="application-name" content="Parrot AI" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#F4EBE0" />
-  <link rel="canonical" href="https://parrot-ai-mu.vercel.app/" />
-
-  <!-- Open Graph / LinkedIn / WhatsApp Social Preview -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Parrot AI" />
-  <meta property="og:url" content="https://parrot-ai-mu.vercel.app/" />
-  <meta property="og:locale" content="en_GB" />
-  <meta property="og:locale:alternate" content="en_IN" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:title" content="Parrot AI — School Communication Preview · Sample Reports &amp; Practice Plans" />
-  <meta property="og:description" content="Explore fictional student communication reports and practice plans. Contact Parrot AI to discuss a school demo." />
-  <meta property="og:image" content="https://parrot-ai-mu.vercel.app/og-image.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Parrot AI — Student Communication Reports and Personal Improvement Plans for Schools" />
-
-  <!-- X / Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://parrot-ai-mu.vercel.app/" />
-  <meta name="twitter:title" content="Parrot AI — School Communication Preview · Sample Reports &amp; Practice Plans" />
-  <meta name="twitter:description" content="Explore fictional student communication reports and practice plans. Contact Parrot AI to discuss a school demo." />
-  <meta name="twitter:image" content="https://parrot-ai-mu.vercel.app/og-image.png" />
-  <meta name="twitter:image:alt" content="Parrot AI — Discover. Develop. Demonstrate." />
-
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
-
-  <!-- Schema.org Structured Data: Organization, WebSite & FAQPage -->
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://parrot-ai-mu.vercel.app/#organization",
-      "name": "Parrot AI",
-      "url": "https://parrot-ai-mu.vercel.app/",
-      "logo": "https://parrot-ai-mu.vercel.app/favicon.svg",
-      "slogan": "Discover. Develop. Demonstrate.",
-      "description": "Parrot AI school communication development project and fictional product preview.",
-      "email": "60shivam50@gmail.com"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://parrot-ai-mu.vercel.app/#website",
-      "url": "https://parrot-ai-mu.vercel.app/",
-      "name": "Parrot AI",
-      "publisher": {
-        "@id": "https://parrot-ai-mu.vercel.app/#organization"
-      },
-      "inLanguage": "en"
-    }
-  ]
-}
-  </script>
-  <link rel="stylesheet" href="css/01-tokens-and-grid.css?v=20261229.2" />
-  <link rel="stylesheet" href="css/02-header-and-typography.css?v=20261229.2" />
-  <link rel="stylesheet" href="css/03-hero-faces.css?v=20261229.2" />
-  <link rel="stylesheet" href="css/04-hero-studio.css?v=20261229.2" />
-  <link rel="stylesheet" fetchpriority="low" href="css/05-bento-showcase.css?v=20261229.2" />
-  <link rel="stylesheet" fetchpriority="low" href="css/06-orbital-loop.css?v=20261229.2" />
-  <link rel="stylesheet" fetchpriority="low" href="css/07-competency-deck.css?v=20261229.2" />
-  <link rel="stylesheet" href="css/08-sections-forms-modals.css?v=20261229.2" />
-  <link rel="stylesheet" href="css/09-responsive.css?v=20261229.2" />
-  <link rel="stylesheet" href="css/10-accessibility.css?v=20261229.2" />
-  <link rel="modulepreload" href="js/main.js?v=20261229.2" />
-  <link rel="modulepreload" href="js/ui/motion.js?v=20261229.2" />
-  <link rel="stylesheet" href="css/11-layout.css?v=20261229.2" />
-  <link rel="stylesheet" fetchpriority="low" href="css/12-report.css?v=20261229.2" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#addbfb">
+<link rel="icon" href="/assets/parrot.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<title>Parrot Lab | Communication skills for schools and individuals</title>
+<meta name="description" content="Explore a sample classroom, try a private reflection and see how Parrot Lab turns five communication skills into a personal practice plan.">
+<meta property="og:title" content="A personal path for every voice | Parrot Lab">
+<meta property="og:description" content="Explore the path from a five-skill assessment to practice, reassessment and a new plan.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/css/field.css">
+<script src="/js/classroom.js" defer></script>
+<script src="/js/lab.js" defer></script>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top" aria-label="Parrot Lab home"><span class="brand__mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" /><circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" /></svg></span><span class="brand__wordmark"><span class="brand__title">Parrot <em>Lab</em></span></span></a>
+<nav id="nav" aria-label="Main">
+<div class="menuArt" aria-hidden="true">
+ <span>Explore <em>Parrot Lab</em></span>
+ <svg viewBox="0 0 130 55" fill="none"><path d="M4 36Q60 52 79 34C96 19 70 3 68 20S105 49 129 12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/></svg>
+ <img width="820" height="640" src="/assets/macaw.svg" alt="">
+ <img class="menuHills" width="1600" height="180" src="/assets/grounds.svg" alt="">
+</div>
+<div class="destinations">
+<a href="#schools"><svg aria-hidden="true" class="routeArt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><path fill="#ffda84" stroke="none" d="M2 11h5v9H2zm15 0h5v9h-5z"/><path d="M12 6.7V2.2m0 .3h5.4l-1.3 1.6 1.3 1.5H12" stroke="#a3381d"/><path d="M1.6 20.5h20.8M7 20V10.5l5-3.8 5 3.8V20M7 11H2.5v9M17 11h4.5v9M10.6 20v-4.5h2.8V20M4.8 14.1v1.5m14.4-1.5v1.5"/><circle cx="12" cy="11.7" r="1.2"/></svg><span><span class="navTitle">For Schools</span><small>Lessons, reports and school pilots</small></span></a>
+<a href="#you"><svg aria-hidden="true" class="routeArt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><path d="M12 12c-2.4-1.6-6.1-2.4-10-2.1v9c4.2-.3 7.1.4 10 2.3 2.9-1.9 5.8-2.6 10-2.3v-9c-3.9-.3-7.6.5-10 2.1z" fill="#fffdf6"/><path d="M12 12v9m-7-8 4 .8m-4 2 4 .8m10-3.6-4 .8m4 2-4 .8"/><circle cx="12" cy="5.5" r="3.3" stroke="#8a4319" fill="#ffda84"/></svg><span><span class="navTitle">For You</span><small>Reflection and daily practice</small></span></a>
+<a href="#approach"><svg aria-hidden="true" class="routeArt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.4" fill="#fffdf6"/><path d="M12 2.7v1.7m0 15.2v1.7M2.7 12h1.7m15.2 0h1.7"/><path d="m16.6 7.4-2.7 6.5-3.8-3.8z" fill="#e05a30" stroke="#9e381d"/><path d="m7.4 16.6 2.7-6.5 3.8 3.8z" fill="#ffdc88"/></svg><span><span class="navTitle">Our Approach</span><small>How communication works</small></span></a>
+</div>
+<div class="shortcuts"><a href="#classroom">Classroom</a><a href="#how">Growth loop</a></div></nav>
+<a class="btn" href="#contact" data-request>Request a demo <svg aria-hidden="true" class="ic up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button class="toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu" hidden><svg aria-hidden="true" class="ic menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg aria-hidden="true" class="ic close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div></header>
+<div class="menuShade" aria-hidden="true" hidden></div>
+<main id="main">
+<div id="home" data-view>
 
-  <!-- Precision Architectural Sticky Header -->
-  <header class="site-header" id="siteHeader">
-    <div class="container site-header__inner">
-      <!-- Left Column: Brand Lockup -->
-      <div class="header-brand-slot">
-        <a href="#top" class="brand" aria-label="Parrot AI Home">
-          <span class="brand__mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
-              <circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
-            </svg>
-          </span>
-          <span class="brand__wordmark">
-            <span class="brand__title">Parrot AI</span>
-          </span>
-        </a>
-      </div>
-
-      <!-- Center Column: Buyer-Psychology Navigation Dock (WHY -> WHAT -> HOW -> SKILLS -> ROI) -->
-      <nav class="nav-dock" id="primaryNav" aria-label="Primary navigation">
-        <div class="nav-dock__track" id="navDockTrack">
-          <span class="nav-pill-hover" id="navHoverPill" aria-hidden="true"></span>
-          <span class="nav-pill-active" id="navActivePill" aria-hidden="true"></span>
-
-          <a href="#workspace" class="site-nav__link" data-nav-target="workspace">
-            <span>Preview</span>
-          </a>
-          <a href="#solution" class="site-nav__link" data-nav-target="solution">
-            <span>Activities</span>
-          </a>
-          <a href="#how-it-works" class="site-nav__link" data-nav-target="how-it-works">
-            <span>How it works</span>
-          </a>
-          <a href="#competencies" class="site-nav__link" data-nav-target="competencies">
-            <span>Core skills</span>
-          </a>
-          <a href="#roles" class="site-nav__link" data-nav-target="roles">
-            <span>For schools</span>
-          </a>
-          <a href="#faq" class="site-nav__link site-nav__link--drawer-only" data-nav-target="faq">
-            <span>FAQ</span>
-          </a>
-        </div>
-
-        <!-- Mobile Drawer Footer Actions -->
-        <div class="nav-drawer-footer">
-          <button type="button" class="btn btn--light btn--sm btn--block" id="drawerSandboxBtn">
-            Visual Preview
-          </button>
-          <a href="#pilot" class="btn btn--dark btn--sm btn--block" id="drawerPilotLink">
-            Request a demo →
-          </a>
-        </div>
-      </nav>
-
-      <!-- Right Column: Quick Jump, Primary CTA & Mobile Toggle -->
-      <div class="header-actions">
-        <button type="button" class="motion-toggle btn btn--light btn--sm" id="motionToggle" aria-pressed="false">Pause motion</button>
-<button type="button" class="cmd-trigger" id="openCmdBtn" aria-label="Open quick jump command menu">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <kbd id="cmdShortcutBadge">Ctrl K</kbd>
-        </button>
-
-        <a href="#pilot" class="btn btn--dark btn--sm header-cta-btn">
-          <span class="header-cta-full">Request a demo</span>
-          <span class="header-cta-short">Request demo</span>
-          <span class="btn__icon-shift" aria-hidden="true">→</span>
-        </a>
-
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
-          <span class="hamburger-bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-          <span class="mobile-menu-btn__label" id="mobileMenuLabel">Menu</span>
-        </button>
+<section aria-label="Introduction" class="sky">
+  <div class="wrap hero">
+    <div class="intro">
+      <div class="signature"><svg viewBox="0 0 33 20" width="33" height="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 9v2M7 6v8M12 2v16M17 5v10M22 7v6M27 4v12M32 9v2"/></svg>Communication practice</div>
+      <h1>A personal path<br><em>for every voice.</em></h1>
+      <p>Parrot Lab assesses five communication skills and builds a practice plan for each student. We update the plan after every assessment.</p>
+      <div class="actions">
+        <a class="btn" href="#classroom"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7Q6 2 8.3 3.4L21 11Q22.5 12 21 13L8.3 20.6Q6 22 6 19.3Z"/></svg>Try the classroom</a>
+        <button data-sample class="link" hidden>View Ira’s report <svg aria-hidden="true" class="ic up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
       </div>
     </div>
-    <div class="scroll-progress" id="scrollProgressBar" aria-hidden="true"></div>
-  </header>
-  <div class="nav-scrim" id="navScrim" hidden aria-hidden="true"></div>
-
-  <main id="main-content">
-    <!-- ====================================================================
-         SECTION 1 — HERO + VISUAL MULTIMODAL ACTIVITY STUDIO
-         ==================================================================== -->
-    <section class="hero grid-shell" id="top" aria-labelledby="heroHeading">
-      <div class="container hero__container">
-        <!-- First-Screen Conversational Frame: Two Continuous-Line Human Profiles on Each Side Across All Devices -->
-        <div class="hero__stage-duet">
-          <!-- LEFT PROFILE: Communicator A -->
-          <figure class="comm-figure comm-figure--left" aria-hidden="true">
-            <div class="comm-figure__canvas">
-              <svg class="comm-face-svg" viewBox="0 0 218 266" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="faceInkLeft" x1="34" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#161412" stop-opacity="0.16" />
-                    <stop offset="28%" stop-color="#161412" stop-opacity="0.88" />
-                    <stop offset="55%" stop-color="#161412" stop-opacity="1" />
-                    <stop offset="100%" stop-color="#161412" stop-opacity="1" />
-                  </linearGradient>
-                  <linearGradient id="neckInkLeft" x1="0" y1="208" x2="0" y2="256" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#342F2A" stop-opacity="0.85" />
-                    <stop offset="100%" stop-color="#342F2A" stop-opacity="0.14" />
-                  </linearGradient>
-                </defs>
-
-                <g class="comm-head-group">
-                  <path
-                    class="comm-line comm-line--profile"
-                    stroke="url(#faceInkLeft)"
-                    d="M 36 46 C 58 33, 88 33, 108 48 C 119 57, 123 72, 123 88 C 123 96, 119 101, 120 107 C 126 118, 138 129, 143 138 C 146 144, 137 149, 126 149 C 125 154, 131 158, 133 162 C 134 166, 127 168, 120 169"
-                  />
-                  <path class="comm-line comm-line--detail" d="M 97 88 C 106 85, 114 86, 119 90" />
-                  <path class="comm-line comm-line--detail" d="M 101 100 C 107 97, 113 98, 117 101" />
-                  <path class="comm-line comm-line--detail-soft" d="M 104 103 C 109 105, 113 104, 116 102" />
-                  <path class="comm-line comm-line--ear" d="M 67 110 C 57 106, 52 119, 56 135 C 59 145, 66 148, 71 142" />
-                  <path class="comm-line comm-line--detail-soft" d="M 62 121 C 59 127, 60 133, 65 136" />
-                  <path class="comm-mouth-aperture" d="M 120 169 Q 126 172 131 171" />
-
-                  <g class="comm-jaw-group">
-                    <path
-                      class="comm-line comm-line--profile"
-                      stroke="url(#faceInkLeft)"
-                      d="M 120 169 C 127 170, 132 173, 131 178 C 130 182, 124 184, 125 190 C 127 196, 129 202, 122 208 C 113 214, 88 208, 64 190"
-                    />
-                  </g>
-
-                  <path class="comm-line comm-line--neck" stroke="url(#neckInkLeft)" d="M 94 208 C 87 224, 88 240, 98 254" />
-
-                  <g class="comm-listen-group">
-                    <circle class="comm-listen-ring comm-listen-ring--1" cx="62" cy="128" r="13" />
-                    <circle class="comm-listen-ring comm-listen-ring--2" cx="62" cy="128" r="20" />
-                  </g>
-                </g>
-
-                <g class="comm-waves-group">
-                  <path class="comm-wave comm-wave--1" d="M 147 160 C 153 165, 153 175, 147 180" />
-                  <path class="comm-wave comm-wave--2" d="M 158 154 C 166 162, 166 178, 158 186" />
-                  <path class="comm-wave comm-wave--3" d="M 169 148 C 179 159, 179 181, 169 192" />
-                  <path class="comm-wave comm-wave--4" d="M 180 142 C 192 156, 192 184, 180 198" />
-                  <path class="comm-wave comm-wave--5" d="M 191 136 C 205 153, 205 187, 191 204" />
-                  <path class="comm-wave comm-wave--6" d="M 202 130 C 218 150, 218 190, 202 210" />
-                </g>
-              </svg>
-            </div>
-
-            <figcaption class="comm-status-pill">
-              <span class="comm-status-dot"></span>
-              <span class="comm-status-stack">
-                <span class="comm-role-text comm-role-text--speak">Speaking</span>
-                <span class="comm-role-text comm-role-text--listen">Listening</span>
-              </span>
-            </figcaption>
-          </figure>
-
-          <!-- CENTER HERO HEADLINE & ACTIONS -->
-          <div class="hero__intro" data-reveal>
-            <div class="hero__pill">
-              <span class="hero__pill-badge">School preview</span>
-              <span class="hero__pill-sub-full">Grades 1–12</span>
-              <span class="hero__pill-sub-compact">Grades 1–12</span>
-            </div>
-
-            <h1 class="h-hero" id="heroHeading">Help every student<br>find <span class="serif-italic-accent">their voice.</span></h1>
-<p class="subcopy">See how a classroom conversation can become a personal practice plan. Explore a fictional student report with strengths and next steps.</p>
-<div class="hero__actions">
-              <a href="#pilot" class="btn btn--dark">
-                <span>Request a demo</span>
-                <span class="btn__icon-shift" aria-hidden="true">→</span>
-              </a>
-              <button type="button" class="btn btn--light" id="heroReport">
-                <span>View sample report</span>
-                <span aria-hidden="true">↗</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- RIGHT PROFILE: Communicator B -->
-          <figure class="comm-figure comm-figure--right" aria-hidden="true">
-            <div class="comm-figure__canvas">
-              <svg class="comm-face-svg" viewBox="0 0 218 266" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="faceInkRight" x1="34" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#161412" stop-opacity="0.16" />
-                    <stop offset="28%" stop-color="#161412" stop-opacity="0.88" />
-                    <stop offset="55%" stop-color="#161412" stop-opacity="1" />
-                    <stop offset="100%" stop-color="#161412" stop-opacity="1" />
-                  </linearGradient>
-                  <linearGradient id="neckInkRight" x1="0" y1="208" x2="0" y2="256" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#342F2A" stop-opacity="0.85" />
-                    <stop offset="100%" stop-color="#342F2A" stop-opacity="0.14" />
-                  </linearGradient>
-                </defs>
-
-                <g transform="translate(218, 0) scale(-1, 1)">
-                  <g class="comm-head-group">
-                    <path
-                      class="comm-line comm-line--profile"
-                      stroke="url(#faceInkRight)"
-                      d="M 36 46 C 58 33, 88 33, 108 48 C 119 57, 123 72, 123 88 C 123 96, 119 101, 120 107 C 126 118, 138 129, 143 138 C 146 144, 137 149, 126 149 C 125 154, 131 158, 133 162 C 134 166, 127 168, 120 169"
-                    />
-                    <path class="comm-line comm-line--detail" d="M 97 88 C 106 85, 114 86, 119 90" />
-                    <path class="comm-line comm-line--detail" d="M 101 100 C 107 97, 113 98, 117 101" />
-                    <path class="comm-line comm-line--detail-soft" d="M 104 103 C 109 105, 113 104, 116 102" />
-                    <path class="comm-line comm-line--ear" d="M 67 110 C 57 106, 52 119, 56 135 C 59 145, 66 148, 71 142" />
-                    <path class="comm-line comm-line--detail-soft" d="M 62 121 C 59 127, 60 133, 65 136" />
-                    <path class="comm-mouth-aperture" d="M 120 169 Q 126 172 131 171" />
-
-                    <g class="comm-jaw-group">
-                      <path
-                        class="comm-line comm-line--profile"
-                        stroke="url(#faceInkRight)"
-                        d="M 120 169 C 127 170, 132 173, 131 178 C 130 182, 124 184, 125 190 C 127 196, 129 202, 122 208 C 113 214, 88 208, 64 190"
-                      />
-                    </g>
-
-                    <path class="comm-line comm-line--neck" stroke="url(#neckInkRight)" d="M 94 208 C 87 224, 88 240, 98 254" />
-
-                    <g class="comm-listen-group">
-                      <circle class="comm-listen-ring comm-listen-ring--1" cx="62" cy="128" r="13" />
-                      <circle class="comm-listen-ring comm-listen-ring--2" cx="62" cy="128" r="20" />
-                    </g>
-                  </g>
-
-                  <g class="comm-waves-group">
-                    <path class="comm-wave comm-wave--1" d="M 147 160 C 153 165, 153 175, 147 180" />
-                    <path class="comm-wave comm-wave--2" d="M 158 154 C 166 162, 166 178, 158 186" />
-                    <path class="comm-wave comm-wave--3" d="M 169 148 C 179 159, 179 181, 169 192" />
-                    <path class="comm-wave comm-wave--4" d="M 180 142 C 192 156, 192 184, 180 198" />
-                    <path class="comm-wave comm-wave--5" d="M 191 136 C 205 153, 205 187, 191 204" />
-                    <path class="comm-wave comm-wave--6" d="M 202 130 C 218 150, 218 190, 202 210" />
-                  </g>
-                </g>
-              </svg>
-            </div>
-
-            <figcaption class="comm-status-pill">
-              <span class="comm-status-dot"></span>
-              <span class="comm-status-stack">
-                <span class="comm-role-text comm-role-text--speak">Speaking</span>
-                <span class="comm-role-text comm-role-text--listen">Listening</span>
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- Visual Multimodal Activity Studio: Switch Between Real Student Activities -->
-        <div class="hero-stage-perspective" data-reveal style="--delay: 90ms;">
-          <div class="studio-shell" id="workspace" aria-label="Interactive Parrot AI Activity and Personal Report Preview">
-
-            <div class="studio-toolbar">
-              <span class="studio-toolbar__label">
-                <span class="studio-toolbar__dot" aria-hidden="true"></span>
-                <span>Fictional classroom example</span>
-              </span>
-
-              <div class="sliding-seg studio-tabs" role="tablist" aria-label="Select student communication activity format" data-sliding-seg>
-                <span class="sliding-pill-bg" aria-hidden="true"></span>
-                <button type="button" class="studio-tab" role="tab" aria-selected="true" data-studio-tab="speaking">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-                  <span>Topic Speaking</span>
-                </button>
-                <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="interview">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                  <span>1-on-1 Interview</span>
-                </button>
-                <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="gd">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  <span>Group Discussion</span>
-                </button>
-                <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="reading">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-                  <span>Reading &amp; Writing</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Two-Card Visual Flow: 01 Student Activity -> 02 Skill Report & Personal Improvement Plan -->
-            <div class="studio-flow" id="studioFlowGrid">
-              <!-- STEP 01 CARD: Multi-Format Student Activity -->
-              <section class="studio-card" aria-label="Step 1: Student communication activity">
-                <div class="studio-card__head">
-                  <div class="studio-step-pill">
-                    <span class="studio-step-pill__num">01</span>
-                    <span id="studioInputHeading">Speaking on a Topic</span>
-                  </div>
-                  <span class="studio-meta-tag" id="studioStudentBadge">Grade 8 · Maya L. · Fictional response</span>
-                </div>
-
-                <div class="studio-card__body">
-                  <div class="studio-prompt">
-                    <span class="studio-prompt__label" id="studioTaskLabel">Prompt · 60-Second Topic Talk</span>
-                    <p class="studio-prompt__text" id="studioPromptText">
-                      “If you could redesign one space in your school, what would you change and why?”
-                    </p>
-                  </div>
-
-                  <blockquote class="studio-quote" id="studioQuoteHtml">
-                    <span class="quote-ts">[00:04]</span> “I’d turn our empty courtyard into a reading garden. <mark>First, fresh air helps students focus,</mark> and <span class="quote-ts">[00:29]</span> <mark>two classes could share it daily</mark>—though I rushed my ending.”
-                  </blockquote>
-
-                  <div class="studio-audio-strip">
-                    <button type="button" class="studio-play-btn" id="studioTraceBtn">
-                      <span id="studioTraceIcon" aria-hidden="true">▶</span>
-                      <span id="studioTraceLabel">Read aloud</span>
-                    </button>
-                    <div class="studio-mini-wave" id="studioMiniWave" aria-hidden="true"></div>
-                    <span class="studio-duration" id="studioDuration">0:54</span>
-                  </div>
-                </div>
-              </section>
-
-              <!-- CENTER FLOW BRIDGE -->
-              <div class="studio-bridge" aria-hidden="true">
-                <div class="studio-bridge__circle">
-                  <svg class="studio-bridge__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </div>
-              </div>
-
-              <!-- STEP 02 CARD: Visual Core Skill Report & 3-Step Personal Improvement Plan -->
-              <section class="studio-card studio-card--outcome" id="studioOutcomeCard" aria-label="Step 2: Personalised skill report and improvement plan" aria-live="polite">
-                <div class="studio-card__head">
-                  <div class="studio-step-pill">
-                    <span class="studio-step-pill__num">02</span>
-                    <span>Personal Report &amp; Plan</span>
-                  </div>
-                  <span class="tier-badge" id="studioTierBadge" data-tier="Proficient">Proficient</span>
-                </div>
-
-                <div class="studio-outcome-header">
-                  <div>
-                    <span class="studio-prompt__label">Core Skill Breakdown</span>
-                    <h2 class="studio-comp-title" id="studioCompTitle">Topic Speaking Example</h2>
-                    <span class="studio-focus-tag" id="studioFocusSkillBadge" hidden></span>
-                  </div>
-                  <div class="studio-meter-wrap">
-                    <div class="studio-meter" id="studioTierDots" aria-hidden="true">
-                      <span class="studio-meter__dot is-on"></span>
-                      <span class="studio-meter__dot is-on"></span>
-                      <span class="studio-meter__dot is-on"></span>
-                      <span class="studio-meter__dot"></span>
-                    </div>
-                    <span class="studio-meter-caption" id="studioTierCaption">Level 3 of 4</span>
-                  </div>
-                </div>
-
-                <div class="studio-insight-list">
-                  <!-- 6 Visual Core Skill Parameter Bars (SSR Pre-Rendered to Prevent Above-the-Fold CLS) -->
-                  <details class="studio-details" id="studioLevels"><summary>Explore skill levels</summary>
-                  <div class="studio-submeters" id="studioSkillsBars" aria-label="Core communication skill parameters">
-                    <div class="studio-submeter" data-skill-tier="Proficient">
-                      <div class="studio-submeter__meta"><span>Confidence</span><span>Proficient</span></div>
-                      <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 84%;"></span></div>
-                    </div>
-                    <div class="studio-submeter" data-skill-tier="Proficient">
-                      <div class="studio-submeter__meta"><span>Fluency</span><span>Proficient</span></div>
-                      <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 82%;"></span></div>
-                    </div>
-                    <div class="studio-submeter is-focus-skill" data-skill-tier="Developing">
-                      <div class="studio-submeter__meta"><span>Thinking</span><span>Developing</span></div>
-                      <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 58%;"></span></div>
-                    </div>
-                    <div class="studio-submeter" data-skill-tier="Advanced">
-                      <div class="studio-submeter__meta"><span>Expression</span><span>Advanced</span></div>
-                      <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 90%;"></span></div>
-                    </div>
-                    <div class="studio-submeter" data-skill-tier="Proficient">
-                      <div class="studio-submeter__meta"><span>Articulation</span><span>Proficient</span></div>
-                      <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 78%;"></span></div>
-                    </div>
-                    <div class="studio-submeter" data-skill-tier="Proficient">
-                      <div class="studio-submeter__meta"><span>Listening</span><span>Proficient</span></div>
-                      <div class="studio-submeter__track"><span class="studio-submeter__fill" style="width: 80%;"></span></div>
-                    </div>
-                  </div>
-
-                  <!-- Strength & Focus Visual Summary Pills -->
-                  </details>
-                  <div class="studio-summary-pills">
-                    <div class="studio-pill studio-pill--strength" id="studioStrengthPill">Strength · Confident, expressive opening</div>
-                    <div class="studio-pill studio-pill--gap" id="studioGapPill">Focus Area · Pacing the closing point</div>
-                  </div>
-
-                  <!-- Numbered 3-Step Personalised Improvement Plan -->
-                  <div class="studio-plan-box">
-                    <strong class="studio-plan-box__title">Personalised Improvement Plan</strong>
-                    <ol class="studio-plan-steps" id="studioPlanSteps">
-                      <li class="studio-plan-step"><span class="studio-plan-step__num">01</span><span>Jot a 3-word outline (Opening → Reason → Wrap-up) before speaking</span></li>
-                      <li class="studio-plan-step"><span class="studio-plan-step__num">02</span><span>Practice two 60-second topic talks with a calm 10-second ending</span></li>
-                      <li class="studio-plan-step"><span class="studio-plan-step__num">03</span><span>Reassess on an unseen school topic in the next cycle</span></li>
-                    </ol>
-                  </div>
-                </div>
-
-                <div class="studio-signoff-bar">
-                  <span class="studio-signoff-status" id="studioApproveStatus">
-                    Fictional example · No student work is submitted
-                  </span>
-                  <div class="studio-signoff-actions">
-                    <button type="button" class="btn btn--light btn--sm" id="openSampleReportStudioBtn">
-                      Sample Report ↗
-                    </button>
-                    <details class="studio-details" id="reviewDemo"><summary>Try teacher review</summary>
-                    <button type="button" class="btn btn--dark btn--sm" id="studioApproveBtn">
-                      Try demo approval
-                    </button></details>
-                  </div>
-                </div>
-              </section>
-            </div>
-          </div>
-        </div>
-
-        <!-- Quiet School Curriculum Strip -->
-        <div class="standards-strip" data-reveal style="--delay: 140ms;" aria-label="Example curricula">
-          <span class="standards-strip__kicker">Example School Curricula</span>
-          <ul class="standards-strip__list">
-            <li>CBSE &amp; ICSE</li>
-            <li>British National · GCSE &amp; A-Level</li>
-            <li>IB (PYP · MYP · DP)</li>
-            <li>Cambridge (CAIE)</li>
-            <li>US K–12 &amp; AP</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
-
-    <!-- ====================================================================
-         SECTION 2 — THE PROBLEM ("WHY SCHOOLS NEED THIS")
-         Visual-first buyer-pain cards with minimal, crisp copy.
-         ==================================================================== -->
-    <section class="section section--tint grid-shell" id="why-parrot" aria-labelledby="whyHeading">
-      <div class="container">
-        <div class="section-head-split" data-reveal>
-          <div>
-            <span class="section-tag"><span class="section-tag__num">01</span><span>Why Schools Need This</span></span>
-            <h2 class="h-section h-section--serif" id="whyHeading">
-              Exam marks do not tell the whole communication story.
-            </h2>
-          </div>
-          <p class="subcopy">
-            Most schools spot hesitant speakers too late—during interviews, vivas, and stage events.
-          </p>
-        </div>
-
-        <div class="problem-grid">
-          <!-- Problem 01: High Marks, Hesitant Speakers -->
-          <article class="elevated-card problem-card" data-reveal style="--delay: 40ms;">
-            <div class="problem-svg-stage" aria-hidden="true">
-              <svg class="problem-svg" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Exam Sheet (94% A+) -->
-                <rect x="18" y="16" width="94" height="88" rx="10" fill="#FAF5EE" stroke="#C9B7A1" stroke-width="1.5" />
-                <text x="32" y="42" fill="#181615" font-family="Inter, sans-serif" font-size="18" font-weight="700">94%</text>
-                <rect x="76" y="27" width="24" height="17" rx="5" fill="#F4E4E7" stroke="#7D1D32" stroke-width="1" />
-                <text x="88" y="39" text-anchor="middle" fill="#7D1D32" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">A+</text>
-                <line x1="32" y1="58" x2="96" y2="58" stroke="#D8C7B2" stroke-width="2" stroke-linecap="round" />
-                <line x1="32" y1="71" x2="84" y2="71" stroke="#D8C7B2" stroke-width="2" stroke-linecap="round" />
-                <text x="32" y="90" fill="#6F665E" font-family="JetBrains Mono, monospace" font-size="8">WRITTEN EXAM</text>
-
-                <!-- VS Connector -->
-                <line x1="122" y1="60" x2="152" y2="60" stroke="#7D1D32" stroke-width="1.6" stroke-dasharray="3 3" />
-
-                <!-- Stalled Speech Bubble -->
-                <g class="prob-hesitate-bubble">
-                  <rect x="160" y="22" width="102" height="62" rx="12" fill="#F4E4E7" stroke="#7D1D32" stroke-width="1.5" />
-                  <path d="M 178 84 L 172 97 L 190 84" fill="#F4E4E7" stroke="#7D1D32" stroke-width="1.5" stroke-linejoin="round" />
-                  <text x="211" y="51" text-anchor="middle" fill="#7D1D32" font-family="Inter, sans-serif" font-size="13" font-weight="700">“Um… wait…”</text>
-                  <text x="211" y="69" text-anchor="middle" fill="#5E1424" font-family="JetBrains Mono, monospace" font-size="8">INTERVIEW / GD</text>
-                </g>
-              </svg>
-            </div>
-            <div>
-              <span class="problem-card__num">01 · Hidden Gap</span>
-              <h3 class="problem-card__title">High marks, hesitant speakers</h3>
-              <p class="problem-card__desc">
-                A student can write a strong answer yet struggle to explain it aloud.
-              </p>
-            </div>
-          </article>
-
-          <!-- Problem 02: 1 Teacher, 40+ Students -->
-          <article class="elevated-card problem-card" data-reveal style="--delay: 100ms;">
-            <div class="problem-svg-stage" aria-hidden="true">
-              <svg class="problem-svg" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Period Clock -->
-                <circle cx="52" cy="53" r="28" fill="#FAF5EE" stroke="#181615" stroke-width="1.6" />
-                <path d="M 52 53 L 52 34 M 52 53 L 66 59" stroke="#7D1D32" stroke-width="2.1" stroke-linecap="round" />
-                <text x="52" y="100" text-anchor="middle" fill="#685E53" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="600">40-MIN PERIOD</text>
-
-                <!-- True 40-Student Classroom Matrix (8 x 5 = 40 Desks: 3 Speak, 37 Unheard) -->
-                <g transform="translate(110, 17)">
-                  <!-- Row 1 (3 Active Speakers + 5 Unheard) -->
-                  <circle class="prob-speak-dot" style="--sd:0s" cx="10" cy="8" r="4.6" fill="#7D1D32" />
-                  <circle class="prob-speak-dot" style="--sd:0.35s" cx="28" cy="8" r="4.6" fill="#7D1D32" />
-                  <circle class="prob-speak-dot" style="--sd:0.7s" cx="46" cy="8" r="4.6" fill="#7D1D32" />
-                  <circle cx="64" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="82" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="100" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="118" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="136" cy="8" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <!-- Row 2 (8 Unheard) -->
-                  <circle cx="10" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="28" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="46" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="64" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="82" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="100" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="118" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="136" cy="22" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <!-- Row 3 (8 Unheard) -->
-                  <circle cx="10" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="28" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="46" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="64" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="82" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="100" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="118" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="136" cy="36" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <!-- Row 4 (8 Unheard) -->
-                  <circle cx="10" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="28" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="46" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="64" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="82" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="100" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="118" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="136" cy="50" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <!-- Row 5 (8 Unheard) -->
-                  <circle cx="10" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="28" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="46" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="64" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="82" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="100" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="118" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-                  <circle cx="136" cy="64" r="4.4" fill="#E6D9C8" stroke="#C9B7A1" />
-
-                  <text x="73" y="83" text-anchor="middle" fill="#7D1D32" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700">3 SPEAK · 37 UNHEARD</text>
-                </g>
-              </svg>
-            </div>
-            <div>
-              <span class="problem-card__num">02 · Classroom Reality</span>
-              <h3 class="problem-card__title">1 teacher, 40+ students</h3>
-              <p class="problem-card__desc">
-                How can a teacher hear from quieter students in a busy classroom?
-              </p>
-            </div>
-          </article>
-
-          <!-- Problem 03: No Visible Proof for Parents -->
-          <article class="elevated-card problem-card" data-reveal style="--delay: 160ms;">
-            <div class="problem-svg-stage" aria-hidden="true">
-              <svg class="problem-svg" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="18" y="16" width="244" height="88" rx="12" fill="#FAF5EE" stroke="#C9B7A1" stroke-width="1.5" />
-                <text x="34" y="38" fill="#685E53" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600">TERM REPORT CARD</text>
-                <rect x="192" y="26" width="54" height="16" rx="5" fill="#EDE0D0" />
-                <text x="219" y="37" text-anchor="middle" fill="#685E53" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="600">NO PLAN</text>
-
-                <rect x="34" y="48" width="212" height="42" rx="8" fill="#F4E4E7" stroke="#7D1D32" stroke-width="1.25" stroke-dasharray="4 3" />
-                <text x="46" y="63" fill="#7D1D32" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700">COMMUNICATION REMARK</text>
-                <text x="46" y="80" fill="#181615" font-family="Inter, sans-serif" font-size="11" font-weight="650">“Good — needs practice.”</text>
-
-                <circle class="prob-question-halo" cx="226" cy="69" r="11" stroke="#7D1D32" stroke-width="1.4" />
-                <circle cx="226" cy="69" r="10.5" fill="#7D1D32" />
-                <text x="226" y="73" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">?</text>
-              </svg>
-            </div>
-            <div>
-              <span class="problem-card__num">03 · Parent Expectation</span>
-              <h3 class="problem-card__title">Feedback families can use</h3>
-              <p class="problem-card__desc">
-                A short practice task gives families something specific to try at home.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
-
-    <!-- ====================================================================
-         SECTION 3 — THE SOLUTION ("WHAT PARROT AI DOES")
-         4 Interactive Visual Bento Tiles showing Input -> Personal Plan -> Teacher Speed -> Growth.
-         ==================================================================== -->
-    <section class="section grid-shell" id="solution" data-widget="activities" aria-labelledby="solutionHeading">
-      <div class="container">
-        <div class="section-head-split" data-reveal>
-          <div>
-            <span class="section-tag"><span class="section-tag__num">02</span><span>What Parrot AI Does</span></span>
-            <h2 class="h-section" id="solutionHeading">
-              From a classroom activity to a practice plan.
-            </h2>
-          </div>
-          <p class="subcopy">
-            Explore how activities, skill profiles, and practice plans could fit together in a future school platform.
-          </p>
-        </div>
-
-        <div class="bento-showcase">
-          <!-- Bento Card 1 (Span 5): 4 Real Student Activity Formats -->
-          <article class="elevated-card bento-tile bento-5" data-reveal style="--delay: 40ms;">
-            <div>
-              <span class="bento-tile__eyebrow">01 · Multiple Activity Inputs</span>
-              <h3 class="bento-tile__title">Four ways to explore communication</h3>
-              <p class="bento-tile__desc">
-                Choose an activity to see its example response and feedback in the preview above.
-              </p>
-            </div>
-            <div class="bento-well">
-              <div class="activity-visual-grid">
-                <button type="button" class="activity-visual-tile" data-jump-activity="speaking">
-                  <span class="activity-visual-tile__icon" aria-hidden="true">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
-                  </span>
-                  <div class="activity-visual-tile__meta">
-                    <strong>Topic Speaking</strong>
-                    <span>60s structured speech</span>
-                  </div>
-                  <span class="activity-visual-tile__jump" aria-hidden="true">↑</span>
-                </button>
-
-                <button type="button" class="activity-visual-tile" data-jump-activity="interview">
-                  <span class="activity-visual-tile__icon" aria-hidden="true">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                  </span>
-                  <div class="activity-visual-tile__meta">
-                    <strong>1-on-1 Interviews</strong>
-                    <span>Guided Q&amp;A prompts</span>
-                  </div>
-                  <span class="activity-visual-tile__jump" aria-hidden="true">↑</span>
-                </button>
-
-                <button type="button" class="activity-visual-tile" data-jump-activity="gd">
-                  <span class="activity-visual-tile__icon" aria-hidden="true">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  </span>
-                  <div class="activity-visual-tile__meta">
-                    <strong>Group Discussion</strong>
-                    <span>3–5 peer turn-taking</span>
-                  </div>
-                  <span class="activity-visual-tile__jump" aria-hidden="true">↑</span>
-                </button>
-
-                <button type="button" class="activity-visual-tile" data-jump-activity="reading">
-                  <span class="activity-visual-tile__icon" aria-hidden="true">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-                  </span>
-                  <div class="activity-visual-tile__meta">
-                    <strong>Reading &amp; Writing</strong>
-                    <span>Fluency &amp; clear text</span>
-                  </div>
-                  <span class="activity-visual-tile__jump" aria-hidden="true">↑</span>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Bento Card 2 (Span 7): Different Struggle -> Different Personal Plan -->
-          <article class="elevated-card bento-tile bento-7" data-reveal style="--delay: 90ms;">
-            <div>
-              <span class="bento-tile__eyebrow">02 · Personalised Improvement Plan</span>
-              <h3 class="bento-tile__title">Practice for a specific challenge</h3>
-              <p class="bento-tile__desc">
-                Select a challenge to see how the personal plan adapts.
-              </p>
-            </div>
-            <div class="bento-well">
-              <div class="branch-selector" role="group" aria-label="Select student communication challenge">
-                <button type="button" class="branch-btn" aria-pressed="true" data-branch="sequence">
-                  Freezes in Interviews
-                </button>
-                <button type="button" class="branch-btn" aria-pressed="false" data-branch="counter">
-                  Ideas Jump Out of Order
-                </button>
-                <button type="button" class="branch-btn" aria-pressed="false" data-branch="register">
-                  Quiet in Group Discussions
-                </button>
-              </div>
-              <div class="branch-output" id="branchOutputBox" aria-live="polite">
-                <strong style="color: var(--brand); font-size: 0.76rem;">Plan · Freezes in Interviews</strong>
-                <span>01 · Practice: 30s calm prep + guided 1-on-1 Q&amp;A.</span>
-                <span>02 · Next Check: 3-question mock interview.</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Bento Card 3 (Span 5): 45-Second Teacher Review Queue -->
-          <article class="elevated-card bento-tile bento-5" data-reveal style="--delay: 140ms;">
-            <div>
-              <span class="bento-tile__eyebrow">03 · Teacher-Friendly Speed</span>
-              <h3 class="bento-tile__title">Explore an example review</h3>
-              <p class="bento-tile__desc">
-                Fictional quotes illustrate how a review could work.
-              </p>
-            </div>
-            <div class="bento-well approval-stack-stage">
-              <div class="stacked-draft-card" id="bentoDraftCard" aria-live="polite">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                  <strong style="font-size: 0.82rem;" id="bentoDraftStudent">Grade 8 · Aarav M. (Topic Speaking)</strong>
-                  <span class="tier-badge" id="bentoDraftTier" data-tier="Developing">Developing</span>
-                </div>
-                <p style="margin: 0 0 0.6rem; font-size: 0.78rem; color: var(--ink-500);" id="bentoDraftNote">
-                  “Confident voice — needs 3-step idea order.”
-                </p>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <span style="font-family: var(--font-mono); font-size: 0.69rem; color: var(--ink-400);" id="bentoDraftCounter">Queue 1 of 3</span>
-                  <button type="button" class="btn btn--light btn--sm" id="cycleDraftStackBtn" style="padding: 0.28rem 0.62rem; font-size: 0.74rem;">
-                    Next fictional example →
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Bento Card 4 (Span 7): Visible Term-by-Term Growth Curve -->
-          <article class="elevated-card bento-tile bento-7" data-reveal style="--delay: 180ms;">
-            <div>
-              <span class="bento-tile__eyebrow">04 · Growth across terms</span>
-              <h3 class="bento-tile__title">A fictional year of progress</h3>
-              <p class="bento-tile__desc">
-                Click any term milestone to inspect progress.
-              </p>
-            </div>
-            <div class="bento-well">
-              <div class="spark-term-strip" role="group" aria-label="Select term milestone">
-                <button type="button" class="spark-term-btn" data-spark-btn="0" aria-pressed="false">Term 1</button>
-                <button type="button" class="spark-term-btn" data-spark-btn="1" aria-pressed="false">Term 2</button>
-                <button type="button" class="spark-term-btn" data-spark-btn="2" aria-pressed="true">Term 3</button>
-                <button type="button" class="spark-term-btn" data-spark-btn="3" aria-pressed="false">Term 4</button>
-              </div>
-              <svg class="sparkline-svg" viewBox="0 0 460 92" aria-label="Interactive four-term student growth curve">
-                <defs>
-                  <linearGradient id="sparkArea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#7D1D32" stop-opacity="0.22" />
-                    <stop offset="100%" stop-color="#7D1D32" stop-opacity="0.0" />
-                  </linearGradient>
-                </defs>
-                <line x1="24" y1="74" x2="436" y2="74" stroke="#D8C7B2" stroke-dasharray="3 3" />
-                <line x1="24" y1="46" x2="436" y2="46" stroke="#D8C7B2" stroke-dasharray="3 3" />
-                <line x1="24" y1="18" x2="436" y2="18" stroke="#D8C7B2" stroke-dasharray="3 3" />
-                <path d="M 36 70 C 110 68, 130 50, 170 48 C 225 45, 260 28, 305 26 C 355 24, 390 16, 426 15 L 426 84 L 36 84 Z" fill="url(#sparkArea)" />
-                <path d="M 36 70 C 110 68, 130 50, 170 48 C 225 45, 260 28, 305 26 C 355 24, 390 16, 426 15" fill="none" stroke="#7D1D32" stroke-width="2.4" stroke-linecap="round" />
-                <circle class="spark-node" data-spark="0" tabindex="0" role="button" aria-label="Term 1 milestone: Emerging" cx="36" cy="70" r="6" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
-                <circle class="spark-node" data-spark="1" tabindex="0" role="button" aria-label="Term 2 milestone: Developing" cx="170" cy="48" r="6" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
-                <circle class="spark-node is-active" data-spark="2" tabindex="0" role="button" aria-label="Term 3 milestone: Proficient" cx="305" cy="26" r="7.2" fill="#7D1D32" stroke="#FAF5EE" stroke-width="2" />
-                <circle class="spark-node" data-spark="3" tabindex="0" role="button" aria-label="Term 4 milestone: Advanced" cx="426" cy="15" r="6" fill="#FAF5EE" stroke="#7D1D32" stroke-width="2.2" />
-              </svg>
-              <div class="sparkline-detail" id="sparklineDetailBox" aria-live="polite">
-                <span><strong>Term 3</strong> · Confident in 1-on-1 interviews</span>
-                <span class="tier-badge" data-tier="Proficient">Proficient</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 4 — HOW IT WORKS (5-STEP CONTINUOUS ORBITAL LOOP)
-         ==================================================================== -->
-    <div class="dark-chapter-wrap">
-      <section class="section-orbital" id="how-it-works" data-widget="loop" aria-labelledby="howItWorksHeading">
-        <div class="container">
-          <div class="section-head-split orbital-head" data-reveal>
-            <div>
-              <span class="section-tag"><span class="section-tag__num">03</span><span>How it works</span></span>
-              <h2 class="h-section h-section--flush" id="howItWorksHeading">
-                Five simple steps, <span class="serif-italic-on-dark">one continuous</span> growth loop.
-              </h2><p class="static-summary">Students try an activity, review feedback, practise a specific skill, try again and track progress with a teacher.</p>
-            </div>
-            <p class="subcopy">
-              Choose a step on the loop or flip through the cards to see a classroom example.
-            </p>
-          </div>
-
-          <div class="orbital-split">
-            <!-- Left Column: 5 Physical Stacked Designer Cards + Loop Controls -->
-            <div class="orbital-deck-col" data-reveal style="--delay: 50ms;">
-              <div class="designer-deck-stack orbital-deck-stack" id="orbitalDeckStack" aria-live="polite" aria-atomic="true">
-                <!-- All 5 physical designer process cards + animated line-art diagrams injected by js/ui/orbital-loop.js -->
-              </div>
-
-              <div class="orbital-controls">
-                <button type="button" class="orbital-round-btn" id="orbitalPrevBtn" aria-label="Previous process step">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-                </button>
-                <button type="button" class="orbital-round-btn" id="orbitalNextBtn" aria-label="Next process step">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </button>
-                <span class="orbital-counter" id="orbitalStepCount" aria-label="Process step">01 / 05</span>
-
-                <button type="button" class="orbital-autoplay-btn" id="orbitalAutoBtn" aria-pressed="false">
-                  <span id="orbitalAutoIcon">▶</span>
-                  <span id="orbitalAutoLabel">Auto-Flow</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Right Column: 5-Node Continuous Circular Loop Diagram -->
-            <div class="orbital-wheel" id="orbitalWheelStage" data-reveal style="--delay: 100ms;">
-              <svg class="orbital-track-svg" viewBox="0 0 400 400" aria-hidden="true">
-                <circle class="orbital-base-ring" cx="200" cy="200" r="153" />
-                <circle class="orbital-progress-arc" id="orbitalProgressArc" cx="200" cy="200" r="153" pathLength="100" stroke-dasharray="100" stroke-dashoffset="94" transform="rotate(-90 200 200)" />
-                <circle class="orbital-pulse-trace" id="orbitalPulseTrace" cx="200" cy="200" r="153" pathLength="100" />
-                <g stroke="#DF8699" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
-                  <path transform="rotate(36 200 200)" d="M195 41l7 6-7 6" />
-                  <path transform="rotate(108 200 200)" d="M195 41l7 6-7 6" />
-                  <path transform="rotate(180 200 200)" d="M195 41l7 6-7 6" />
-                  <path transform="rotate(252 200 200)" d="M195 41l7 6-7 6" />
-                  <path transform="rotate(324 200 200)" d="M195 41l7 6-7 6" />
-                </g>
-              </svg>
-
-              <div class="orbital-dial" id="orbitalDial" aria-hidden="true">
-                <span class="orbital-dial__tip"></span>
-              </div>
-
-              <div class="orbital-hub" aria-hidden="true">
-                <span class="orbital-hub__mark">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
-                    <circle cx="11.2" cy="8.5" r="1.2" fill="currentColor" stroke="none" />
-                  </svg>
-                </span>
-                <span class="orbital-hub__label">Continuous<br />Growth Loop</span>
-                <span class="orbital-hub__active-tag" id="orbitalHubActiveTag">01 · ACTIVITIES</span>
-              </div>
-
-              <div id="orbitalNodesContainer" role="tablist" aria-label="Five-process continuous development loop"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ====================================================================
-         SECTION 5 — 8 CORE COMMUNICATION SKILLS STACKED DESIGNER CARD DECK
-         ==================================================================== -->
-    <section class="section grid-shell" id="competencies" data-widget="skills" aria-labelledby="competenciesHeading">
-      <div class="container">
-        <div class="filter-toolbar" data-reveal>
-          <div>
-            <span class="section-tag"><span class="section-tag__num">04</span><span>8 Core Skill Parameters</span></span>
-            <h2 class="h-section h-section--flush" id="competenciesHeading">
-              Eight clear skills behind every confident communicator.
-            </h2><p class="static-summary">Explore confidence, fluency, thinking, expression, articulation, listening, group discussion and writing through classroom examples. Email us below for a walkthrough.</p>
-          </div>
-
-          <div class="sliding-seg" role="tablist" aria-label="Filter sample activities by grade level" data-sliding-seg>
-            <span class="sliding-pill-bg" aria-hidden="true"></span>
-            <button type="button" class="seg-pill" role="tab" aria-selected="true" id="grade-filter-all" aria-controls="designerDeckStack" data-matrix="all">All Grades</button>
-            <button type="button" class="seg-pill" role="tab" aria-selected="false" id="grade-filter-primary" aria-controls="designerDeckStack" data-matrix="primary">Primary (1–5)</button>
-            <button type="button" class="seg-pill" role="tab" aria-selected="false" id="grade-filter-middle" aria-controls="designerDeckStack" data-matrix="middle">Middle (6–8)</button>
-            <button type="button" class="seg-pill" role="tab" aria-selected="false" id="grade-filter-senior" aria-controls="designerDeckStack" data-matrix="senior">Senior (9–12)</button>
-          </div>
-        </div>
-
-        <div class="deck-library" data-reveal style="--delay: 70ms;">
-          <!-- Left Column: All 8 Core Skill Headings -->
-          <div class="deck-headings-col">
-            <div class="deck-headings" id="deckHeadingList" role="tablist" aria-label="Select a core communication skill card"></div>
-          </div>
-
-          <!-- Right Column: All 8 Designer Cards Stacked in 3D -->
-          <div class="deck-stage-col">
-            <div class="deck-mobile-picker">
-              <label for="deckMobileSelect">Choose a core communication skill</label>
-              <select id="deckMobileSelect" class="select btn--block"></select>
-            </div>
-
-            <div class="designer-deck-stack" id="designerDeckStack" role="tabpanel" aria-label="Communication skill example" aria-live="polite" aria-atomic="true">
-              <!-- All 8 physical designer cards stacked in 3D space by js/ui/competency-deck.js -->
-            </div>
-
-            <div class="deck-browse-bar">
-              <button type="button" class="deck-nav-btn" id="deckPrevBtn" aria-label="Previous core skill card">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-              </button>
-              <span class="deck-index-label" id="deckIndexCounter">01 of 08</span>
-              <button type="button" class="deck-nav-btn" id="deckNextBtn" aria-label="Next core skill card">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="deck-principle-banner" data-reveal style="--delay: 120ms;">
-          <span style="color: var(--brand); font-weight: 700;">✓</span>
-          <span><strong>Fairness goal:</strong> Future assessments should focus on relevant evidence and be validated for fairness. This preview does not assess students.</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
-
-    <!-- ====================================================================
-         SECTION 6 — WHY SCHOOLS INVEST (BUYER ROI FOR PRINCIPALS, TEACHERS & PARENTS)
-         ==================================================================== -->
-    <section class="section section--tint grid-shell" id="roles" aria-labelledby="rolesHeading">
-      <div class="container">
-        <div class="filter-toolbar" data-reveal>
-          <div>
-            <span class="section-tag"><span class="section-tag__num">05</span><span>For schools</span></span>
-            <h2 class="h-section h-section--flush" id="rolesHeading">
-              Clear value for principals, teachers, and parents.
-            </h2>
-          </div>
-
-          <div class="sliding-seg" role="tablist" aria-label="Select school stakeholder view" data-sliding-seg>
-            <span class="sliding-pill-bg" aria-hidden="true"></span>
-            <button type="button" class="seg-pill" role="tab" aria-selected="true" data-role="leader" id="rtab-leader" aria-controls="rpanel-leader">
-              <span class="role-lbl-full">Principals &amp; Owners</span>
-              <span class="role-lbl-short">Principals</span>
-            </button>
-            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-role="teacher" id="rtab-teacher" aria-controls="rpanel-teacher">Teachers</button>
-            <button type="button" class="seg-pill" role="tab" aria-selected="false" data-role="student" id="rtab-student" aria-controls="rpanel-student">
-              <span class="role-lbl-full">Students &amp; Parents</span>
-              <span class="role-lbl-short">Parents</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="elevated-card" data-reveal style="--delay: 70ms;">
-          <!-- Principal / School Owner View (Default Active — Buyer-First Psychology) -->
-          <div class="role-panel" id="rpanel-leader" role="tabpanel" aria-labelledby="rtab-leader">
-            <div class="role-grid">
-              <div>
-                <h3 class="h-section h-section--role">Explore progress across grade groups.</h3>
-                <p class="subcopy subcopy--compact">
-                  Use this fictional example to see what a school leader could discuss with teachers.
-                </p>
-                <ul class="clean-list">
-                  <li><span class="check-icon">✓</span><span>Individual skill report for every child</span></li>
-                  <li><span class="check-icon">✓</span><span>Fictional Grades 1–12 dashboard preview</span></li>
-                  <li><span class="check-icon">✓</span><span>Illustrative review workflow for educators</span></li>
-                </ul>
-                <div class="role-actions">
-                  <a href="#pilot" class="btn btn--dark btn--sm">
-                    <span>Request a demo</span>
-                    <span class="btn__icon-shift" aria-hidden="true">→</span>
-                  </a>
-                  <button type="button" class="btn btn--light btn--sm" id="openSampleReportLeaderBtn">
-                    Sample Report ↗
-                  </button>
-                  <button type="button" class="btn btn--light btn--sm" id="downloadCohortCsvBtn">
-                    Download sample CSV
-                  </button>
-                </div>
-              </div>
-              <div class="stage-visual-mock">
-                <div class="kpi-strip">
-                  <div class="kpi-tile">
-                    <span class="kpi-tile__num">4 Formats</span>
-                    <span class="kpi-tile__lbl">Speak · Interview · GD · Text</span>
-                  </div>
-                  <div class="kpi-tile">
-                    <span class="kpi-tile__num">8 Skills</span>
-                    <span class="kpi-tile__lbl">Core Skill Parameters</span>
-                  </div>
-                  <div class="kpi-tile">
-                    <span class="kpi-tile__num">Preview</span>
-                    <span class="kpi-tile__lbl">Example Review</span>
-                  </div>
-                </div>
-                <div class="workflow-mock-head" style="margin-bottom: 0.55rem;">
-                  <span class="sidebar-label" style="margin: 0;">Illustrative Grade Progression · Sample School</span>
-                  <div class="workflow-legend" aria-label="Skill level color legend">
-                    <span><i class="legend-dot sb-em"></i>Emerging</span>
-                    <span><i class="legend-dot sb-dev"></i>Developing</span>
-                    <span><i class="legend-dot sb-prof"></i>Proficient</span>
-                    <span><i class="legend-dot sb-adv"></i>Advanced</span>
-                  </div>
-                </div>
-                <div class="cohort-bars">
-                  <div class="cohort-bar-row">
-                    <span>Primary (1–5)</span>
-                    <div class="stacked-bar">
-                      <span class="sb-em" style="width: 20%"></span>
-                      <span class="sb-dev" style="width: 42%"></span>
-                      <span class="sb-prof" style="width: 30%"></span>
-                      <span class="sb-adv" style="width: 8%"></span>
-                    </div>
-                    <span class="cohort-bar-stat">38% Prof+</span>
-                  </div>
-                  <div class="cohort-bar-row">
-                    <span>Middle (6–8)</span>
-                    <div class="stacked-bar">
-                      <span class="sb-em" style="width: 14%"></span>
-                      <span class="sb-dev" style="width: 38%"></span>
-                      <span class="sb-prof" style="width: 36%"></span>
-                      <span class="sb-adv" style="width: 12%"></span>
-                    </div>
-                    <span class="cohort-bar-stat">48% Prof+</span>
-                  </div>
-                  <div class="cohort-bar-row">
-                    <span>Senior (9–12)</span>
-                    <div class="stacked-bar">
-                      <span class="sb-em" style="width: 9%"></span>
-                      <span class="sb-dev" style="width: 31%"></span>
-                      <span class="sb-prof" style="width: 42%"></span>
-                      <span class="sb-adv" style="width: 18%"></span>
-                    </div>
-                    <span class="cohort-bar-stat">60% Prof+</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Teacher View -->
-          <div class="role-panel" id="rpanel-teacher" role="tabpanel" aria-labelledby="rtab-teacher" hidden>
-            <div class="role-grid">
-              <div>
-                <h3 class="h-section h-section--role">Explore a proposed teacher review workflow.</h3>
-                <p class="subcopy subcopy--compact">
-                  This fictional preview does not measure teacher review time.
-                </p>
-                <ul class="clean-list">
-                  <li><span class="check-icon">✓</span><span>Exact student quotes beside every rating</span></li>
-                  <li><span class="check-icon">✓</span><span>Auto-grouped class focus areas</span></li>
-                  <li><span class="check-icon">✓</span><span>1-click edit or approval</span></li>
-                </ul>
-              </div>
-              <div class="stage-visual-mock">
-                <div class="workflow-mock-head">
-                  <span class="sidebar-label" style="margin: 0;">Grade 8B · Class Focus Groups</span>
-                  <span class="workflow-mock-tag">Sample Class</span>
-                </div>
-                <div class="workflow-cluster-list">
-                  <div class="workflow-cluster-card">
-                    <span class="workflow-cluster-key">A</span>
-                    <div class="workflow-cluster-meta">
-                      <strong>Idea Ordering in Topic Talks</strong>
-                      <span>Plan: 3-step Main Point → Reason → Example</span>
-                    </div>
-                    <span class="tier-badge" data-tier="Developing">9 Students</span>
-                  </div>
-                  <div class="workflow-cluster-card">
-                    <span class="workflow-cluster-key workflow-cluster-key--indigo">B</span>
-                    <div class="workflow-cluster-meta">
-                      <strong>1-on-1 Interview Confidence</strong>
-                      <span>Plan: Guided follow-up Q&amp;A practice</span>
-                    </div>
-                    <span class="tier-badge" data-tier="Proficient">14 Students</span>
-                  </div>
-                  <div class="workflow-cluster-card">
-                    <span class="workflow-cluster-key workflow-cluster-key--warn">!</span>
-                    <div class="workflow-cluster-meta">
-                      <strong>Recording Too Short (&lt;20s)</strong>
-                      <span>No unfair low score · Calm retry sent</span>
-                    </div>
-                    <span class="tier-badge" data-tier="Insufficient Evidence">2 Retries</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Student & Parent View -->
-          <div class="role-panel" id="rpanel-student" role="tabpanel" aria-labelledby="rtab-student" hidden>
-            <div class="role-grid">
-              <div>
-                <h3 class="h-section h-section--role">A practice task families can try together.</h3>
-                <p class="subcopy subcopy--compact">
-                  An illustrative, private practice concept without public leaderboards.
-                </p>
-                <ul class="clean-list">
-                  <li><span class="check-icon">✓</span><span>30-second quiet prep before speaking</span></li>
-                  <li><span class="check-icon">✓</span><span>Short steps matched to their exact gap</span></li>
-                  <li><span class="check-icon">✓</span><span>No noisy games or public class rankings</span></li>
-                </ul>
-              </div>
-              <div class="stage-visual-mock">
-                <div class="workflow-mock-head">
-                  <span class="sidebar-label" style="margin: 0;">Student Guided Practice · Grade 8</span>
-                  <span class="workflow-mock-tag">Calm · Private</span>
-                </div>
-                <div class="workflow-student-card">
-                  <p class="workflow-student-prompt">
-                    “Should schools have one outdoor project day each month? Think for 30 seconds, then share your view in 60 seconds.”
-                  </p>
-                  <div class="workflow-scaffold-box">
-                    <strong class="workflow-scaffold-title">Your 3-Step Speaking Helper</strong>
-                    <div class="workflow-scaffold-step"><span>01</span><span>Start with your clear opinion in one sentence.</span></div>
-                    <div class="workflow-scaffold-step"><span>02</span><span>Give two reasons using <em>“First…”</em> and <em>“Also…”</em></span></div>
-                    <div class="workflow-scaffold-step"><span>03</span><span>End with one real school example.</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
-
-    <!-- ====================================================================
-         SECTION 6B — VISUAL COMPARISON MATRIX
-         Short, scannable 4-7 word cells with crisp ✓ / ✕ indicators.
-         ==================================================================== -->
-    <section class="section grid-shell" id="comparison" aria-labelledby="comparisonHeading"><div class="container">
-<div class="section-head-split"><div><span class="section-tag">Product availability</span>
-<h2 id="comparisonHeading" class="h-section">What can schools try today?</h2></div>
-<p class="subcopy">Parrot AI is developing tools for classroom communication. The student examples here are fictional.</p></div>
-<div class="scope-pair">
-<article class="elevated-card"><h3>In this preview</h3><p>Switch activities, explore eight skills, read a sample report and see what a student could practise next.</p><button type="button" class="btn btn--light" id="seeReport">View sample report ↗</button></article>
-<article class="elevated-card"><h3>Before classroom use</h3><p>Live assessments, real student records and teacher approvals require validation, school agreements and privacy safeguards.</p><a class="btn btn--light" href="#safeguards">Read about student safety ↓</a></article>
-</div></div></section>
-
-    <!-- ====================================================================
-         SECTION 7 — FAIRNESS & STUDENT PRIVACY (Dark Espresso Plate)
-         ==================================================================== -->
-    <div class="dark-chapter-wrap">
-      <section class="section section-dark" id="safeguards" aria-labelledby="safeguardsHeading">
-        <div class="container">
-          <div class="section-head-split" data-reveal>
-            <div>
-              <span class="section-tag"><span class="section-tag__num">07</span><span>Fairness &amp; Student Safety</span></span>
-              <h2 class="h-section" id="safeguardsHeading">
-                Designing for fair, evidence-based communication support.
-              </h2>
-            </div>
-            <p class="subcopy">
-              This public preview uses fictional examples and accepts adult school enquiries only.
-            </p>
-          </div>
-
-          <div class="safeguard-layout">
-            <div class="dark-ledger" data-reveal style="--delay: 50ms;">
-              <div class="dark-ledger__head">
-                <h3>Assessment Design Goals</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-on-dark-muted);">Future Product Principles</span>
-              </div>
-              <div class="dark-ledger__cols">
-                <div class="dark-ledger__col">
-                  <h4 class="dark-col-title dark-col-title--scored">✓ Skills the proposed workflow explores</h4>
-                  <ul class="dark-list">
-                    <li><span>✓</span><span>Confidence &amp; smooth speaking flow</span></li>
-                    <li><span>✓</span><span>Clear thinking, order &amp; examples</span></li>
-                    <li><span>✓</span><span>Listening &amp; 1-on-1 interview answers</span></li>
-                    <li><span>✓</span><span>Respectful group discussion turns</span></li>
-                    <li><span>✓</span><span>Expressive reading &amp; clear writing</span></li>
-                  </ul>
-                </div>
-                <div class="dark-ledger__col">
-                  <h4 class="dark-col-title dark-col-title--excluded">× Excluded from the proposed design</h4>
-                  <ul class="dark-list" style="color: var(--ink-on-dark-muted);">
-                    <li><span>×</span><span>Regional or native accent</span></li>
-                    <li><span>×</span><span>Shyness or quiet personality</span></li>
-                    <li><span>×</span><span>Voice loudness alone</span></li>
-                    <li><span>×</span><span>Camera face or eye-contact tracking</span></li>
-                    <li><span>×</span><span>Psychological labels or public rankings</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="dark-cards" data-reveal style="--delay: 110ms;">
-              <div class="dark-card">
-                <h3>Adult School Enquiries</h3>
-                <p>This public site collects adult school enquiries only. It does not accept student data.</p>
-              </div>
-              <div class="dark-card">
-                <h3>Fictional Preview Data</h3>
-                <p>No student recordings or writing are collected by this public preview.</p>
-              </div>
-              <div class="dark-card">
-                <h3>Example Review Workflow</h3>
-                <p>Explore a simulated review. No teacher identity or real report approval is recorded.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ====================================================================
-         SECTION 7B — SHORT PLAIN-ENGLISH FAQ
-         ==================================================================== -->
-    <section class="section grid-shell" id="faq" aria-labelledby="faqHeading">
-      <div class="container faq-grid">
-        <div data-reveal>
-          <span class="section-tag"><span class="section-tag__num">08</span><span>Quick FAQ</span></span>
-          <h2 class="h-section" id="faqHeading">
-            Questions from schools
-          </h2>
-          <p class="subcopy" style="font-size: 0.94rem;">
-            Activities, teacher time, and child privacy.
-          </p>
-        </div>
-
-        <div class="faq-list" data-reveal style="--delay: 70ms;">
-          <details class="faq-item"><summary class="faq-q"><span>What happens after I request a demo?</span><span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-a">The Parrot AI team will use your work email to discuss your school’s goals and arrange a time.</div></details>
-          <details class="faq-item"><summary class="faq-q"><span>What would a school pilot cost?</span><span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-a">Pricing and pilot terms are still open for discussion. You can ask about your grade groups and the size of your school during a demo.</div></details>
-          <details class="faq-item">
-            <summary class="faq-q">
-              <span>How is Parrot AI different from English grammar or pronunciation apps?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </summary>
-            <div class="faq-a">
-              Parrot AI is developing a school communication workflow across speaking, interviews, group discussions, and reading. This website shows fictional examples, not a live assessment service.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-q">
-              <span>What activities do students actually complete?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </summary>
-            <div class="faq-a">
-              The fictional examples illustrate topic speaking, guided interviews, small-group discussions, and reading or short writing. No student work can be submitted on this website.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-q">
-              <span>How much extra work does this add for teachers?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </summary>
-            <div class="faq-a">
-              The preview illustrates a review workflow with example quotes and plans. Actual teacher time and assessment reliability have not been established by this demonstration.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-q">
-              <span>How is student voice and personal data protected?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </summary>
-            <div class="faq-a">
-              This preview uses fictional student examples and does not accept student work. Adult school enquiries are handled as described in the privacy notice.
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-divider" aria-hidden="true"><div class="grid-divider__marks"></div></div>
-
-    <!-- ====================================================================
-         SECTION 8 — BOOK A SCHOOL DEMO
-         ==================================================================== -->
-    <section class="section section--tint grid-shell" id="pilot" aria-labelledby="pilotHeading">
-      <div class="container pilot-layout">
-        <div data-reveal>
-          <span class="section-tag"><span class="section-tag__num">09</span><span>School demo</span></span>
-          <h2 class="h-section h-section--serif" id="pilotHeading">
-            What we can explore together
-          </h2>
-          <p class="subcopy" style="font-size: 0.95rem;">
-            Bring a question about your classroom. We’ll walk through an example for your grades.
-          </p>
-
-          <ol class="pilot-steps">
-            <li class="elevated-card pilot-step-card">
-              <span class="pilot-step-card__wk">Student Activities</span>
-              <h3>Speaking, Interviews, GD &amp; Reading</h3>
-              <p>Age-matched tasks for your selected grades.</p>
-            </li>
-            <li class="elevated-card pilot-step-card">
-              <span class="pilot-step-card__wk">Report &amp; Personal Plan</span>
-              <h3>8 Core Skills &amp; Example Review</h3>
-              <p>How fictional response examples illustrate possible practice plans.</p>
-            </li>
-            <li class="elevated-card pilot-step-card">
-              <span class="pilot-step-card__wk">Rollout &amp; Partnership</span>
-              <h3>Principal View, Child Privacy &amp; Pricing</h3>
-              <p>Discuss possible partnerships and the work needed before student use.</p>
-            </li>
-          </ol>
-        </div>
-
-        <div class="form-shell" data-reveal style="--delay: 80ms;">
-          <div class="form-shell__top">
-            <div>
-              <h3 style="margin: 0 0 0.22rem; font-size: 1.24rem; font-weight: 650;">Request a demo</h3>
-              <p style="margin: 0; font-size: 0.84rem; color: var(--ink-500);">We’ll email you to arrange a time. For adult school staff only.</p>
-            </div>
-
-          </div>
-
-          <form id="pilotForm" method="post" action="/api/pilots" novalidate>
-
-
-            <fieldset id="pilotFields" disabled>
-              <legend class="sr-only">School enquiry details</legend>
-            <div class="hp-trap" aria-hidden="true">
-              <label for="schoolWebsiteTrap">Leave this field empty</label>
-              <input type="text" id="schoolWebsiteTrap" name="website" tabindex="-1" autocomplete="off" />
-            </div>
-            <div class="form-grid">
-              <div class="field field--full">
-                <label for="schoolName">School or trust name *</label>
-                <input class="input" type="text" id="schoolName" name="schoolName" maxlength="140" autocomplete="organization" aria-describedby="err-schoolName" required placeholder="e.g. Oakridge School" />
-                <span class="field-err" id="err-schoolName" aria-live="polite"></span>
-              </div>
-
-
-
-              <div class="field">
-                <label for="contactName">Your name *</label>
-                <input class="input" type="text" id="contactName" name="contactName" maxlength="120" autocomplete="name" aria-describedby="err-contactName" required placeholder="e.g. Meera Nair" />
-                <span class="field-err" id="err-contactName" aria-live="polite"></span>
-              </div>
-
-              <div class="field">
-                <label for="contactEmail">Work email *</label>
-                <input class="input" type="email" id="contactEmail" name="contactEmail" maxlength="254" autocomplete="email" aria-describedby="err-contactEmail" required placeholder="principal@school.edu" />
-                <span class="field-err" id="err-contactEmail" aria-live="polite"></span>
-              </div>
-
-              <div class="field field--full">
-                <span class="field__label" id="divGroupLabel">Grades of interest *</span>
-                <div id="divisions" class="check-group" role="group" aria-labelledby="divGroupLabel" aria-describedby="err-divisions">
-                  <label class="check-chip">
-                    <input type="checkbox" name="divisions" value="Primary (Grades 1–5)" />
-                    <span>Primary (1–5)</span>
-                  </label>
-                  <label class="check-chip">
-                    <input type="checkbox" name="divisions" value="Middle (Grades 6–8)" />
-                    <span>Middle (6–8)</span>
-                  </label>
-                  <label class="check-chip">
-                    <input type="checkbox" name="divisions" value="Senior (Grades 9–12)" />
-                    <span>Senior (9–12)</span>
-                  </label>
-                </div>
-                <span class="field-err" id="err-divisions" aria-live="polite"></span>
-              </div>
-
-
-
-              <details class="moreFields"><summary>More about your school (optional)</summary><div class="form-grid"><div class="field">
-                <label for="schoolLocation">City and country</label>
-                <input class="input" type="text" id="schoolLocation" name="schoolLocation" maxlength="120" autocomplete="address-level2" aria-describedby="err-schoolLocation" placeholder="e.g. Mumbai, India" />
-                <span class="field-err" id="err-schoolLocation" aria-live="polite"></span>
-              </div><div class="field">
-                <label for="curriculum">School Board / Curriculum</label>
-                <select class="select" id="curriculum" name="curriculum" aria-describedby="err-curriculum"><option value="Not specified">Select if known</option><option>State board</option><option>Other</option>
-                  <option value="CBSE / ICSE">CBSE / ICSE</option>
-                  <option value="British National / GCSE / A-Level">British National / GCSE / A-Level</option>
-                  <option value="International Baccalaureate (IB)">International Baccalaureate (IB)</option>
-                  <option value="Cambridge International (CAIE)">Cambridge International (CAIE)</option>
-                  <option value="US K–12 / AP">US K–12 / AP</option>
-                </select><span class="field-err" id="err-curriculum" aria-live="polite"></span>
-              </div>
-
-              <div class="field">
-                <label for="cohortSize">Students in pilot</label>
-                <select class="select" id="cohortSize" name="cohortSize"><option value="Not specified">Select if known</option><option>Under 30</option><option>30–59</option><option>60–149</option><option>150–399</option><option>400 or more</option></select><span class="field-err" id="err-cohortSize" aria-live="polite"></span>
-              </div>
-
-              <div class="field field--full">
-                <label for="pilotGoals">What would you like to improve first? (Optional)</label>
-                <textarea class="textarea" id="pilotGoals" name="pilotGoals" maxlength="1000" aria-describedby="err-pilotGoals" rows="2" placeholder="Describe your school goals without including student personal information."></textarea><span class="field-err" id="err-pilotGoals" aria-live="polite"></span>
-              </div></div></details><div class="privacy-note">Please leave out student names, recordings and personal details.</div>
-            </div>
-
-            <div class="pilot-submit-row">
-              <button type="submit" class="btn btn--dark" id="submitPilotBtn">
-                <span>Request a demo</span>
-                <span class="btn__icon-shift" aria-hidden="true">→</span>
-              </button>
-              <span class="pilot-submit-status" id="pilotSubmitStatus" aria-live="polite"></span>
-            </div>
-
-            </fieldset>
-            <button type="button" class="btn btn--light btn--sm" id="retryConfig" hidden>Retry connection</button>
-            <p class="form-fallback-note enquiry-contact">For enquiries or privacy requests, email <a data-contact-email href="mailto:60shivam50@gmail.com">60shivam50@gmail.com</a>. Read our <a href="/privacy.html">privacy notice</a>.</p><p id="previewCaption" class="preview-caption" hidden>Local preview only. This form does not send or save your details.</p>
-          </form>
-
-          <!-- Server-Persisted Confirmation Receipt -->
-          <div class="receipt-card" id="pilotReceiptBox" hidden aria-live="polite">
-            <div class="receipt-head">
-              <span class="tier-badge" data-tier="Proficient" id="receiptRefBadge">Enquiry receipt</span>
-              <span class="receipt-time" id="receiptTime"></span>
-            </div>
-            <pre class="receipt-pre" id="receiptBriefText" tabindex="0" aria-label="Enquiry summary"></pre>
-            <div class="receipt-actions">
-              <button type="button" class="btn btn--dark btn--sm" id="copyReceiptBtn">Copy Summary</button>
-              <button type="button" class="btn btn--light btn--sm" id="downloadReceiptBtn">Download (.TXT)</button>
-              <a href="mailto:" class="btn btn--light btn--sm" id="emailReceiptLink">Share via Email ↗</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Quick Jump Command Palette (Ctrl+K) -->
-  <div class="modal-backdrop" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="Quick navigation">
-    <div class="modal-card">
-      <div class="cmd-header">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-400)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-        <input type="text" class="cmd-input" id="cmdInput" role="combobox" aria-controls="cmdResults" aria-autocomplete="list" aria-expanded="true" aria-label="Search site navigation" placeholder="Jump to activities, 8 skills, sample report, or demo..." autocomplete="off" />
-        <button type="button" class="btn btn--light btn--sm" id="closeCmdBtn">Esc</button>
-      </div>
-      <ul class="cmd-results" id="cmdResults" role="listbox" aria-label="Matching destinations"></ul>
+    <div class="flight" aria-hidden="true">
+      <svg class="trail" viewBox="0 0 900 700" fill="none">
+        <path d="M1075 310C878 325 796 511 630 546S390 503 428 456C487 384 550 618 272 605C135 599 122 514 45 531" stroke="#fff" stroke-width="3" stroke-dasharray="11 11" stroke-linecap="round"/>
+      </svg>
+      <img class="macaw" src="/assets/macaw.svg" width="820" height="640" alt="" fetchpriority="high">
+      <svg class="call" viewBox="0 0 60 58" fill="none"><path d="M41 15 35 0 29 2 39 16ZM26 28 4 17 1 23 24 31ZM25 41 8 49 12 55 27 44Z" fill="currentColor"/></svg>
     </div>
   </div>
-
-  <!-- Interactive Sample Student Communication Report Modal (Primary / Middle / Senior) -->
-  <div class="modal-backdrop report-modal-backdrop" id="sampleReportModal" hidden role="dialog" aria-modal="true" aria-label="Fictional student communication report">
-    <article class="folio">
-      <header class="folio-toolbar">
-        <div class="folio-brand"><span class="brand__mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
-              <circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
-            </svg>
-          </span> <span>Sample report</span></div>
-        <div class="sliding-seg" role="tablist" aria-label="Select sample student grade report" data-sliding-seg>
-          <span class="sliding-pill-bg" aria-hidden="true"></span>
-          <button type="button" class="seg-pill" role="tab" aria-selected="false" data-report-grade="primary">Grade 5</button>
-          <button type="button" class="seg-pill" role="tab" aria-selected="true" data-report-grade="middle">Grade 8</button>
-          <button type="button" class="seg-pill" role="tab" aria-selected="false" data-report-grade="senior">Grade 11</button>
-        </div>
-        <button type="button" id="closeSampleReportBtn" aria-label="Close sample report"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 5.5l13 13m0-13l-13 13"/></svg></button>
-      </header>
-      <div class="folio-content" id="sampleReportCardBody" tabindex="0" role="tabpanel">
-        <div class="folio-identity">
-          <svg viewBox="0 0 780 148" class="folio-wave" preserveAspectRatio="none" fill="none" stroke="#f4ce97" stroke-width=".65" aria-hidden="true"><path d="M -6 136.0 C 165 184.0 245 2.0 394 86.0 S 594 -56.0 786 27.0"/><path d="M -6 138.3 C 165 181.3 245 9.2 394 87.6 S 594 -50.1 786 23.7"/><path d="M -6 140.6 C 165 178.7 245 16.4 394 89.1 S 594 -44.1 786 20.3"/><path d="M -6 142.9 C 165 176.0 245 23.6 394 90.7 S 594 -38.2 786 17.0"/><path d="M -6 145.2 C 165 173.3 245 30.7 394 92.2 S 594 -32.3 786 13.7"/><path d="M -6 147.5 C 165 170.7 245 37.9 394 93.8 S 594 -26.4 786 10.3"/><path d="M -6 149.8 C 165 168.0 245 45.1 394 95.3 S 594 -20.4 786 7.0"/><path d="M -6 152.1 C 165 165.3 245 52.3 394 96.9 S 594 -14.5 786 3.7"/><path d="M -6 154.4 C 165 162.7 245 59.5 394 98.4 S 594 -8.6 786 0.3"/><path d="M -6 156.7 C 165 160.0 245 66.7 394 100.0 S 594 -2.7 786 -3.0"/><path d="M -6 159.0 C 165 157.3 245 73.9 394 101.6 S 594 3.3 786 -6.3"/><path d="M -6 161.3 C 165 154.7 245 81.0 394 103.1 S 594 9.2 786 -9.7"/><path d="M -6 163.6 C 165 152.0 245 88.2 394 104.7 S 594 15.1 786 -13.0"/><path d="M -6 165.9 C 165 149.3 245 95.4 394 106.2 S 594 21.0 786 -16.3"/><path d="M -6 168.1 C 165 146.7 245 102.6 394 107.8 S 594 27.0 786 -19.7"/><path d="M -6 170.4 C 165 144.0 245 109.8 394 109.3 S 594 32.9 786 -23.0"/><path d="M -6 172.7 C 165 141.3 245 117.0 394 110.9 S 594 38.8 786 -26.3"/><path d="M -6 175.0 C 165 138.7 245 124.1 394 112.4 S 594 44.7 786 -29.7"/><path d="M -6 177.3 C 165 136.0 245 131.3 394 114.0 S 594 50.7 786 -33.0"/><path d="M -6 179.6 C 165 133.3 245 138.5 394 115.6 S 594 56.6 786 -36.3"/><path d="M -6 181.9 C 165 130.7 245 145.7 394 117.1 S 594 62.5 786 -39.7"/><path d="M -6 184.2 C 165 128.0 245 152.9 394 118.7 S 594 68.4 786 -43.0"/><path d="M -6 186.5 C 165 125.3 245 160.1 394 120.2 S 594 74.4 786 -46.3"/><path d="M -6 188.8 C 165 122.7 245 167.3 394 121.8 S 594 80.3 786 -49.7"/><path d="M -6 191.1 C 165 120.0 245 174.4 394 123.3 S 594 86.2 786 -53.0"/><path d="M -6 193.4 C 165 117.3 245 181.6 394 124.9 S 594 92.1 786 -56.3"/><path d="M -6 195.7 C 165 114.7 245 188.8 394 126.4 S 594 98.1 786 -59.7"/><path d="M -6 198.0 C 165 112.0 245 196.0 394 128.0 S 594 104.0 786 -63.0"/></svg>
-          <div>
-            <h2 id="reportStudentName"></h2>
-            <p id="reportGradeMeta"></p>
-          </div>
-          <div class="folio-level">
-            <div id="reportOverallTier"></div>
-            <div class="folio-scale" id="reportLevelCaption"><i></i><i></i><i></i><i></i></div>
-            <p id="reportGrowthBadge"></p>
-          </div>
-        </div>
-        <div class="folio-paper">
-          <div class="folio-insights">
-            <section><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M11.5 2c.9 6.6 2.9 8.6 9.5 9.5-6.6.9-8.6 2.9-9.5 9.5-.9-6.6-2.9-8.6-9.5-9.5C8.6 10.6 10.6 8.6 11.5 2Z"/><path d="M19.5 1.5v5m-2.5-2.5h5"/></svg>Strength</h3><p id="reportStrengthText"></p></section>
-            <section><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Next focus</h3><p id="reportFocusText"></p></section>
-          </div>
-          <section class="folio-plan">
-            <h3>Practice plan</h3>
-            <ol id="reportPlanList"></ol>
-          </section>
-          <details>
-            <summary>Skill breakdown</summary>
-            <div id="reportSkillsGrid"></div>
-          </details>
-          <details>
-            <summary>Activities &amp; teacher feedback</summary>
-            <div id="reportActivitiesGrid"></div>
-            <p id="reportTeacherSignoff"></p>
-          </details>
-          <p class="folio-note">Fictional student record for illustration only.</p>
-        </div>
-      </div>
-      <footer class="folio-actions">
-        <button type="button" id="printSampleReportBtn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M17.5 11h1"/><path d="M6 14h12v7H6z"/></svg>Print / Save PDF</button>
-        <button type="button" class="btn btn--dark" id="bookFromReportBtn">Request a demo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-      </footer>
-    </article>
+  <img class="horizon" src="/assets/grounds.svg" alt="" width="1600" height="180">
+</section>
+<section aria-label="Five communication skills" class="disciplines">
+  <div class="wrap skillrow">
+  <a href="#classroom" data-activity="0"><svg aria-hidden="true" class="ic mic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg><span>Speaking</span><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  <a href="#classroom" data-activity="1"><svg aria-hidden="true" class="ic chat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 8 0 0 1-9 8 12 12 0 0 1-4-.7L3 21l1.5-5A9 8 0 1 1 21 11ZM8 10h8M8 13h5"/></svg><span>Interview</span><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  <a href="#classroom" data-activity="2"><svg aria-hidden="true" class="ic group" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8Zm-7 8a7 6 0 0 1 14 0M15 4a4 4 0 0 1 0 8m2.5 2.5a6 6 0 0 1 5 5.5"/></svg><span>Group discussion</span><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  <a href="#classroom" data-activity="3"><svg aria-hidden="true" class="ic pencil" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1-5L18 2l4 4L8 20l-5 1Zm12-16 4 4M12 21h9"/></svg><span>Writing</span><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  <a href="#classroom" data-activity="4"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><span>Reading</span><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
   </div>
+</section>
+<section id="classroom" class="wrap space">
+<div class="demo-head"><div><p class="label">Interactive classroom</p><h2>One student’s <em>journey.</em></h2></div>
+<p>Choose one of five fictional students. Try a teaching prompt and compare prepared answers. No microphone or sign-in needed.</p></div>
+<div class="demo" hidden>
+<div class="choices" role="group" aria-label="Choose a sample student">
+<button type="button" data-activity="0" aria-pressed="true"><span>Ira</span><small>Speaking</small></button>
+<button type="button" data-activity="1" aria-pressed="false"><span>Zoya</span><small>Interview</small></button>
+<button type="button" data-activity="2" aria-pressed="false"><span>Neel</span><small>Group discussion</small></button>
+<button type="button" data-activity="3" aria-pressed="false"><span>Mahi</span><small>Writing</small></button>
+<button type="button" data-activity="4" aria-pressed="false"><span>Arun</span><small>Reading</small></button>
+</div>
+<div class="folio" id="journey">
+<div class="pathNav" role="group" aria-label="Explore the learning journey">
+<button type="button" aria-pressed="true" data-milestone="0"><span>01</span>Assessment</button>
+<button type="button" aria-pressed="false" data-milestone="1"><span>02</span>Plan &amp; practice</button>
+<button type="button" aria-pressed="false" data-milestone="2"><span>03</span>Reassessment</button>
+<button type="button" aria-pressed="false" data-milestone="3"><span>04</span>Updated plan</button>
+</div>
+<div id="profileStrip" aria-label="Initial assessment"></div>
+<div class="paper">
+<div class="student"><div class="row"><div class="person"><span class="initial" aria-hidden="true"></span><div><h3 id="student"></h3><small id="grade"></small></div></div>
+<div class="switch" role="group" aria-label="Compare attempts"><button aria-pressed="true">Initial</button><button aria-pressed="false">Reassessed</button></div></div>
+<div id="prompt"></div><p id="coaching" hidden></p><blockquote id="answer"></blockquote>
+<div class="stageActions"><button type="button" class="btn" id="advance"></button><button id="choose" class="link"><svg aria-hidden="true" class="ic pencil" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1-5L18 2l4 4L8 20l-5 1Zm12-16 4 4M12 21h9"/></svg> <span>Change practice goal</span> <svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+</div>
+<div class="coach"><p class="label"><svg aria-hidden="true" class="ic leaf" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17Q1 4 21 3q0 20-14 16M2 22l13-13"/></svg> Teacher’s notes</p><div id="comments"></div><button class="link" data-report><svg aria-hidden="true" class="ic report" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM9 16v-3m3 3V8m3 8v-5"/></svg> View student report <svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></div>
+<div id="workbook" hidden></div>
+</div>
+<p class="note"><button class="link" id="copyJourney" type="button">Copy link to this example</button> <span role="status" id="journeyStatus"></span></p>
+<p id="update" role="status" class="sr"></p>
+</div>
+<div id="exampleFallback" class="fallback"><h3>Ira, Grade 6</h3><p>What small change would you make to the school day?</p><blockquote>“I’d keep the library open for ten minutes after lunch. Yesterday I wanted to finish one page, but the bell rang while my bookmark was still in my bag.”</blockquote><p>The bell and the bookmark make Ira’s problem easy to imagine. She gives a reason for her idea in her own words. Add one sentence about another student who could use those extra ten minutes. What would they do with the time?</p><p>Enable JavaScript to compare all five examples and print a report.</p></div>
+</section>
 
-  <!-- Sonner-Style Stacked Floating Toasts -->
-  <div class="toast-viewport" id="toastViewport" aria-live="polite"></div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-cta-band">
-        <div>
-          <p class="footer-cta-band__motto">Discover. Develop. Demonstrate.</p>
-          <p class="footer-cta-band__sub">Explore communication development ideas for Grades 1–12.</p>
-        </div>
-        <div class="footer-cta-band__actions">
-          <button type="button" class="btn btn--light btn--sm" id="footerBandSampleReportBtn">
-            View Sample Report
-          </button>
-          <a href="#pilot" class="btn btn--dark btn--sm">
-            <span>Request a demo</span>
-            <span class="btn__icon-shift" aria-hidden="true">→</span>
-          </a>
+<section class="sound" aria-label="Sample student answers" hidden>
+  <div class="wrap">
+    <div class="listening">
+      <div class="extract" aria-live="polite">
+        <p class="byline"><span id="who">Ira, Grade 6</span><span id="activityName">Speaking</span></p>
+        <blockquote id="excerpt"></blockquote>
+      </div>
+      <div class="player">
+        <div class="record"><button type="button" class="listen" aria-label="Read Ira’s sample answer aloud"><svg aria-hidden="true" class="ic play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15L20 12Z"/></svg><span hidden></span></button>
+        <div class="track"><svg viewBox="0 0 212 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="progress"><stop id="elapsed" offset="0" stop-color="#c3391b"/><stop id="remaining" offset="0" stop-color="#889caa"/></linearGradient></defs><path d="M2 15.5v3M6 9.5v15M10 6.5v21M14 6v22M18 9.5v15M22 10v14M26 3.5v27M30 6.5v21M34 11.5v11M38 11.5v11M42 15v4M46 11v12M50 12v10M54 14v6M58 12v10M62 13.5v7M66 10.5v13M70 12v10M74 12.5v9M78 9.5v15M82 14v6M86 12v10M90 11v12M94 8v18M98 2v30M102 7.5v19M106 12v10M110 4.5v25M114 6.5v21M118 8v18M122 14v6M126 12v10M130 7v20M134 8v18M138 8.5v17M142 10.5v13M146 5.5v23M150 6v22M154 13v8M158 12v10M162 13v8M166 13v8M170 12v10M174 15.5v3M178 11.5v11M182 10.5v13M186 10v14M190 10.5v13M194 13v8M198 9v16M202 11.5v11M206 13.5v7M210 11.5v11"/></svg></div></div>
+        <div class="playLinks">
+          <button id="transcript" aria-expanded="false" aria-controls="words">Transcript <svg aria-hidden="true" class="ic down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+          <a href="#classroom" id="startSample">Explore path <svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
-
-      <div class="footer-grid">
-        <div>
-          <a href="#top" class="brand" style="margin-bottom: 0.65rem;">
-            <span class="brand__mark" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" />
-                <circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" />
-              </svg>
-            </span>
-            <span>Parrot AI</span>
-          </a>
-          <p style="font-size: 0.84rem; color: var(--ink-500); max-width: 36ch; margin: 0;">
-            Discover. Develop. Demonstrate. Explore a fictional preview of school communication reports and practice plans.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h2>Platform</h2>
-          <ul>
-            <li><a href="#why-parrot">Why Schools Need This</a></li>
-            <li><a href="#solution">What Parrot AI Does</a></li>
-            <li><a href="#workspace" id="footerOpenSampleReportLink">Sample Student Report</a></li>
-            <li><a href="#workspace" id="footerOpenSandboxLink">1-on-1 Interview Preview</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h2>Grades &amp; Skills</h2>
-          <ul>
-            <li><a href="#competencies" data-jump-div="primary">Primary (Grades 1–5)</a></li>
-            <li><a href="#competencies" data-jump-div="middle">Middle (Grades 6–8)</a></li>
-            <li><a href="#competencies" data-jump-div="senior">Senior (Grades 9–12)</a></li>
-            <li><a href="#pilot">Request a demo</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h2>Trust &amp; Safety</h2>
-          <ul>
-            <li><a href="#safeguards">Fairness Goals</a></li>
-            <li><a href="/privacy.html">Privacy notice</a></li>
-            <li><a href="#comparison">Product availability</a></li>
-            <li><a href="#faq">School Leadership FAQ</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Parrot AI. Student profiles shown in interactive previews are illustrative examples.</span>
-        <a href="#top" class="footer-top-link">Back to top <span aria-hidden="true">↑</span></a>
+      <div class="change">
+        <button type="button" aria-label="Previous student answer" id="previous"><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <span id="folio">01 / 05</span>
+        <button type="button" aria-label="Next student answer" id="next"><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
       </div>
     </div>
-  </footer>
-  <script type="module" src="js/main.js?v=20261229.2"></script>
-</body>
-</html>
+    <div id="words" hidden><div><p id="fullQuestion"></p><p id="fullAnswer"></p><small id="audioState" role="status"></small></div></div>
+  </div>
+</section>
+
+<section id="how">
+<div id="loopFallback" class="wrap space"><h2>How the growth loop works</h2>
+<ol><li>Assess all five skills. Ira makes a case for herself.</li><li>Plan how to include another student’s perspective.</li><li>Practise explaining who else needs library time.</li><li>Reassess. Ira mentions the students still waiting for lunch.</li><li>Adapt the goal. Can she make the case to the librarian?</li></ol></div>
+<div class="wrap orbit" hidden>
+ <div class="orbitTitle">
+  <div><p class="label">How it works</p>
+  <h2>A plan that <em>grows with them.</em></h2></div>
+  <p>Five steps connect assessment to practice. Follow Ira around the loop to see how her second answer changes her next goal.</p>
+ </div>
+ <div id="loopSummary"><p></p><a href="#cards">Read this step ↓</a></div>
+ <div class="orbitGrid">
+  <div class="deck">
+    <div id="cards"></div>
+    <div class="deckControls">
+    <button type="button" id="backStep" aria-label="Previous process step"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <button type="button" id="nextStep" aria-label="Next process step"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <span class="count" aria-live="polite" aria-atomic="true">01 / 05</span>
+    <button type="button" id="autoStep" aria-pressed="false"><span aria-hidden="true"></span>Play loop</button>
+    </div>
+  </div>
+  <div class="orbitWheel">
+   <svg class="dialArt" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+    <circle r="186" cx="250" cy="250" stroke="#bfe1ff" stroke-opacity=".5"/>
+    <circle r="149" cx="250" cy="250" stroke="#bfe1ff" stroke-width="2" stroke-opacity=".45" stroke-dasharray="1 8.36"/>
+    <path d="m243 57 9 7-9 7" stroke="#addbfb" stroke-width="2.4" stroke-linecap="round" transform="rotate(36 250 250)"/>
+<path d="m243 57 9 7-9 7" stroke="#addbfb" stroke-width="2.4" stroke-linecap="round" transform="rotate(108 250 250)"/>
+<path d="m243 57 9 7-9 7" stroke="#addbfb" stroke-width="2.4" stroke-linecap="round" transform="rotate(180 250 250)"/>
+<path d="m243 57 9 7-9 7" stroke="#addbfb" stroke-width="2.4" stroke-linecap="round" transform="rotate(252 250 250)"/>
+<path d="m243 57 9 7-9 7" stroke="#addbfb" stroke-width="2.4" stroke-linecap="round" transform="rotate(324 250 250)"/>
+    <g id="dial"><path d="M73 193A186 186 0 0 1 250 64" stroke="#ff7851" stroke-width="3"/><circle cx="250" cy="101" r="6" fill="#ff7851"/></g>
+   </svg>
+   <div class="hub" aria-hidden="true"><strong>Growth<br><em>loop</em></strong><span id="hubStep"></span></div>
+   <div id="steps" role="tablist" aria-label="Growth loop steps"></div>
+  </div>
+ </div>
+</div>
+</section>
+<section id="lab" aria-labelledby="lab-title" class="wrap space story">
+ <div class="demo-head">
+  <div><p class="label">Practice lab</p><h2 id="lab-title">Beneath <em>the words.</em></h2></div>
+  <p>A pause can mean many things. Try a different question before deciding what someone needs.</p>
+ </div>
+ <div id="labActivities" hidden>
+  <div class="labModes" role="group" aria-label="Choose an exercise">
+   <button type="button" aria-pressed="true" data-lab="talk">Conversation</button>
+   <button type="button" aria-pressed="false" data-lab="read">Reading</button>
+   <button type="button" aria-pressed="false" data-lab="think">Reflection</button>
+  </div>
+  <div class="fieldbook">
+    <div class="scene">
+     <img id="labArt" loading="lazy" alt="" src="/assets/tree-morning.svg" width="1600" height="1000">
+     <div class="sceneText" aria-live="polite" aria-atomic="true">
+      <p id="situation"></p>
+      <blockquote id="line"></blockquote>
+     </div>
+    </div>
+    <div class="exercise">
+     <label class="labPick"><span class="label" id="scenarioTitle"></span>
+      <select id="scenario"></select>
+     </label>
+     <div id="responses" role="group" aria-labelledby="hearTitle">
+      <h3 id="hearTitle">What goes through your mind?</h3>
+      <div class="possibilities"></div>
+     </div>
+     <div id="discovery" role="status" aria-atomic="true"></div>
+     <div class="labLinks"><a id="continueLab" class="link" href="#exchange">Explore the conversation →</a>
+     <button id="reflect" class="link" type="button" hidden>Open a private notebook ↗</button></div>
+    </div>
+  </div>
+ </div>
+ <div id="labFallback" class="fallback"><h3>“Has everyone understood?”</h3><p>Silence can be hard to interpret. Try asking a student to explain one idea in their own words. They can start in the language they know best.</p></div>
+</section>
+<section class="wrap space split" id="reports">
+<div><p class="label">Student reports</p><h2>Progress in<br><em>their own words.</em></h2>
+<p class="copy">See the student’s first answer, the prompt that helped and what they tried next. Each one-page report includes an activity to try at home.</p>
+<button class="link" data-sample hidden>Explore the sample report <svg aria-hidden="true" class="ic up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
+<div class="file">
+<div class="sheet">
+ <div class="row"><span class="label">Ira &nbsp;/&nbsp; Grade 6</span><span>Speaking</span></div>
+ <h3>Ten more minutes<br>in the library</h3>
+ <p class="label">First try</p><blockquote>“I’d keep the library open for ten minutes after lunch.”</blockquote>
+ <p class="label">After practice</p><blockquote>“Those extra minutes would help <mark>everyone who waits in the lunch queue.</mark>”</blockquote>
+ <small>Fictional sample · Grade 6</small>
+</div></div>
+</section>
+
+<section id="faq" class="wrap space split"><div><p class="label">FAQs</p><h2>School <em>questions.</em></h2></div>
+<div class="questions"><details><summary>Is this a live AI assessment? <svg aria-hidden="true" class="ic plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>The interactive demo uses five fictional profiles and prepared feedback. The voice uses your browser’s read-aloud feature. You can follow the transcript without sound.</p></details><details><summary>How does the plan change? <svg aria-hidden="true" class="ic plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Students practise one goal from their assessment. A follow-up task shows what changed. The next plan builds on that evidence, with a new goal or more support for a skill that still needs practice.</p></details><details><summary>Can a student start in Hindi? <svg aria-hidden="true" class="ic plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Yes. A teacher might begin with <span lang="hi">मैं कल बाज़ार गया था।</span> Ask who went, where and when. Then try “I went to the market yesterday.” Changing the destination gives the student a fresh sentence to build.</p></details><details><summary>How do you recognise independence? <svg aria-hidden="true" class="ic plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Notice how much help the student needs for one task. A teacher might model an answer first, offer a hint next, then see whether the student can do it alone in a new situation. Keep that observation specific to the task. There’s no class ranking.</p></details><details><summary>Can I share a sample with my colleagues? <svg aria-hidden="true" class="ic plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Yes. Open any student report and choose Print or save PDF. Select Save as PDF in your print dialog if your device supports it.</p></details><details><summary>What happens to student data? <svg aria-hidden="true" class="ic plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>This website uses fictional examples. It doesn’t record voices or collect student work. Private reflections are cleared when you close the notebook. Please only use adult contact details for demo requests. We can discuss your school’s data requirements before a pilot.</p></details><details><summary>How much does it cost? <svg aria-hidden="true" class="ic plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>The interactive examples are free to explore. For school pricing, request a demo with the grade levels you’d like to include.</p></details></div>
+</section>
+<section id="contact"><div class="wrap space center"><img class="smallbird" src="/assets/macaw.svg" alt="" width="164" height="128" loading="lazy">
+<h2>What would <em>your students</em> practise?</h2>
+<p>Bring a topic from your classroom. We’ll walk through the assessment, a personal plan and the next review together.</p>
+<a class="btn" data-request href="mailto:60shivam50@gmail.com?subject=Parrot%20Lab%20school%20demo">Request a demo <svg aria-hidden="true" class="ic up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></section>
+</div>
+
+<article id="schools" data-view aria-labelledby="schools-title">
+ <div class="chapterSky">
+  <div class="wrap openingSpread">
+   <div class="chapterCopy">
+    <p class="label">For Schools</p>
+    <h1 id="schools-title">They can read it.<br><em>Can they explain it?</em></h1>
+    <p class="lead">A student can read a whole chapter aloud and still get stuck on one word. Find where the meaning breaks down, then choose what to practise.</p>
+    <div class="chapterActions"><a href="#lesson" class="btn">Try a lesson <svg aria-hidden="true" class="ic down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="#pilot" class="link">Plan a pilot <svg aria-hidden="true" class="ic down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+   </div>
+   <div class="chapterScene">
+    <img class="world" src="/assets/tree-morning.svg" width="1600" height="1000" loading="lazy" alt="">
+    <svg class="loopLine" viewBox="0 0 340 110" aria-hidden="true" fill="none"><path d="M335 65C253 102 186 14 204 11S255 102 133 87Q54 85 0 42" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="6 8"/></svg>
+    <img src="/assets/macaw.svg" width="820" height="640" class="guideBird" alt="">
+    <div class="slip"><p class="label">Class 9 · Physics</p><blockquote>“Power is the <mark>rate</mark> of doing work.”</blockquote></div>
+   </div>
+  </div>
+ </div>
+ <section class="wrap chapterBlock" id="lesson">
+  <div class="chapterHead"><div><p class="label">A classroom exercise</p><h2>One sentence, <em>four questions.</em></h2></div><p>Follow the same idea from reading the words to using it in a new situation. Choose a step to see what to listen for.</p></div>
+  <div class="chapterPick" id="depthPick" role="group" aria-label="What to try in the lesson" hidden><button type="button" aria-pressed="false">Read aloud</button><button type="button" aria-pressed="true">Find the meaning</button><button type="button" aria-pressed="false">Explain why</button><button type="button" aria-pressed="false">Apply it</button></div>
+  <div class="exercisePaper" id="depthContent" aria-live="polite" aria-atomic="true">
+   <div><p class="label">Ask the student</p><blockquote>“What does ‘rate’ mean here?”</blockquote><p lang="hi">एक मिनट में कितना काम हुआ?</p></div>
+   <div><h3>Listen for</h3><p>Can the student explain how much work is done in a given time? They can answer in the language they know best.</p><h3>Try next</h3><p>Two library lifts carry the same load up one floor. One takes 10 seconds and the other 20. Which one does more work per second?</p></div>
+  </div>
+ </section>
+ <section class="nightPanel" id="school-years">
+  <div class="wrap chapterBlock twoLeaves">
+   <div><p class="label">Across the school years</p><h2>What changes<br><em>as they grow?</em></h2><p class="lead">The same task changes with age. Listen to the student’s answer to decide how much help to offer.</p><a href="#classroom" class="link">Explore student journeys <svg aria-hidden="true" class="ic down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+   <div class="folds"><details name="bands" open><summary>Pre-primary</summary><p>Name a feeling, take a turn and ask for help. Use two toys to tell a story about sharing.</p></details>
+<details name="bands"><summary>Classes 1–2</summary><p>Connect words to actions. Read a short instruction and show a friend how to follow it.</p></details>
+<details name="bands"><summary>Classes 3–5</summary><p>Connect sentences into an idea. Retell a story and point to a detail that changed your mind.</p></details>
+<details name="bands"><summary>Classes 6–8</summary><p>Ask a precise question, explain a concept or help two classmates choose a plan they both understand.</p></details>
+<details name="bands"><summary>Classes 9–12</summary><p>Build an argument from evidence. Interview someone with a different view and summarise their strongest point.</p></details></div>
+  </div>
+ </section>
+ <section class="wrap chapterBlock twoLeaves" id="translation">
+  <div><p class="label">From Hindi to English</p><h2>Start with what<br><em>they mean.</em></h2><p class="lead">Invite the student to tell a familiar story. Find the person, place and time together. Then change one detail and ask for a new sentence in English.</p></div>
+  <div class="translation">
+    <p class="label">In their own words</p>
+    <p lang="hi" id="hindiLine">मैं कल बाज़ार गया था।</p>
+    <blockquote id="englishLine" aria-live="polite">I went to the market yesterday.</blockquote>
+    <div class="chapterPick" id="languagePick" role="group" aria-label="Change one part of the sentence" hidden><button type="button" aria-pressed="true">Original</button><button type="button" aria-pressed="false">Change place</button><button type="button" aria-pressed="false">Change time</button></div>
+  </div>
+ </section>
+ <section class="wrap chapterBlock ruled" id="teacher-support">
+  <div class="chapterHead"><div><p class="label">The student report</p><h2>How much <em>help?</em></h2></div><p>Record the support a student used on this task. Look for what they can do with fewer prompts next time. These observations stay separate for each skill.</p></div>
+  <div class="chapterPick" id="helpPick" role="group" aria-label="Explore a level of support" hidden><button type="button" aria-pressed="false">Not yet seen</button><button type="button" aria-pressed="false">Together</button><button type="button" aria-pressed="true">With a hint</button><button type="button" aria-pressed="false">Alone</button><button type="button" aria-pressed="false">Somewhere new</button></div>
+  <div class="supportResult"><div aria-live="polite" aria-atomic="true"><h3 id="helpTitle">With a hint</h3><p id="helpText">Ira names a classmate who would benefit after a teacher asks who else waits for the library. Next time, give her a pause before offering the hint.</p></div>
+   <button type="button" class="link" data-sample hidden>View Ira’s example report <svg aria-hidden="true" class="ic arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+  </div>
+ </section>
+ <section class="wrap chapterBlock twoLeaves ruled" id="pilot">
+  <div><p class="label">A proposed school pilot</p><h2>Start with<br><em>one class.</em></h2><p class="lead">Bring a moment when a student got stuck. Together we’ll agree on a pilot length, teacher time and a review date. At the review, compare two samples and take away the next practice goal.</p></div>
+  <div class="lines"><div><h3>Agree on one skill</h3><p>Choose a class and a familiar task. Agree on consent and what to record before collecting a first example.</p></div>
+<div><h3>Practise in short sessions</h3><p>Model the task, try two short sessions a week and bring one small prompt into an ordinary lesson.</p></div>
+<div><h3>Reassess with a new task</h3><p>Compare the two answers and the help each needed. Give families an example in the student’s words and one next step.</p></div>
+<div><h3>Decide what to change</h3><p>Ask students and teachers what helped. Adapt the next plan before considering another class.</p></div></div>
+ </section>
+ <div class="chapterClose" id="school-demo"><img class="perch" src="/assets/macaw.svg" width="820" height="640" alt=""><div class="wrap"><div><p class="label">School enquiries</p><h2>Bring a lesson <em>to the demo.</em></h2></div><div class="chapterActions"><a class="btn" data-request href="#contact">Request a demo <svg aria-hidden="true" class="ic arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="link" href="#faq">School FAQs</a></div></div></div>
+</article>
+
+<article id="you" data-view aria-labelledby="you-title">
+ <div class="chapterSky">
+  <div class="wrap openingSpread">
+   <div class="chapterCopy">
+    <p class="label">For You</p>
+    <h1 id="you-title">The voice you hear<br>most <em>is your own.</em></h1>
+    <p class="lead">Listen to what you tell yourself after a difficult moment. Turn a harsh judgement into a question you can answer.</p>
+    <div class="chapterActions"><a href="#reframe" class="btn">Try a question <svg aria-hidden="true" class="ic down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><button type="button" data-write class="link" hidden>Open notebook <svg aria-hidden="true" class="ic arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+   </div>
+   <div class="chapterScene">
+    <img class="world" src="/assets/tree-dusk.svg" width="1600" height="1000" loading="lazy" alt="">
+    <svg class="loopLine" viewBox="0 0 340 110" aria-hidden="true" fill="none"><path d="M335 65C253 102 186 14 204 11S255 102 133 87Q54 85 0 42" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="6 8"/></svg>
+    <img src="/assets/macaw.svg" width="820" height="640" class="guideBird" alt="">
+    <div class="slip"><p class="label">After a test</p><blockquote>“I’m bad at maths.”</blockquote></div>
+   </div>
+  </div>
+ </div>
+ <section class="wrap chapterBlock" id="reframe">
+  <div class="chapterHead"><div><p class="label">A moment to reflect</p><h2>What else <em>could be true?</em></h2></div><p>Choose a situation. Notice the jump from something that happened once to a rule about yourself.</p></div>
+  <div class="chapterPick" id="mindPick" role="group" aria-label="Choose a situation" hidden><button type="button" aria-pressed="true">A difficult test</button><button type="button" aria-pressed="false">Hearing no</button><button type="button" aria-pressed="false">Putting it off</button><button type="button" aria-pressed="false">Missing a day</button></div>
+  <div class="exercisePaper" id="mindContent" aria-live="polite" aria-atomic="true">
+    <div><p class="label">What I told myself</p><blockquote>“I’m bad at maths.”</blockquote></div>
+    <div><p class="label">A question to try</p><blockquote>Which step did I lose track of?</blockquote><p>Finding the step gives you something specific to work on.</p></div>
+  </div>
+ </section>
+ <section class="nightPanel evening" id="journal">
+  <div class="wrap chapterBlock twoLeaves">
+   <div><p class="label">Your private notebook</p><h2>One page<br><em>about today.</em></h2><p class="lead">Write in Hindi, English or both. Skip any prompt you like. These notes stay out of reports and enquiries, and they clear when you close the notebook.</p>
+    <button type="button" data-write class="btn" hidden>Start writing <svg aria-hidden="true" class="ic arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+   <div class="loosePage"><p class="label">Four prompts for tonight</p>
+    <div>What did I want to do?</div><div>What happened? What did I tell myself?</div><div>What else might explain it?</div><div>What’s one small thing I could try next?</div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap chapterBlock" id="practicePlan">
+  <div class="chapterHead"><div><p class="label">An everyday habit</p><h2>Make time <em>to practise.</em></h2></div><p>Choose a skill and a time that fits your day. You’ll get a practice plan and a smaller task to help you start again if you miss a day.</p></div>
+  <div class="routine" hidden>
+   <label>I want to practise<select id="routineGoal"><option>Speaking English</option><option>Listening</option><option>Reading for meaning</option><option>Writing clearly</option></select></label>
+   <label>When<select id="routineTime"><option>After breakfast</option><option>On the way home</option><option>After dinner</option><option>Before bed</option></select></label>
+   <label>For how long<select id="routineLength"><option>5 minutes</option><option selected>10 minutes</option><option>15 minutes</option></select></label>
+  </div>
+  <div class="habitPage" aria-live="polite" aria-atomic="true"><p class="label">My practice plan</p><blockquote id="habitSentence">After breakfast, I’ll spend 10 minutes describing a familiar object in English.</blockquote><p id="habitReturn">If I miss a day, I’ll restart by saying one sentence about something I can see.</p><button class="link copy" type="button" id="copyPlan">Copy my plan</button> <span id="planStatus" role="status"></span></div>
+ </section>
+ <section class="wrap chapterBlock twoLeaves ruled" id="startingPoints">
+  <div><p class="label">Seven places to start</p><h2>A question for<br><em>ordinary life.</em></h2><p class="lead">These are learning activities. If something feels too personal, choose a fictional situation or talk it over with someone you trust. This notebook is not a counselling service.</p></div>
+  <div class="folds"><details name="situations" open><summary>Talking to yourself</summary><p>What explanation am I giving myself? Describe what a camera would have recorded, then add your interpretation separately.</p></details>
+<details name="situations"><summary>After something hard</summary><p>Did one setback become a rule about the future? Write down one thing that might go differently next time.</p></details>
+<details name="situations"><summary>People close to you</summary><p>What did they hear when I said that? Ask, then say back what you understood before replying.</p></details>
+<details name="situations"><summary>Learning on your own</summary><p>What still feels unclear? Find the last line you can explain and write a question about the one that follows.</p></details>
+<details name="situations"><summary>Work and interviews</summary><p>What does this person need to know first? Practise answering in two sentences with one concrete example.</p></details>
+<details name="situations"><summary>Starting something</summary><p>What problem did they describe in their own words? Check the problem with them before you suggest a solution.</p></details>
+<details name="situations"><summary>English for everyday use</summary><p>How would I say this at home? Say it in a familiar language first. Then try it in English with a different listener.</p></details></div>
+ </section>
+ <div class="chapterClose" id="workshop"><img class="perch" src="/assets/macaw.svg" width="820" height="640" alt=""><div class="wrap"><div><p class="label">Guided practice</p><h2>Interested in a <em>workshop?</em></h2></div><div class="chapterActions"><a class="btn workshopEmail" href="mailto:60shivam50@gmail.com?subject=Parrot%20Lab%20workshop%20enquiry">Ask by email <svg aria-hidden="true" class="ic arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="link" href="#approach">Our Approach</a></div></div></div>
+</article>
+
+<article id="approach" data-view aria-labelledby="approach-title">
+ <div class="chapterSky">
+  <div class="wrap openingSpread">
+   <div class="chapterCopy">
+    <p class="label">Our Approach</p>
+    <h1 id="approach-title">Find out <em>why</em><br>before teaching <em>how.</em></h1>
+    <p class="lead">A parent looks at a report and says five words. What did they mean? What did their child hear?</p>
+    <div class="chapterActions"><a href="#exchange" class="btn">Explore a conversation <svg aria-hidden="true" class="ic down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="#roleplay" class="link">Try a role-play <svg aria-hidden="true" class="ic down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+   </div>
+   <div class="chapterScene">
+    <img class="world" src="/assets/tree-noon.svg" width="1600" height="1000" loading="lazy" alt="">
+    <svg class="loopLine" viewBox="0 0 340 110" aria-hidden="true" fill="none"><path d="M335 65C253 102 186 14 204 11S255 102 133 87Q54 85 0 42" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="6 8"/></svg>
+    <img src="/assets/macaw.svg" width="820" height="640" class="guideBird" alt="">
+    <div class="slip"><p class="label">A parent looking at a report</p><blockquote>“We expected <mark>more</mark> from you.”</blockquote></div>
+   </div>
+  </div>
+ </div>
+ <section class="wrap chapterBlock" id="exchange">
+  <div class="chapterHead"><div><p class="label">One conversation</p><h2>What did <em>each person hear?</em></h2></div><p>Separate the words from the meaning you give them. Only the people involved can confirm their intentions.</p></div>
+  <div class="chapterPick" id="lensPick" role="group" aria-label="Look at a different part of the exchange" hidden><button type="button" aria-pressed="true">Said</button><button type="button" aria-pressed="false">Meant</button><button type="button" aria-pressed="false">Heard</button><button type="button" aria-pressed="false">Happened</button></div>
+  <div class="exercisePaper" id="lensContent" aria-live="polite" aria-atomic="true">
+   <div><p class="label">What were the words?</p><blockquote>“We expected more from you.”</blockquote></div>
+   <div><h3>What we know</h3><p>A parent said those words while looking at a report. We don’t know which result they meant.</p><h3>Ask next</h3><p>“Which part were you looking at?”</p></div>
+  </div>
+ </section>
+ <section class="nightPanel" id="communication">
+  <div class="wrap chapterBlock">
+   <div class="chapterHead"><div><p class="label">How communication works</p><h2>Speaking is <em>step five.</em></h2></div><p>Follow the moments before and after a conversation. Choose any step to see how a teacher might help two students share a courtyard.</p></div>
+   <div class="chapterPick" id="chainPick" role="group" aria-label="Choose a step in communication" hidden><button type="button" aria-pressed="false">Notice</button><button type="button" aria-pressed="false">Understand</button><button type="button" aria-pressed="false">Intend</button><button type="button" aria-pressed="false">Choose</button><button type="button" aria-pressed="true">Exchange</button><button type="button" aria-pressed="false">Check</button><button type="button" aria-pressed="false">Observe</button><button type="button" aria-pressed="false">Reflect</button></div>
+   <div class="chainResult" aria-live="polite" aria-atomic="true"><p class="label" id="chainCount">05 / 08 · Exchange</p><blockquote id="chainLine">“Could we try two smaller courts today?”</blockquote><p id="chainNote">Offer one idea, then pause long enough for the other team to answer.</p></div>
+  </div>
+ </section>
+ <section class="wrap chapterBlock twoLeaves" id="roleplay">
+  <div><p class="label">A classroom role-play</p><h2>The missing <em>notebook.</em></h2><p class="lead">Meera lends a notebook to Sam. Sam hands it to a classmate without telling Meera. When she returns, she thinks it’s lost.</p><p class="lead">Take a role each. Compare the two endings before you move on.</p></div>
+  <div class="folds"><details name="notebook-story" open><summary>01 · Act it out</summary><p>What would Meera say first? Give Sam a chance to reply. Notice the first moment either person starts to guess.</p></details>
+<details name="notebook-story"><summary>02 · Separate fact from guess</summary><p>Meera knows her book is missing from the desk. What evidence does she have that it is lost? What could Sam confirm?</p></details>
+<details name="notebook-story"><summary>03 · Find the missing detail</summary><p>Sam knows who has the book. Meera does not. A short update could have prevented the misunderstanding.</p></details>
+<details name="notebook-story"><summary>04 · Try another ending</summary><p>Let Sam ask, “Is it okay if I lend this to Tara until lunch?” Play the scene again. What changes for Meera?</p></details>
+<details name="notebook-story"><summary>05 · Carry it over</summary><p>Imagine a group project has changed hands. Who needs to know? Try the same check without repeating the notebook script.</p></details></div>
+ </section>
+ <section class="wrap chapterBlock twoLeaves ruled" id="framework">
+  <div><p class="label">Communication Value Literacy</p><h2>What can words <em>do?</em></h2><p class="lead">Our working framework asks what a conversation was for, what it changed and what to try next. It covers self-talk, listening to another person, working in a group, learning from a text and reflecting on communication itself.</p></div>
+  <div class="lines"><div><h3>Instead of correcting a word first</h3><p>Ask whether the speaker was missing the idea, the language for it or the time to respond.</p></div>
+<div><h3>After a fluent answer</h3><p>Ask what the listener understood. Invite them to explain it in their own words.</p></div>
+<div><h3>After a successful exercise</h3><p>Try a new audience or a different subject. Notice if the student still needs the same hint.</p></div></div>
+ </section>
+ <section class="wrap chapterBlock twoLeaves ruled" id="evidence">
+  <div><p class="label">Evidence and limits</p><h2>Questions <em>still open.</em></h2></div>
+  <div class="folds"><details name="evidence" open><summary>Where the questions come from</summary><p>We draw questions from language, attention and memory, lived experience, social context, decision-making and ethics. For example, who feels able to speak, and how can we check what a listener took away?</p></details>
+<details name="evidence"><summary>What we still need to learn</summary><p>This is a proposed teaching framework. We need to see which activities help across ages, languages and abilities. Two sample answers alone cannot establish what caused an improvement.</p></details>
+<details name="evidence"><summary>What stays private</summary><p>A learner can use an invented situation. Personal reflections are optional and ungraded. The demo uses fictional responses, and the notebook is separate from school enquiries.</p></details></div>
+ </section>
+ <div class="chapterClose" id="classroom-visit"><img class="perch" src="/assets/macaw.svg" width="820" height="640" alt=""><div class="wrap"><div><p class="label">Try it in a classroom</p><h2>Follow one <em>student’s journey.</em></h2></div><div class="chapterActions"><a href="#classroom" class="btn">Open the classroom <svg aria-hidden="true" class="ic arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="#schools" class="link">For Schools</a></div></div></div>
+</article>
+</main>
+<div class="walk wrap" aria-label="Explore Parrot Lab" role="navigation">
+<div><a href="#home">Home</a><a href="#schools">For Schools</a><a href="#you">For You</a><a href="#approach">Our Approach</a></div>
+<div><a href="#classroom">Classroom</a><a href="#how">Growth loop</a><a href="#lab">Practice lab</a><a href="#reports">Reports</a><a href="#faq">FAQs</a></div>
+</div>
+<footer class="wrap row"><button id="pauseFlight" type="button" hidden aria-pressed="false">Pause flight</button><a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" /><circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" /></svg></span><span class="brand__wordmark"><span class="brand__title">Parrot <em>Lab</em></span></span></a><a href="mailto:60shivam50@gmail.com">60shivam50@gmail.com</a><a href="/privacy.html">Privacy</a><span>© 2026 Parrot Lab</span></footer>
+<dialog id="notebook" aria-labelledby="bookTitle" aria-describedby="bookHint">
+<button class="x" aria-label="Close notebook and clear notes" autofocus><svg aria-hidden="true" class="ic close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<p class="label">Private reflection</p>
+<h2 id="bookTitle">A page for yourself.</h2>
+<p id="notePrompt" hidden></p>
+<p id="bookHint">Use an everyday example without names. These notes stay out of reports and enquiries. Closing this page of notes clears them.</p>
+<label>What did you want to do?<textarea rows="2" maxlength="600" autocomplete="off" spellcheck="false"></textarea></label>
+<label>What happened? What did you tell yourself?<textarea rows="2" maxlength="600" autocomplete="off" spellcheck="false"></textarea></label>
+<label>What else might explain it?<textarea rows="2" maxlength="600" autocomplete="off" spellcheck="false"></textarea></label>
+<label>What could you try next time?<textarea rows="2" maxlength="600" autocomplete="off" spellcheck="false"></textarea></label>
+<div class="row"><button class="btn" id="finishNotes" type="button">Close and clear</button><button type="button" class="link" id="clearNotes">Clear notes</button></div>
+<p role="status" id="clearStatus"></p>
+</dialog>
+<dialog id="goals" aria-labelledby="goalTitle">
+<button class="x" aria-label="Close goals" autofocus><svg aria-hidden="true" class="ic close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<p class="label"><svg aria-hidden="true" class="ic pencil" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1-5L18 2l4 4L8 20l-5 1Zm12-16 4 4M12 21h9"/></svg> Choose a teaching prompt</p>
+<h2 id="goalTitle"></h2>
+<p>Try either prompt. Then compare the responses and the next practice goal.</p>
+<div class="goals"><button><strong></strong><span></span><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><button><strong></strong><span></span><svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+</dialog>
+<dialog id="report" aria-labelledby="reportTitle">
+<div class="tools"><button class="x" aria-label="Close report" autofocus><svg aria-hidden="true" class="ic close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div class="brand"><span class="brand__mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V10.5a7.5 7.5 0 0 1 14.5-2.6H13.5v2.6c0 5.2-3.8 9-8.5 10.5Z" /><circle cx="11.2" cy="8.5" r="1.25" fill="currentColor" stroke="none" /></svg></span><span class="brand__wordmark"><span class="brand__title">Parrot <em>Lab</em></span></span></div><button class="btn" id="print"><svg aria-hidden="true" class="ic print" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg> Print or save PDF</button></div><div class="reportCover">
+ <div><p class="label">Sample student report</p><h2 id="reportTitle"></h2><p id="reportMeta"></p></div>
+ <img src="/assets/macaw.svg" alt="" width="164" height="128">
+</div>
+<div id="summary"></div>
+
+</dialog>
+<dialog id="request" aria-labelledby="requestTitle">
+<button class="x" aria-label="Close request" autofocus><svg aria-hidden="true" class="ic close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<p class="label"><svg aria-hidden="true" class="ic calendar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM3 10h18M7 3v4m10-4v4M8 15l3 3 5-5"/></svg> For educators</p><h2 id="requestTitle">Request a demo</h2>
+<p id="mode" role="status"></p>
+<form hidden method="post" action="/api/enquiries">
+<label>School name<input required autocomplete="organization" minlength="2" maxlength="120" name="school"></label>
+<label>Your name<input required autocomplete="name" minlength="2" maxlength="120" name="name"></label>
+<label>Work email<input type="email" required autocomplete="email" maxlength="254" name="email"></label>
+<label hidden>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+<fieldset><legend>Grade levels <span>· Select one or more</span></legend><label><input type="checkbox" name="grades" value="Pre-primary">Pre-primary</label><label><input type="checkbox" name="grades" value="1–5">1–5</label><label><input type="checkbox" name="grades" value="6–8">6–8</label><label><input type="checkbox" name="grades" value="9–12">9–12</label></fieldset>
+<p class="fine">For adults only. Please leave out student details. See our <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>
+<p id="error" role="alert"></p>
+<button type="submit" class="btn">Send request <svg aria-hidden="true" class="ic arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</form>
+<a class="btn" id="emailAction" hidden href="mailto:60shivam50@gmail.com?subject=Parrot%20Lab%20school%20demo&amp;body=School%3A%20%0AGrades%3A%20%0AWhat%20we%20would%20like%20to%20practise%3A%20">Open email app <span aria-hidden="true">↗</span></a>
+<p class="fine" id="email"><a href="mailto:60shivam50@gmail.com?subject=Parrot%20Lab%20school%20demo">60shivam50@gmail.com</a></p>
+<button class="link copy" type="button" id="copyEmail">Copy email address</button> <span id="emailStatus" role="status"></span>
+</dialog>
+<svg aria-hidden="true" id="airborne" hidden xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 640" fill="none">
+
+<defs>
+
+<linearGradient id="ruby" x2=".35" y2="1"><stop stop-color="#ff4621"/><stop offset=".6" stop-color="#f21b10"/><stop offset="1" stop-color="#a11127"/></linearGradient>
+<linearGradient id="wing" x2="1" y2=".7"><stop stop-color="#fb1605"/><stop offset=".45" stop-color="#ff542a"/><stop offset="1" stop-color="#dd1517"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="1" x2=".8" y2=".05"><stop stop-color="#003881"/><stop offset=".5" stop-color="#0752d4"/><stop offset="1" stop-color="#178af4"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1" y1=".8" y2="0"><stop stop-color="#e25303"/><stop offset=".46" stop-color="#ffab03"/><stop offset="1" stop-color="#ffe562"/></linearGradient>
+<linearGradient id="aqua" x2=".8" y2=".2"><stop stop-color="#006b83"/><stop offset=".45" stop-color="#04adab"/><stop offset="1" stop-color="#4ed8c9"/></linearGradient>
+<linearGradient id="ivory" x2=".2" y2="1"><stop stop-color="#fffef1"/><stop offset="1" stop-color="#e4cba0"/></linearGradient>
+<linearGradient id="charcoal" x2="1" y2=".5"><stop stop-color="#081226"/><stop offset="1" stop-color="#424956"/></linearGradient>
+<linearGradient id="crease" x1="0" x2="1" y1=".4" y2=".8"><stop stop-color="#211433" stop-opacity="0"/><stop offset="1" stop-color="#170522" stop-opacity=".62"/></linearGradient>
+
+</defs>
+<g id="bird" stroke-linejoin="round">
+<g id="farWing">
+<path fill="#043578" d="M261 281 177 28 290 118 256 61 346 159 334 102 412 232 360 325Z"/>
+<path fill="url(#blue)" d="M177 28 297 124 350 281 288 265Z"/>
+<path fill="#1c2362" d="M177 28 309 201 274 206Z"/>
+<path fill="#1b80dc" d="M256 61 380 192 383 279Z"/>
+<path fill="#083e9a" d="M256 61 358 206 306 164Z"/>
+<path fill="#069fbc" d="M334 102 423 226 386 266Z"/>
+<path fill="url(#aqua)" d="M214 140 338 210 287 152 400 238 390 290 268 281Z"/>
+<path fill="#076176" d="M214 140 333 254 272 254Z"/>
+<path fill="#f9bd19" d="M237 179 339 236 317 198 405 255 398 300 272 285Z"/>
+<path fill="#f07412" d="M237 179 355 271 273 268ZM317 198 362 268 386 262Z"/>
+<path fill="#c71d21" d="M229 224 350 275 354 237 408 287 356 340 254 302Z"/>
+</g><g id="rudder">
+<path fill="#16338b" d="M356 341 649 501 781 618 481 474Z"/>
+<path fill="url(#blue)" d="M371 363 581 446 781 618Z"/>
+<path fill="#0d3c93" d="M402 343 597 466 803 531 538 386Z"/>
+<path fill="url(#aqua)" d="M442 350 586 400 803 531Z"/>
+<path fill="#941227" d="M347 354 496 477 672 595 597 474Z"/>
+<path fill="#ff3c22" d="M321 314 594 438 754 572 466 443Z"/>
+<path fill="#a00d1c" d="M389 350 606 477 754 572Z"/>
+<path fill="#fe702a" d="M424 366 585 425 754 572Z"/>
+<path fill="#df1e15" d="M398 368 507 478 682 586Z"/>
+<path fill="#ff4331" d="M410 392 532 478 682 586Z"/>
+<path fill="#16213a" d="M344 411 375 451 407 449 383 442 368 414 401 444 417 436 420 419Z"/>
+</g><!-- breast -->
+<path fill="url(#ruby)" d="M144 254 223 210 339 252 462 311 577 444 429 440 325 426 224 383 174 329Z"/>
+<path fill="#ff4924" d="M146 265 208 292 268 390 207 364 170 324Z"/>
+<path fill="#f72b17" d="M199 308 298 346 360 431 243 393Z"/>
+<path fill="#bd121c" d="M243 393 312 402 430 440 357 435Z"/>
+<path fill="#941024" d="M221 289 330 344 460 395 527 442 384 422Z"/>
+<path fill="#da1016" d="M313 391 408 408 522 459 392 434Z"/>
+<!-- head and cheek -->
+<path fill="url(#wing)" d="M100 251 126 204 183 181 242 198 310 264 247 336 180 342 144 305Z"/>
+<path fill="#ff7551" d="M100 251 126 204 183 181 158 218Z"/>
+<path fill="#ff4525" d="M126 204 183 181 242 198 158 218Z"/>
+<path fill="#d61918" d="M242 198 303 258 259 304 212 225Z"/>
+<path fill="#b60e1d" d="M257 286 301 256 259 346 172 340Z"/>
+<path fill="#ffbc6b" d="M115 247 158 218 222 225 250 269 188 325 143 307Z"/>
+<path fill="url(#ivory)" d="M115 247 157 222 219 228 239 266 191 316 143 307Z"/>
+<path fill="#fffbed" d="M115 247 157 222 219 228 182 261 151 277Z"/>
+<path fill="#fff6d9" d="M182 261 219 228 239 266 191 316Z"/>
+<path fill="#eec595" d="M151 277 182 261 191 316Z"/>
+<circle cx="163" cy="250" r="14.5" fill="#f5a123"/><circle cx="163" cy="250" r="10.2" fill="#101a2a"/><circle cx="160" cy="246" r="2.8" fill="#fffdf3"/>
+<!-- bill -->
+<path fill="#10162a" d="M79 288 121 260 165 309 133 328 99 320 123 307Z"/>
+<path fill="#414654" d="M105 312 151 295 165 309 133 328Z"/>
+<path fill="url(#charcoal)" d="M112 240 151 277 89 302 67 347 48 312 52 274 76 251Z"/>
+<path fill="#182032" d="M48 312 89 302 67 347Z"/>
+<path fill="#586476" d="M52 274 76 251 112 240 85 278Z"/>
+<path fill="#293548" d="M112 240 85 278 151 277Z"/>
+<path fill="#0b1321" d="M85 278 151 277 89 302Z"/>
+<!-- raised wing -->
+<g id="nearWing">
+<path fill="#0b3087" d="M260 344 394 132 734 21 623 128 703 103 581 207 666 182 549 273 620 260 490 345 401 369Z"/>
+<path fill="url(#blue)" d="M394 132 734 21 498 161 312 272Z"/>
+<path fill="#58adfc" d="M734 21 394 132 370 167Z"/>
+<path fill="#0848b7" d="M734 21 623 128 456 205Z"/>
+<path fill="#11286f" d="M734 21 463 213 526 153Z"/>
+<path fill="url(#blue)" d="M324 288 522 161 703 103 585 207 412 273Z"/>
+<path fill="#459af1" d="M703 103 522 161 493 186Z"/>
+<path fill="#102e91" d="M703 103 423 281 585 207Z"/>
+<path fill="url(#blue)" d="M666 182 530 227 390 311 549 273Z"/>
+<path fill="#10255d" d="M666 182 433 299 549 273Z"/>
+<path fill="url(#blue)" d="M620 260 485 286 375 348 490 345Z"/>
+<path fill="#052369" d="M620 260 469 310 490 345Z"/>
+<path fill="url(#aqua)" d="M325 227 432 110 589 65 465 187 545 160 451 241 524 226 441 285 494 292 388 355 285 337Z"/>
+<path fill="#057485" d="M589 65 392 222 465 187ZM545 160 381 279 451 241ZM524 226 368 312 441 285ZM494 292 358 346 388 355Z"/>
+<path fill="#60e3c8" d="M589 65 432 110 369 191ZM545 160 422 203 402 227Z"/>
+<path fill="url(#gold)" d="M278 302 372 156 516 86 405 207 491 167 391 262 472 226 394 300 452 283 364 356 278 355Z"/>
+<path fill="#fb8607" d="M516 86 354 240 405 207ZM491 167 351 287 391 262ZM472 226 366 314 394 300ZM452 283 329 365 364 356Z"/>
+<path fill="#ffe67a" d="M516 86 372 156 345 204ZM491 167 394 212 365 246Z"/>
+<path fill="url(#wing)" d="M248 315 303 217 429 119 351 237 422 192 352 279 415 244 354 318 400 302 357 359 295 375 260 352Z"/>
+<path fill="#ff7847" d="M429 119 303 217 247 316Z"/>
+<path fill="#df1910" d="M429 119 286 311 351 237Z"/>
+<path fill="#f72918" d="M422 192 300 280 267 344Z"/>
+<path fill="#ae101c" d="M422 192 271 347 352 279Z"/>
+<path fill="#fa3923" d="M415 244 301 310 261 352Z"/>
+<path fill="#cb101f" d="M415 244 294 362 354 318Z"/>
+<path fill="url(#ruby)" d="M400 302 260 352 295 375 357 359Z"/>
+<path fill="#8f0a1e" d="M400 302 295 375 357 359Z"/>
+<path d="m248 315 55-98 126-98M266 344l156-152M261 352l154-108M260 352l140-50" stroke="#ffcc94" stroke-opacity=".65" stroke-width="1.4"/>
+</g>
+</g>
+
+</svg>
+</body></html>

@@ -4,52 +4,44 @@ const path = require("node:path");
 const zlib = require("node:zlib");
 const crypto = require("node:crypto");
 const { loadConfig } = require("./config");
-const { HttpError, validateLead, createLeadService } = require("./lead-service");
+const { HttpError, validateLead, createLeadService, refFor } = require("./lead-service");
 const ROOT = path.resolve(__dirname, "..", "..");
 const MIME_TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".webmanifest": "application/manifest+json; charset=utf-8", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png" };
+Object.assign(MIME_TYPES,{".jpg":"image/jpeg",".woff2":"font/woff2"});
 const ALLOWED_PUBLIC_ASSETS = new Set([
   "index.html",
   "404.html",
   "privacy.html",
-  "js/privacy.js",
-  "js/ui/enquiry.js",
-  "css/10-accessibility.css",
-  "css/11-layout.css",
-  "css/12-report.css",
-  "favicon.svg",
-  "og-image.png",
-  "apple-touch-icon.png",
   "robots.txt",
   "sitemap.xml",
+  "favicon.svg",
   "site.webmanifest",
-  "css/01-tokens-and-grid.css",
-  "css/02-header-and-typography.css",
-  "css/03-hero-faces.css",
-  "css/04-hero-studio.css",
-  "css/05-bento-showcase.css",
-  "css/06-orbital-loop.css",
-  "css/07-competency-deck.css",
-  "css/08-sections-forms-modals.css",
-  "css/09-responsive.css",
-  "js/main.js",
-  "js/data/bento-data.js",
-  "js/data/competencies.js",
-  "js/data/process-phases.js",
-  "js/data/studio-samples.js",
-  "js/diagrams/card-diagrams.js",
-  "js/ui/bento-widgets.js",
-  "js/ui/competency-deck.js",
-  "js/ui/motion.js",
-  "js/ui/navigation.js",
-  "js/ui/orbital-loop.js",
-  "js/ui/roles-and-pilot.js",
-  "js/ui/studio-evaluator.js",
+  "apple-touch-icon.png",
+  "css/style.css",
+  "css/field.css",
+  "js/classroom.js",
+  "js/lab.js",
+  "assets/grounds.svg",
+  "assets/parrot.svg",
+  "assets/macaw.svg",
+  "assets/tree-dusk.svg",
+  "assets/tree-morning.svg",
+  "assets/tree-noon.svg",
+  "assets/dm-sans.woff2",
+  "assets/dm-sans-LICENSE.txt",
+  "assets/newsreader-italic.woff2",
+  "assets/newsreader.woff2",
+  "assets/newsreader-LICENSE.txt",
+  "assets/share.jpg",
+  "assets/schools.jpg",
+  "assets/you.jpg",
+  "assets/approach.jpg"
 ]);
 
 const CONTENT_SECURITY_POLICY = [
   "default-src 'none'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' ",
+  "style-src 'self' ",
   "font-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self'",
@@ -122,6 +114,27 @@ function verifyPost(req, config) {
   }
   if (!allowed || req.headers.origin !== allowed) throw new HttpError(403, "Request origin is not permitted.");
 }
+// The existing Sheet routes early years to Primary. Keep the exact request in
+// Objectives so staff never need to infer the age group from that routing key.
+const gradeRoutes = new Map([
+  ['Pre-primary', 'Primary (Grades 1–5)'], ['1–5', 'Primary (Grades 1–5)'],
+  ['6–8', 'Middle (Grades 6–8)'], ['9–12', 'Senior (Grades 9–12)']
+]);
+function classroomLead(data) {
+  const fields = ['school','name','email','grades','website','requestId'];
+  if (Object.keys(data).some(key => !fields.includes(key))) throw new HttpError(400, 'Unexpected field.');
+  const grades = data.grades;
+  if (!Array.isArray(grades) || !grades.length || grades.length > gradeRoutes.size ||
+      new Set(grades).size !== grades.length || grades.some(g => !gradeRoutes.has(g))) {
+    throw new HttpError(422, 'Choose a valid grade level.');
+  }
+  if (![data.name,data.school].every(s => typeof s === 'string' && /[\p{L}\p{N}]/u.test(s) && !/[\p{Cc}\u2028\u2029\u202a-\u202e]/u.test(s))) {
+    throw new HttpError(422,'Check school and name.');
+  }
+  return validateLead({schoolName:data.school, contactName:data.name, contactEmail:data.email,
+    requestId:data.requestId, website:data.website, divisions:[...new Set(grades.map(g=>gradeRoutes.get(g)))],
+    pilotGoals:'Parrot Lab demo. Requested grades: '+grades.join(', ')+'.'});
+}
 function createRequestHandler({ config = loadConfig(), service = createLeadService(config), log = console } = {}) {
   // Defense in depth only. The Sheets receiver enforces the shared submission quota.
   const buckets = new Map();
@@ -157,6 +170,20 @@ function createRequestHandler({ config = loadConfig(), service = createLeadServi
         await service.ready(); return sendJson(res, 200, { ok: true, status: "ready" }, {}, isHead);
       }
       if (["/api/overrides", "/api/evaluate", "/api/evaluations/recent"].includes(pathname)) return sendJson(res, 410, { ok: false, error: "The public site provides fictional previews only. Student assessment and approval APIs are not available." }, {}, isHead);
+      if (pathname === "/api/enquiries") {
+        const preview = !config.production && config.preview === true;
+        const mode = preview ? "preview" : config.enabled && (!process.env.VERCEL || process.env.VERCEL_ENV === "production") && config.origin === "https://" + req.headers.host ? "live" : "off";
+        if (method === "GET" || isHead) return sendJson(res, 200, { mode }, {}, isHead);
+        if (method !== "POST") return sendJson(res, 405, {ok:false}, {Allow:"GET, HEAD, POST"});
+        if (mode === "off") throw new HttpError(503,"Enquiries are disabled.");
+        verifyPost(req, config);
+        if (req.headers["x-parrot-mode"] !== mode) throw new HttpError(409,"Reload the form.");
+        localLimit(req);
+        const lead = classroomLead(await readJsonBody(req));
+        if (lead.website) throw new HttpError(422,"Unable to accept this submission.");
+        const ref = preview ? refFor(lead.requestId) : (await service.submit(lead, req)).refCode;
+        return sendJson(res, 201, {ok:true, ref, requestId:lead.requestId, preview});
+      }
       if (pathname === "/api/pilots") {
         localLimit(req);
         if (method === "GET") {
@@ -174,7 +201,12 @@ function createRequestHandler({ config = loadConfig(), service = createLeadServi
       }
       if (pathname === "/api" || pathname.startsWith("/api/")) return sendJson(res, 404, { ok: false, error: "API route not found." }, {}, isHead);
       if (!["GET", "HEAD"].includes(method)) return sendJson(res, 405, { ok: false, error: "Use the website enquiry form. No enquiry was submitted." }, { Allow: "GET, HEAD" });
-      const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+      const rel = pathname === "/" ? "index.html" : ["/schools","/you","/approach"].includes(pathname) ? pathname.slice(1)+"/index.html" : pathname.replace(/^\/+/, "");
+      if (["schools/index.html","you/index.html","approach/index.html"].includes(rel)) {
+        const page = await fs.readFile(path.join(ROOT,"dist",rel));
+        res.writeHead(200, {...BASE_SECURITY_HEADERS, "Content-Type": MIME_TYPES[".html"],"Cache-Control":"no-cache"});
+        return res.end(isHead?undefined:page);
+      }
       if (!ALLOWED_PUBLIC_ASSETS.has(rel)) {
         const html = await fs.readFile(path.join(ROOT, "404.html"));
         res.writeHead(404, { ...BASE_SECURITY_HEADERS, "Content-Type": MIME_TYPES[".html"], "Cache-Control": "no-store" }); res.end(isHead ? undefined : html); return;
