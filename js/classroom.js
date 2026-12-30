@@ -156,17 +156,23 @@ addEventListener('scroll',()=>{
  clearTimeout(scrollTimer);
  scrollTimer=setTimeout(savePosition,100);
 },{passive:true});
-addEventListener('popstate',e=>{
+let restoreFrame=0;
+function changeEntry(state){
  clearTimeout(scrollTimer);
- if(!Number.isFinite(e.state?.readingY))return;
- restoring=true;
- const y=e.state.readingY;
+ cancelAnimationFrame(restoreFrame);
+ const y=state?.readingY;
+ restoring=Number.isFinite(y);
  navigateView();
- requestAnimationFrame(()=>{
-   scrollTo({top:y,behavior:'instant'});
-   restoring=false;
- });
-});
+ if(restoring){
+   const entry=location.href;
+   restoreFrame=requestAnimationFrame(()=>{
+     if(location.href===entry)scrollTo({top:y,behavior:'instant'});
+     restoring=false;
+   });
+ }
+}
+// A rapid Forward can arrive before Back has painted, even without saved state.
+addEventListener('popstate',e=>changeEntry(e.state));
 let shown=homeView;
 function navigateView(initial=false){
  const hash=location.hash.slice(1) || location.pathname.split('/')[1] || '';
@@ -220,7 +226,9 @@ all('a[href^="#"]:not([data-request])').forEach(link=>link.addEventListener('cli
  pick.tabIndex=-1;
  pick.focus({preventScroll:true});
 }));
-window.addEventListener('hashchange',()=>{if(!restoring)navigateView()});
+window.addEventListener('hashchange',()=>{
+ if(location.href!==lastPage)changeEntry(history.state);
+});
 navigateView(true);
 window.addEventListener('pageshow',()=>menu(false));
 all('dialog').forEach(dialog => {
