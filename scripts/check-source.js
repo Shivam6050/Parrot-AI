@@ -12,6 +12,7 @@ const library=["about.html","parents.html","teachers.html","method.html","pilot.
 const pages=[...library,'index.html','privacy.html','404.html','schools/index.html','you/index.html','approach/index.html'];
 for(const file of pages){
  const html=fs.readFileSync('dist/'+file,'utf8'),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(html.match(/<link rel="icon"[^>]*>/g),['<link rel="icon" href="/assets/parrot.svg" type="image/svg+xml">'],file+' must use the shared favicon');
  assert.equal(new Set(ids).size,ids.length,file+' duplicate IDs');
  for(const [,ref] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
   if(ref.startsWith('#')){assert(ids.includes(ref.slice(1)),file+' missing '+ref);continue}
