@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 640" fill="none">
+<title>Scarlet macaw, folded from coloured paper</title>
+<defs>
+<filter id="rough" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".69" numOctaves="3" stitchTiles="stitch" result="grain"/>
+<feColorMatrix in="grain" type="saturate" values="0"/>
+<feComposite in2="SourceGraphic" operator="in" result="clipped"/>
+<feBlend in="SourceGraphic" in2="clipped" mode="multiply"/>
+</filter>
+<linearGradient id="ruby" x2=".35" y2="1"><stop stop-color="#ff4621"/><stop offset=".6" stop-color="#f21b10"/><stop offset="1" stop-color="#a11127"/></linearGradient>
+<linearGradient id="wing" x2="1" y2=".7"><stop stop-color="#fb1605"/><stop offset=".45" stop-color="#ff542a"/><stop offset="1" stop-color="#dd1517"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="1" x2=".8" y2=".05"><stop stop-color="#003881"/><stop offset=".5" stop-color="#0752d4"/><stop offset="1" stop-color="#178af4"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1" y1=".8" y2="0"><stop stop-color="#e25303"/><stop offset=".46" stop-color="#ffab03"/><stop offset="1" stop-color="#ffe562"/></linearGradient>
+<linearGradient id="aqua" x2=".8" y2=".2"><stop stop-color="#006b83"/><stop offset=".45" stop-color="#04adab"/><stop offset="1" stop-color="#4ed8c9"/></linearGradient>
+<linearGradient id="ivory" x2=".2" y2="1"><stop stop-color="#fffef1"/><stop offset="1" stop-color="#e4cba0"/></linearGradient>
+<linearGradient id="charcoal" x2="1" y2=".5"><stop stop-color="#081226"/><stop offset="1" stop-color="#424956"/></linearGradient>
+<linearGradient id="crease" x1="0" x2="1" y1=".4" y2=".8"><stop stop-color="#211433" stop-opacity="0"/><stop offset="1" stop-color="#170522" stop-opacity=".62"/></linearGradient>
+<filter id="lift" x="-.28" y="-.28" width="1.56" height="1.65"><feDropShadow dx="5" dy="9" stdDeviation="7" flood-color="#2c0e1a" flood-opacity=".28"/></filter>
+</defs>
+<g id="bird" stroke-linejoin="round">
+<!-- far flight feathers -->
+<path fill="#043578" d="M261 281 177 28 290 118 256 61 346 159 334 102 412 232 360 325Z"/>
+<path fill="url(#blue)" d="M177 28 297 124 350 281 288 265Z"/>
+<path fill="#1c2362" d="M177 28 309 201 274 206Z"/>
+<path fill="#1b80dc" d="M256 61 380 192 383 279Z"/>
+<path fill="#083e9a" d="M256 61 358 206 306 164Z"/>
+<path fill="#069fbc" d="M334 102 423 226 386 266Z"/>
+<path fill="url(#aqua)" d="M214 140 338 210 287 152 400 238 390 290 268 281Z"/>
+<path fill="#076176" d="M214 140 333 254 272 254Z"/>
+<path fill="#f9bd19" d="M237 179 339 236 317 198 405 255 398 300 272 285Z"/>
+<path fill="#f07412" d="M237 179 355 271 273 268ZM317 198 362 268 386 262Z"/>
+<path fill="#c71d21" d="M229 224 350 275 354 237 408 287 356 340 254 302Z"/>
+<!-- tail, each strip folds back -->
+<path fill="#16338b" d="M356 341 649 501 781 618 481 474Z"/>
+<path fill="url(#blue)" d="M371 363 581 446 781 618Z"/>
+<path fill="#0d3c93" d="M402 343 597 466 803 531 538 386Z"/>
+<path fill="url(#aqua)" d="M442 350 586 400 803 531Z"/>
+<path fill="#941227" d="M347 354 496 477 672 595 597 474Z"/>
+<path fill="#ff3c22" d="M321 314 594 438 754 572 466 443Z"/>
+<path fill="#a00d1c" d="M389 350 606 477 754 572Z"/>
+<path fill="#fe702a" d="M424 366 585 425 754 572Z"/>
+<path fill="#df1e15" d="M398 368 507 478 682 586Z"/>
+<path fill="#ff4331" d="M410 392 532 478 682 586Z"/>
+<path fill="#16213a" d="M344 411 375 451 407 449 383 442 368 414 401 444 417 436 420 419Z"/>
+<!-- breast -->
+<path fill="url(#ruby)" d="M144 254 223 210 339 252 462 311 577 444 429 440 325 426 224 383 174 329Z"/>
+<path fill="#ff4924" d="M146 265 208 292 268 390 207 364 170 324Z"/>
+<path fill="#f72b17" d="M199 308 298 346 360 431 243 393Z"/>
+<path fill="#bd121c" d="M243 393 312 402 430 440 357 435Z"/>
+<path fill="#941024" d="M221 289 330 344 460 395 527 442 384 422Z"/>
+<path fill="#da1016" d="M313 391 408 408 522 459 392 434Z"/>
+<!-- head and cheek -->
+<path fill="url(#wing)" d="M100 251 126 204 183 181 242 198 310 264 247 336 180 342 144 305Z"/>
+<path fill="#ff7551" d="M100 251 126 204 183 181 158 218Z"/>
+<path fill="#ff4525" d="M126 204 183 181 242 198 158 218Z"/>
+<path fill="#d61918" d="M242 198 303 258 259 304 212 225Z"/>
+<path fill="#b60e1d" d="M257 286 301 256 259 346 172 340Z"/>
+<path fill="#ffbc6b" d="M115 247 158 218 222 225 250 269 188 325 143 307Z"/>
+<path fill="url(#ivory)" d="M115 247 157 222 219 228 239 266 191 316 143 307Z"/>
+<path fill="#fffbed" d="M115 247 157 222 219 228 182 261 151 277Z"/>
+<path fill="#fff6d9" d="M182 261 219 228 239 266 191 316Z"/>
+<path fill="#eec595" d="M151 277 182 261 191 316Z"/>
+<circle cx="163" cy="250" r="14.5" fill="#f5a123"/><circle cx="163" cy="250" r="10.2" fill="#101a2a"/><circle cx="160" cy="246" r="2.8" fill="#fffdf3"/>
+<!-- bill -->
+<path fill="#10162a" d="M79 288 121 260 165 309 133 328 99 320 123 307Z"/>
+<path fill="#414654" d="M105 312 151 295 165 309 133 328Z"/>
+<path fill="url(#charcoal)" d="M112 240 151 277 89 302 67 347 48 312 52 274 76 251Z"/>
+<path fill="#182032" d="M48 312 89 302 67 347Z"/>
+<path fill="#586476" d="M52 274 76 251 112 240 85 278Z"/>
+<path fill="#293548" d="M112 240 85 278 151 277Z"/>
+<path fill="#0b1321" d="M85 278 151 277 89 302Z"/>
+<!-- raised wing -->
+<g filter="url(#lift)">
+<path fill="#0b3087" d="M260 344 394 132 734 21 623 128 703 103 581 207 666 182 549 273 620 260 490 345 401 369Z"/>
+<path fill="url(#blue)" d="M394 132 734 21 498 161 312 272Z"/>
+<path fill="#58adfc" d="M734 21 394 132 370 167Z"/>
+<path fill="#0848b7" d="M734 21 623 128 456 205Z"/>
+<path fill="#11286f" d="M734 21 463 213 526 153Z"/>
+<path fill="url(#blue)" d="M324 288 522 161 703 103 585 207 412 273Z"/>
+<path fill="#459af1" d="M703 103 522 161 493 186Z"/>
+<path fill="#102e91" d="M703 103 423 281 585 207Z"/>
+<path fill="url(#blue)" d="M666 182 530 227 390 311 549 273Z"/>
+<path fill="#10255d" d="M666 182 433 299 549 273Z"/>
+<path fill="url(#blue)" d="M620 260 485 286 375 348 490 345Z"/>
+<path fill="#052369" d="M620 260 469 310 490 345Z"/>
+<path fill="url(#aqua)" d="M325 227 432 110 589 65 465 187 545 160 451 241 524 226 441 285 494 292 388 355 285 337Z"/>
+<path fill="#057485" d="M589 65 392 222 465 187ZM545 160 381 279 451 241ZM524 226 368 312 441 285ZM494 292 358 346 388 355Z"/>
+<path fill="#60e3c8" d="M589 65 432 110 369 191ZM545 160 422 203 402 227Z"/>
+<path fill="url(#gold)" d="M278 302 372 156 516 86 405 207 491 167 391 262 472 226 394 300 452 283 364 356 278 355Z"/>
+<path fill="#fb8607" d="M516 86 354 240 405 207ZM491 167 351 287 391 262ZM472 226 366 314 394 300ZM452 283 329 365 364 356Z"/>
+<path fill="#ffe67a" d="M516 86 372 156 345 204ZM491 167 394 212 365 246Z"/>
+<path fill="url(#wing)" d="M248 315 303 217 429 119 351 237 422 192 352 279 415 244 354 318 400 302 357 359 295 375 260 352Z"/>
+<path fill="#ff7847" d="M429 119 303 217 247 316Z"/>
+<path fill="#df1910" d="M429 119 286 311 351 237Z"/>
+<path fill="#f72918" d="M422 192 300 280 267 344Z"/>
+<path fill="#ae101c" d="M422 192 271 347 352 279Z"/>
+<path fill="#fa3923" d="M415 244 301 310 261 352Z"/>
+<path fill="#cb101f" d="M415 244 294 362 354 318Z"/>
+<path fill="url(#ruby)" d="M400 302 260 352 295 375 357 359Z"/>
+<path fill="#8f0a1e" d="M400 302 295 375 357 359Z"/>
+<path d="m248 315 55-98 126-98M266 344l156-152M261 352l154-108M260 352l140-50" stroke="#ffcc94" stroke-opacity=".65" stroke-width="1.4"/>
+</g>
+</g>
+<use href="#bird" filter="url(#rough)" opacity=".22"/>
+</svg>

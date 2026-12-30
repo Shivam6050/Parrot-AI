@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PARROT AI — Local Development Server & Serverless Module Entry
+   PARROT LAB — Local Development Server & Serverless Module Entry
    Run locally:  node server.js
    Vercel API:   api/index.js -> exports requestHandler
    ========================================================================== */

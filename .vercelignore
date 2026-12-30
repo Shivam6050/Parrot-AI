@@ -7,7 +7,8 @@ parrot.db
 .env.*
 leads-export.csv
 server.js
-scripts
+scripts/*
+!scripts/build.cjs
 .git
 .gitignore
 README.md
@@ -18,3 +19,7 @@ playwright.config.js
 playwright-report
 test-results
 .github
+
+review/
+dist/
+node_modules/
