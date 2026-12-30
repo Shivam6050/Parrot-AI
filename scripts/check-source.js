@@ -8,10 +8,12 @@ for(const file of [...files("api"),...files("js"),...files("scripts"),"server.js
  const browser=file.startsWith("js"+path.sep);const r=cp.spawnSync(process.execPath,["--check",...(browser?["--input-type=module"]:[])],{input:fs.readFileSync(file,"utf8"),encoding:"utf8"});assert.equal(r.status,0,`${file}\n${r.stderr}`);count++;
 }
 require('./build.cjs');
+const homeLogo=fs.readFileSync('index.html','utf8').match(/<a class="brand".*?<\/a>/)[0];
 const library=["about.html","parents.html","teachers.html","method.html","pilot.html","resources.html"];
 const pages=[...library,'index.html','privacy.html','404.html','schools/index.html','you/index.html','approach/index.html'];
 for(const file of pages){
  const html=fs.readFileSync('dist/'+file,'utf8'),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(html.match(/<a class="brand".*?<\/a>/)?.[0],file.includes('index.html')?homeLogo:homeLogo.replace('#top','/'),file+' must use the homepage brand');
  assert.deepEqual(html.match(/<link rel="icon"[^>]*>/g),['<link rel="icon" href="/assets/parrot.svg" type="image/svg+xml">'],file+' must use the shared favicon');
  assert.equal(new Set(ids).size,ids.length,file+' duplicate IDs');
  for(const [,ref] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
