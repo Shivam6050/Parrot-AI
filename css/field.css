@@ -616,3 +616,60 @@ header .brand__mark svg{width:58%;height:58%}
  #summary .reportSupport p{font-size:9pt}
  #report .compareHead+ .attempts{margin-bottom:7pt}
 }
+
+.libraryLinks,.guidePage header .wrap{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;justify-content:space-between}
+.libraryLinks{border-block:1px solid #b9ced9;padding:28px 0;margin-top:54px;font-size:15px}
+.libraryLinks a,.transfer button,#tryPhase{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;font-weight:600}
+.libraryLinks a:hover{color:#983d1c}
+#tryPhase{color:#ffda7e;margin-top:16px}
+.transfer{margin-top:24px;border-top:1px solid #abc6d6;padding:15px 0}
+.transfer summary{font-weight:650;cursor:pointer;min-height:44px}
+.transfer button{margin-right:16px}
+.transfer button[aria-pressed=true]{background:#fff1bf}
+.transfer p:last-child:not(:empty){padding:15px;background:#fffdf6;margin-top:10px}
+.progressLine{display:grid;grid-template-columns:repeat(3,1fr);padding:0;list-style:none;margin:22px 0 28px}
+.progressLine li{position:relative;border-top:2px solid #8bb6cb;padding:13px 8px 0 0;font-size:14px;line-height:1.4}
+.progressLine li:before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;background:#155876;border-radius:50%}
+.progressLine small{display:block;color:#335876;font-size:13px;margin-bottom:4px}
+.guidePage header{background:#fffdf6}
+.guidePage header .wrap{min-height:76px;gap:5px}
+.guidePage .brand{font-size:22px;gap:4px}
+.guidePage .brand i{font-family:var(--serif)}
+.guideIntro{background:linear-gradient(140deg,#b4def9,#eef8ff)}
+.guideIntro .wrap{position:relative;padding-block:clamp(62px,8vw,128px)}
+.guideIntro h1{font:420 clamp(48px,6.5vw,104px)/1.02 var(--serif);letter-spacing:-.052em;max-width:64%;margin:22px 0;text-wrap:balance}
+.guideIntro p:last-of-type{font-size:clamp(17px,1.4vw,21px);max-width:min(59%,54ch);line-height:1.6}
+.guideIntro img{width:32%;height:auto;position:absolute;right:1%;top:50%;transform:translateY(-50%)}
+.guidePage article.wrap{max-width:880px;padding:38px 0 10px}
+.guidePage article section{display:grid;grid-template-columns:13% 1fr;padding:38px 0;border-bottom:1px solid #bed1db}
+.guidePage article span{font:italic 32px var(--serif);color:#285c79}
+.guidePage article h2{font:450 clamp(30px,3.6vw,48px)/1.12 var(--serif);letter-spacing:-.035em}
+.guidePage article p{font-size:18px;margin-top:12px;line-height:1.65;max-width:65ch}
+.guidePage article .btn{margin-top:34px}
+.guidePage .libraryLinks{margin-bottom:36px}
+@media screen and (max-width:760px){
+.guideIntro h1,.guideIntro p:last-of-type{max-width:none}
+.guideIntro img{position:static;display:block;transform:none;margin:25px auto 0;width:58%}
+.guideIntro .wrap{padding-block:42px}
+.guidePage article span{font-size:22px}
+.guidePage article p{font-size:16px}
+.guidePage .btn{padding-inline:13px;font-size:14px}
+.guidePage .brand{font-size:18px}
+.libraryLinks{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.libraryLinks strong{grid-column:1/-1;font:26px var(--serif)}
+.progressLine{display:block;margin:15px 0 20px}
+.progressLine li{display:grid;grid-template-columns:40% 1fr;gap:6px;padding:6px 0;border-top:1px solid #ccdae2}
+.progressLine li:before{display:none}
+#tryPhase{margin-top:0}
+}
+@media screen and (max-width:940px) and (min-height:501px){
+header.pinned:has(.toggle[aria-expanded=false]){height:102px;margin-bottom:14px}
+header.pinned:has(.toggle[aria-expanded=false]) .bar{height:53px}
+}
+@media(prefers-reduced-motion:no-preference){
+.btn{transition:transform .18s,background-color .18s}
+.btn:active{transform:scale(.98)}
+.guideIntro img{animation:arrive .74s ease-out}
+@keyframes arrive{from{opacity:.1;translate:40px -14px}to{opacity:1;translate:0 0}}
+}
+@media print{.progressLine,.libraryLinks,.guidePage header,.guidePage .btn,.guideIntro img{display:none!important}.guidePage article section{padding:15px 0}.guideIntro .wrap{padding:10px 0}.guideIntro h1{font-size:36pt;max-width:none}.guideIntro p:last-of-type{max-width:none}}

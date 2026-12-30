@@ -10,6 +10,12 @@ const MIME_TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; cha
 Object.assign(MIME_TYPES,{".jpg":"image/jpeg",".woff2":"font/woff2"});
 const ALLOWED_PUBLIC_ASSETS = new Set([
   "index.html",
+  "about.html",
+  "parents.html",
+  "teachers.html",
+  "method.html",
+  "pilot.html",
+  "resources.html",
   "404.html",
   "privacy.html",
   "robots.txt",

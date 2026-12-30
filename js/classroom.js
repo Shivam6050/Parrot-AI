@@ -427,6 +427,33 @@ let currentStage=0, loadingExample=true;
 function pathCode(){
  return [examples[chosen].name.toLowerCase(),branches[chosen],currentStage].join('-');
 }
+// Worked examples, kept separate from the two observed answers in the report.
+const transfer=[
+ ['Ten minutes would help pupils who queue for lunch. Could we try it on Friday and see whether everyone gets back on time?', 'If nobody volunteers, we could set a timer on the library clock instead.'],
+ ['Draw a picture for the first line. Hide the words, look at the picture and try saying the line to a friend.', 'For a poem I need the exact words, so I’d use the script first and pictures later.'],
+ ['One team needs space to run. The other needs a goal. Could we swap ends after ten minutes?', 'Kabir says the ball crosses the line. Could we try the timetable for football and share the space for quieter games?'],
+ ['Friday seed swap, 1 pm, art room. Write the plant name on each envelope.', 'My friend asked which room. I moved “art room” next to the time and asked her to repeat both.'],
+ ['A second dog might have left that mark. I’d compare the size of the prints on both sides.', 'The empty bowl suggests the cat ate. It doesn’t tell me which cat, or whether someone emptied it.']
+];
+function nextReview(x,branch){
+ const box=node('details','');box.className='transfer';
+ const q=node('summary','Explore another review');
+ const response=node('blockquote','“'+transfer[chosen][branch]+'”');
+ const label=node('p','Later practice · fictional example');label.className='label';
+ const prompt=node('p','How independently did '+x.name+' apply the skill?');
+ const output=node('p','');output.setAttribute('role','status');
+ box.append(q,label,response,prompt);
+ const choices=['With help','Independently'];
+ choices.forEach((title,i)=>{
+   const b=node('button',title);b.className='link';b.setAttribute('aria-pressed','false');
+   b.onclick=()=>{
+     for(const item of box.querySelectorAll('button'))item.setAttribute('aria-pressed',String(item===b));
+     output.textContent=i?'Next week, change the audience or topic. Ask '+x.name+' to explain which strategy helped and why.':'Next week, model the first part, then pause. Repeat without a hint and compare the answers. Focus on '+planFor(x).goal.toLowerCase()+'.';
+   };
+   box.append(b);
+ });
+ box.append(output);return box;
+}
 function showStage(stage,focus=false){
  currentStage=stage;
  if(!loadingExample && shown===homeView){
@@ -509,6 +536,7 @@ function showStage(stage,focus=false){
    side.append(name,quotation(node('blockquote'),x,!practice),node('p',practice?p.reason:x.growth),
      node('h3',practice?'At reassessment':'At the next review'),node('p',practice?p.prompt:p.review));
    if(!practice)page.insertBefore(supportPrompt(chosen,branches[chosen],p),actions);
+   if(!practice)side.append(nextReview(x,branches[chosen]));
    target.replaceChildren(page,side);
  }
  $('#update').textContent=x.name+' · '+x.activity+' · '+stageNames[stage]+'. '+(assessment?x.feedback:practice?x.focus:retest?x.growth:p.goal);
@@ -609,6 +637,10 @@ function report(x,includeSupport=true) {
   disclaimer.className='fine';
   const lead=node('p',x.growth);
   lead.className='reportLead';
+  const timeline=node('ol','');timeline.className='progressLine';
+  for(const [label,value] of [['Starting focus',x.focus],['Change observed',x.skill],['Next practice',plan.goal]]){
+    const step=node('li','');step.append(node('small',label),node('strong',value));timeline.append(step);
+  }
   const selected=includeSupport?supportChoices[examples.findIndex(item=>item.name===x.name)][x.branch||0]:'';
   const extra=[];
   if(selected!==''){
@@ -619,7 +651,7 @@ function report(x,includeSupport=true) {
     extra.push(outcome);
   }
   notes.lastChild.remove(); // The change is now the opening observation.
-  $('#summary').replaceChildren(lead,compare,attempts,notes,...extra,next,profileSheet(x),disclaimer);
+  $('#summary').replaceChildren(lead,timeline,compare,attempts,notes,...extra,next,profileSheet(x),disclaimer);
   $('#report').showModal();
   $('#report').scrollTop=0;
 }
@@ -1109,6 +1141,17 @@ function setPhase(i,animate=true) {
   turn+=(next-phase+7)%5-2;
   phase=next;
   $('#dial').style.transform='rotate('+turn*72+'deg)';
+  $('#tryPhase').textContent=['See Ira’s assessment','Open Ira’s plan','Try the practice tasks','Compare Ira’s answers','See Ira’s next goal'][phase]+' →';
+  $('#tryPhase').onclick=()=>{
+    running=false;clock();stopReading();
+    branches[0]=0;
+    const stage=[0,1,1,2,3][phase];
+    showAttempt(0,stage===2);selectReading(0);
+    if(stage%2)showStage(stage);
+    const target=phase===2?$('#workbook input'):all('[data-milestone]')[stage];
+    target.focus({preventScroll:true});
+    $('#journey').scrollIntoView({block:'start'});
+  };
   $('#loopSummary p').textContent=steps[phase][4];
   $('#hubStep').textContent=num(phase)+' · '+steps[phase][0];
   $('.count').textContent=num(phase)+' / 05';
