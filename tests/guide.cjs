@@ -29,20 +29,24 @@ async function check(b,width){
    assert.equal(await get('.toggle').getAttribute('aria-expanded'),'false');
   }
   for(const [name,dest,total] of [['schools','translation',7],['you','practicePlan',6],['approach','roleplay',7]]){
-   await p.evaluate(()=>{
-     const bird=document.getElementById('airborne');
+   // Observe only the incoming view. Scrolling the old sticky menu into
+   // position can briefly put its own bird in flight before navigation.
+   await p.evaluate(name=>{
      window.arrived=false;
+     const bird=document.getElementById('airborne');
      const watch=new MutationObserver(()=>{
-       if(!bird.hasAttribute('hidden')){
+       if(location.hash==='#'+name && !document.getElementById(name).hidden &&
+          !bird.hasAttribute('hidden') && document.body.classList.contains('inFlight')){
          window.arrived=true;watch.disconnect();
        }
      });
-     watch.observe(bird,{attributes:true,attributeFilter:['hidden']});
-   });
+     watch.observe(bird,{attributes:true,attributeFilter:['hidden','style']});
+   },name);
    await nav(name);
    const trigger='#'+name+' .chapterCopy .guideTrigger';
-   await p.waitForFunction(()=>window.arrived);await gone(bird);
-   assert(await get('#'+name+' .guideBird').isVisible());
+   await p.waitForFunction(()=>window.arrived);
+   await gone(bird);
+   await see('#'+name+' .guideBird');
    await use(trigger);await see(guide);
    assert.equal(await p.locator('#guideList a').count(),total);
    assert.equal(await get('#guideList [aria-current]').getAttribute('href'),'#'+name);

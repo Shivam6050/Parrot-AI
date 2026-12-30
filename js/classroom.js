@@ -1149,7 +1149,7 @@ document.addEventListener('visibilitychange',clock);
 all('dialog').forEach(d=>new MutationObserver(clock).observe(d,{attributes:true,attributeFilter:['open']}));
 setPhase(0,false);
 $('.orbit').hidden=false;
-$('#loopFallback').hidden=true;
+$('#loopFallback').remove();
 new IntersectionObserver(([entry])=>{
   visible=entry.intersectionRatio>=.2;
   $('.orbitGrid').classList.toggle('inView',visible);

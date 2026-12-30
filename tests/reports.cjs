@@ -21,7 +21,7 @@ for(const id of ['classroom','how']){
  await p.waitForTimeout(100);
  assert.equal(await p.locator('.toggle').getAttribute('aria-expanded'),'false');
  assert.equal(await p.getAttribute('nav a[aria-current]','href'),'#'+id);
- const top=await p.locator('#'+id+' h2').first().evaluate(e=>e.getBoundingClientRect().top);assert(top>70&&top<320,id+' '+top)
+ const top=await p.locator('#'+id+' h2:visible').first().evaluate(e=>e.getBoundingClientRect().top);assert(top>70&&top<320,id+' '+top)
 }
 await p.click('.toggle');await p.keyboard.press('End');assert.equal(await p.evaluate(()=>document.activeElement.hash),'#how');await p.keyboard.press('Escape');assert(await p.locator('.toggle:focus').count());
 console.log('Navigation destinations and menu focus checked');
