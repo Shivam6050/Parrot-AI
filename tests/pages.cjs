@@ -104,8 +104,12 @@ async function exercise(browser,width){
  await nav('approach');await inspect('approach');
  await use('#approach [href="#exchange"]');await pick('lensPick','lensContent',4);await pick('chainPick','chainLine',8);
  await use('#approach [href="#roleplay"]');await folds('approach',8);
+ // The reader has moved away from the original #roleplay anchor by now.
+ // Capture their actual reading position just before the link navigates.
+ await p.evaluate(()=>document.querySelector('#approach a[href="#schools"]').addEventListener('click',()=>{window.leftAt=scrollY},{once:true}));
  await use('#approach a[href="#schools"]');await see('#schools h1');
- await p.goBack();await see('#roleplay');await p.waitForFunction(()=>Math.abs(document.querySelector('#roleplay').getBoundingClientRect().top)<140);
+ await p.goBack();await see('#roleplay');
+ await p.waitForFunction(()=>location.hash==='#roleplay' && window.leftAt>0 && Math.abs(scrollY-window.leftAt)<3);
  await p.goForward();await see('#schools h1');
  await use('header .brand');await see('#home h1');
  for(const id of ['reports','lab','faq','home']){await use('.walk a[href="#'+id+'"]');await p.waitForURL(origin+'#'+id);await see('#'+id)}
